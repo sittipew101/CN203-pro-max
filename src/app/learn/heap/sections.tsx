@@ -1,6 +1,5 @@
 import { M } from "@/components/Math";
 import { InlineCheck } from "@/components/lesson/InlineCheck";
-import { SectionDone } from "@/components/lesson/SectionDone";
 import { HeapPlayer } from "@/components/player/HeapPlayer";
 import { HeapViz } from "@/components/player/HeapViz";
 import { SortedArrayPlayer } from "@/components/player/SortedArrayPlayer";
@@ -11,29 +10,17 @@ import { PQDemo } from "@/components/lesson/PQDemo";
 import { topics } from "@/content/topics";
 
 const sections = topics.find((t) => t.id === "heap")!.sections;
-export const toc = sections.map((s) => ({ id: s.id, no: s.no, title: s.title }));
 
 // ต้นไม้ตัวอย่างจากสไลด์หน้า 6 (12 ตัว) ใช้ทั้งหัวข้อ 1.1 และ 1.2
 const SLIDE_HEAP = [95, 82, 51, 63, 70, 37, 10, 43, 27, 55, 34, 30];
 
-function Section({ k, children }: { k: number; children: React.ReactNode }) {
-  const s = sections[k];
-  return (
-    <section id={s.id} aria-labelledby={`${s.id}-h`} className="mt-16 scroll-mt-4 max-w-3xl">
-      <h2 id={`${s.id}-h`} lang="en" className="font-display text-2xl font-bold"><span className="mr-3 font-mono text-lg text-accent-text">{s.no}</span>{s.title}</h2>
-      <div className="mt-4 space-y-4 text-lg [&_code]:font-mono [&_code]:text-base">{children}</div>
-      <SectionDone id={s.id} />
-    </section>
-  );
-}
-
 const Code = ({ children }: { children: React.ReactNode }) => <code lang="en" className="rounded bg-accent-soft px-1.5">{children}</code>;
-const Wide = ({ children }: { children: React.ReactNode }) => <div className="max-w-6xl">{children}</div>;
+// ตัวเล่นและภาพกว้างเต็มพื้นที่เนื้อหา ส่วนตัวหนังสือถูกจำกัดที่ max-w-3xl โดย SectionBody
+const Wide = ({ children }: { children: React.ReactNode }) => <div data-wide>{children}</div>;
 
-export function Sections() {
-  return (
-    <>
-      <Section k={0}>
+const bodies: React.ReactNode[] = [
+  // 1
+  <>
         <p>heap คือ binary tree ที่ต้องมีสองข้อนี้พร้อมกัน</p>
         <ol className="list-decimal space-y-1 pl-6">
           <li>เป็น <b lang="en">complete binary tree</b> คือเติม node ครบทีละชั้นจากบนลงล่าง ชั้นสุดท้ายเติมจากซ้ายไปขวา ไม่มีช่องว่าง</li>
@@ -57,9 +44,9 @@ export function Sections() {
           { text: "ต้อง ซ้ายน้อยกว่าขวา", ok: false, why: "นั่นเป็นกฎของ BST ไม่ใช่ heap" },
           { text: "ต้อง ซ้ายมากกว่าขวา", ok: false, why: "heap ไม่ได้กำหนดลำดับระหว่างพี่น้องเลย" },
         ]} />
-      </Section>
-
-      <Section k={1}>
+  </>,
+  // 2
+  <>
         <p>เก็บ heap ใน array ธรรมดา ไม่ต้องมี pointer แต่ละ node เก็บในช่องของ array และตำแหน่งในต้นไม้ตรงกับ index เรียงจากซ้ายไปขวาทีละชั้น <b>index 0 คือ root</b> index 1 คือลูกซ้ายของ root และต่อไปเรื่อย ๆ</p>
         <p>heap เป็น complete tree ดังนั้น array เต็มตั้งแต่ index 0 ถึง <M tex="n-1" /> (<M tex="n" /> คือจำนวน node) ไม่มีช่องว่างตรงกลาง จึงหาญาติของ node ที่ index <M tex="i" /> ได้ด้วยสูตร</p>
         <M block tex="\begin{aligned}\mathrm{parent}(i) &= \lfloor (i-1)/2 \rfloor \\ \mathrm{leftChild}(i) &= 2i+1 \\ \mathrm{rightChild}(i) &= 2i+2\end{aligned}" />
@@ -73,9 +60,9 @@ export function Sections() {
           { text: "3", ok: false, why: "3 คือ (5 + 1) / 2 สูตรของพ่อคือ (i − 1) / 2 เพราะ index เริ่มที่ 0" },
           { text: "1", ok: false, why: "ถ้าพ่ออยู่ index 1 ลูกจะอยู่ที่ 3 กับ 4 ส่วน index 5 กับ 6 เป็นลูกของ index 2" },
         ]} />
-      </Section>
-
-      <Section k={2}>
+  </>,
+  // 3
+  <>
         <p>heap มีสองการดำเนินการหลัก คือ <b>insert</b> ใส่ item ใหม่ และ <b>removeMax</b> เอา item ที่ key ใหญ่สุดออก สองตัวนี้ต้องรักษาทั้งความเป็น complete tree และ heap-order</p>
         <h3 className="pt-2 font-display text-xl font-bold">Insert</h3>
         <ol className="list-decimal space-y-1 pl-6">
@@ -97,18 +84,18 @@ export function Sections() {
           <li>heap-order อาจเสียที่ root จึงเรียก <Code>maxHeapify(A, 0)</Code> (ที่เพิ่งเล่นข้างบน) ให้มันจมลงไป</li>
         </ol>
         <Wide><HeapPlayer fn="removeMax" id="p-removemax" /></Wide>
-      </Section>
-
-      <Section k={3}>
+  </>,
+  // 4
+  <>
         <p>heap เป็น complete binary tree ความสูงจึงเป็น <M tex="O(\log n)" /> (จากทฤษฎีของ complete binary tree ในบท BST)</p>
         <ul className="list-disc space-y-2 pl-6">
           <li><b>insert</b>: กรณีแย่สุด item ใหม่ต้องขึ้นไปถึง root ใช้เวลาตามความสูง <M tex="O(\log n)" /></li>
           <li><b>removeMax</b>: กรณีแย่สุด item ที่ย้ายมาไว้ root ต้องจมลงไปถึง leaf ก็ตามความสูง <M tex="O(\log n)" /></li>
         </ul>
         <PathDemo />
-      </Section>
-
-      <Section k={4}>
+  </>,
+  // 5
+  <>
         <p>heap ใช้เรียงข้อมูลได้ เรียกว่า <b lang="en">heapsort</b> มีสองแบบในสไลด์</p>
         <p><b>แบบแรก</b> ใส่ item ทุกตัวจาก array ลง heap (insert ครั้งละตัว) แล้ว removeMax ทีละตัวใส่กลับ array จนว่าง ใช้เวลา <M tex="O(n\log n)" /> (ทั้งสองขั้นขั้นละ <M tex="O(n\log n)" />) แต่ต้องมีโครงสร้าง heap เพิ่ม <M tex="O(n)" /> จึง<b>ไม่ใช่ in-place</b> (in-place คือใช้ที่เพิ่มแค่ <M tex="O(1)" /> นอกจาก array ที่จะเรียง)</p>
         <p><b>แบบที่สอง</b> เร็วกว่าและประหยัดที่กว่า</p>
@@ -124,16 +111,16 @@ export function Sections() {
         <M block tex="\sum_{k=1}^{d} 2^{d-k}\,k \;=\; 2^d \sum_{k=1}^{d} \frac{k}{2^k} \;<\; 2^d \cdot 2 \;\le\; 2n" />
         <p>เพราะ <M tex="\sum_{k=1}^{\infty} k/2^k = 2" /> (สไลด์พิสูจน์โดยแตก <M tex="1/2 + 2/4 + 3/8 + \dots" /> เป็นแถวของอนุกรมเรขาคณิต ได้ <M tex="1 + 1/2 + 1/4 + \dots = 2" />) แปลว่า buildMaxHeap เป็น <M tex="O(n)" /> ไม่ใช่ <M tex="O(n\log n)" /></p>
         <p>heapSort ทั้งก้อน: buildMaxHeap <M tex="O(n)" /> รวมกับ maxHeapify <M tex="n-1" /> ครั้ง ครั้งละ <M tex="O(\log n)" /> ได้ <M tex="O(n\log n)" /> ในกรณีแย่สุด</p>
-      </Section>
-
-      <Section k={5}>
+  </>,
+  // 6
+  <>
         <p><b>priority queue</b> (PQ) คือ container ที่ใส่ item ที่มี priority เข้าไปได้ และเอาออกตามลำดับ priority ไม่ใช่ตามลำดับที่ใส่ แต่ละ item อยู่ในรูป <M tex="(i, p(i))" /> เมื่อ <M tex="p(i)" /> คือ priority ของ item <M tex="i" /> เวอร์ชันของสไลด์ removeMax เอาตัวที่ priority มากสุดออกก่อน</p>
         <p>priority เป็น object ชนิดไหนก็ได้ ขอแค่มี <i lang="en">total order</i> คือเทียบสอง item ไหนก็บอกได้เสมอว่าอันไหนมาก่อน</p>
         <p>ภาพด้านล่างทำตามรูปสไลด์หน้า 31 ใส่ (B, &quot;3&quot;), (A, &quot;1&quot;), (C, &quot;4&quot;), (D, &quot;2&quot;) แล้วใน PQ ตัวที่อยู่ front คือ (A, &quot;1&quot;) ตัวนี้ออกก่อนตอน removeMax แปลว่ารูปนี้ถือว่า<b>เลขน้อยสำคัญกว่า</b> เหมือนอันดับ 1 มาก่อนอันดับ 2 คำว่า &quot;max&quot; หมายถึง priority สูงสุด ไม่ได้แปลว่าตัวเลขมากสุดเสมอ ขึ้นกับว่า total order นิยามไว้แบบไหน</p>
         <PQDemo />
-      </Section>
-
-      <Section k={6}>
+  </>,
+  // 7
+  <>
         <p>PQ มีการดำเนินการพื้นฐาน 5 อย่าง</p>
         <div className="overflow-x-auto"><table className="w-full border-collapse text-base" lang="en">
           <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-2 pr-4">operation</th><th>ทำอะไร</th></tr></thead>
@@ -146,9 +133,9 @@ export function Sections() {
           </tbody>
         </table></div>
         <PQDemo full />
-      </Section>
-
-      <Section k={7}>
+  </>,
+  // 8
+  <>
         <p>ในสไลด์ ผู้ออกแบบ ADT กำหนดสอง interface ก่อน แล้วคลาส <Code>PQ</Code> ค่อย implement</p>
         <ul className="list-disc space-y-2 pl-6">
           <li><Code>PQItem</Code>: ตัว item ต้องมี <Code>toString()</Code> พิมพ์ข้อมูล, <Code>getPriority()</Code> คืน priority และ <Code>compareTo(other)</Code> เทียบ priority ของ item นี้กับอีกตัว คืนค่ามากกว่า, เท่ากับ, หรือน้อยกว่า 0 เมื่อ priority ของตัวนี้ มากกว่า, เท่ากับ, หรือน้อยกว่า</li>
@@ -156,9 +143,9 @@ export function Sections() {
         </ul>
         <InterfaceDiagram />
         <p>แยกแบบนี้เพื่อให้เลือก implement ได้หลายวิธี (sorted array หรือ heap) โดยโค้ดที่เรียกใช้ PQ ไม่ต้องเปลี่ยน</p>
-      </Section>
-
-      <Section k={8}>
+  </>,
+  // 9
+  <>
         <p>สไลด์ implement สองแบบ ทั้งสองเก็บ item ใน array <Code>item[]</Code> กับตัวนับ <Code>nItems</Code></p>
         <h3 className="pt-2 font-display text-xl font-bold">แบบที่ 1: sorted array</h3>
         <p>เรียง array ตาม priority ให้ตัวที่ priority มากสุดอยู่ท้าย array เสมอ</p>
@@ -173,9 +160,9 @@ export function Sections() {
         <Wide><SortedArrayPlayer id="p-sorted" /></Wide>
         <h3 className="pt-2 font-display text-xl font-bold">แบบที่ 2: heap</h3>
         <p>ใช้ array เป็น max-heap เลย มี <Code>parent</Code>, <Code>leftChild</Code>, <Code>rightChild</Code> เป็น private method (เรียกได้เฉพาะจาก method ในคลาสนี้เอง คนใช้ PQ ไม่ต้องรู้ว่าข้างในเป็น heap) ด้วยสูตรเดียวกับหัวข้อ 1.2 และมี <Code>maxHeapify</Code>, <Code>insert</Code>, <Code>removeMax</Code> ตรงกับที่เรียนในหัวข้อ 1.3 (insert เช็ค <Code>nItems == item.length</Code> แล้วโยน <Code>PQFullException</Code> ก่อนเหมือนแบบ sorted array) แค่เทียบ key ด้วย <Code>compareTo</Code> และใช้ <Code>nItems</Code> แทน <Code>n</Code> ส่วน <Code>max()</Code> คืน <Code>item[0]</Code></p>
-      </Section>
-
-      <Section k={9}>
+  </>,
+  // 10
+  <>
         <div className="overflow-x-auto"><table className="w-full border-collapse text-base" lang="en">
           <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-2 pr-4">operation</th><th className="pr-4">sorted array</th><th>heap</th></tr></thead>
           <tbody className="[&_td]:border-b [&_td]:border-faint [&_td]:py-2 [&_td]:pr-4 [&_td:first-child]:font-mono">
@@ -194,7 +181,12 @@ export function Sections() {
           { text: "heap", ok: true, why: "ทั้ง insert และ removeMax เป็น O(log n) ส่วน sorted array ต้องจ่าย O(n) ตอน insert ในกรณีแย่สุด" },
           { text: "sorted array", ok: false, why: "removeMax เร็วจริง (O(1)) แต่ insert กรณีแย่สุดเป็น O(n) ถ้าใส่บ่อยจะคุ้มน้อยกว่า heap" },
         ]} />
-      </Section>
-    </>
-  );
+  </>
+];
+
+/** เนื้อหาหัวข้อที่ k (0 = 1.1) ตัวหนังสือกว้างไม่เกิน max-w-3xl ส่วน Wide กว้างเต็ม */
+export function SectionBody({ k }: { k: number }) {
+  return <div className="space-y-4 text-lg [&_code]:font-mono [&_code]:text-base [&>*:not([data-wide])]:max-w-3xl">{bodies[k]}</div>;
 }
+
+export const sectionCount = sections.length;

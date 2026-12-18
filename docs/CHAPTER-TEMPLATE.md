@@ -10,8 +10,11 @@
 | `src/lib/algorithms/<topic>.ts` | อัลกอริทึมคืน `Step<S>[]` และ listing ของ pseudocode ที่คัดจากภาพสไลด์ | `heap.ts`, `sortedPQ.ts` |
 | `src/components/player/<X>Player.tsx` | ตัวป้อน step + ตัววาดภาพ ห่อด้วย `CodePlayer` | `HeapPlayer`, `SortedArrayPlayer` |
 | `src/components/player/<X>Viz.tsx` | วาดโครงสร้าง ไม่มี state ใช้ร่วมกับควิซได้ | `HeapViz` |
-| `src/app/learn/<topic>/sections.tsx` | เนื้อหาทุกหัวข้อ | |
-| `src/app/learn/<topic>/page.tsx` | หัวบท, `ProgressSummary`, สารบัญ, `<Sections/>`, ควิซ | |
+| `src/app/learn/<topic>/sections.tsx` | เนื้อหาทุกหัวข้อ export `SectionBody({k})` | |
+| `src/app/learn/<topic>/page.tsx` | แผนที่บท: หัวบท, `ProgressSummary`, `ChapterMap` | |
+| `src/app/learn/<topic>/[section]/page.tsx` | หน้าละหนึ่งหัวข้อ `/learn/<topic>/1-3` | |
+| `src/app/learn/<topic>/quiz/page.tsx` | ควิซท้ายบท | |
+| `src/lib/chapter.ts` | slug ของหัวข้อ, ก่อนหน้า/ถัดไป, หัวข้อที่ค้าง (ใช้ร่วมทุกบท) | |
 | `src/components/lesson/*` | ของที่กดได้เฉพาะหัวข้อ (ไม่ใช่ตัวเล่นโค้ด) | `PathDemo`, `PQDemo`, `CostCompare` |
 | `src/lib/quiz/<topic>Quiz.ts` | สร้างโจทย์จาก seed และตรวจคำตอบ ไม่มี React | `heapQuiz.ts` |
 | `src/content/<topic>Cards.ts` | แฟลชการ์ด ทุกใบมีที่มาในสไลด์ | `heapCards.ts` |
@@ -23,6 +26,20 @@
 - listing คัดจากภาพหน้า PDF บรรทัดต่อบรรทัด ใส่ comment บอกเลขหน้า เทสต์ต้องเช็คบรรทัดสำคัญ
 - ตัวนับ (เทียบ, เรียก, เลื่อน) เก็บใน `vars` นับเฉพาะสิ่งที่เกิดจริง เขียนกติกานับไว้ในบทเรียน
 - เทสต์: ตัวอย่างในสไลด์ + เฉลยการบ้าน + สุ่มอย่างน้อย 200 ชุดเช็คคุณสมบัติของโครงสร้าง
+
+## หน้าและการนำทาง
+
+- หนึ่งหัวข้อหนึ่งหน้า URL คือ id ที่ตัดชื่อบทออก: `heap-1-3` → `/learn/heap/1-3` ใช้ `sectionHref`/`sectionFromSlug` ใน `src/lib/chapter.ts`
+- id ใน `topics.ts` เป็นกุญแจของความคืบหน้า ห้ามเปลี่ยน แผนที่บทใส่ id เดิมไว้ที่แถวของหัวข้อ ลิงก์ `#heap-1-3` เก่าจึงยังลงตรงแถว
+- หน้าหัวข้อ: ลิงก์กลับแผนที่บท, หัวเรื่อง, `SectionBody`, `SectionDone`, `SectionNav` (ก่อนหน้า/ถัดไป หัวข้อสุดท้าย "ถัดไป" คือควิซ)
+- หน้าบท (`ChapterMap`): ปุ่ม "เริ่มเรียน" / "เรียนต่อ" / "ไปทำควิซ" ไปหัวข้อแรกที่ยังไม่ได้กดจบ, แต่ละแถวบอก "จบแล้ว" หรือ "ค้างอยู่ตรงนี้", แถวสุดท้ายคือควิซ
+- `[section]/page.tsx` ต้องมี `generateStaticParams` ครบทุกหัวข้อ และอ่าน `params` ใน `<Suspense>` (Next 16.3 Instant Navigations จะเตือนถ้าอ่านนอก Suspense) slug ที่ไม่มีเรียก `notFound()`
+
+## ความกว้าง
+
+- `main` กว้าง `max-w-6xl` ตัวเล่นและภาพห่อด้วย `Wide` (`data-wide`) จึงกว้างเต็มพื้นที่เนื้อหา ที่ 1280px บรรทัด `if` ที่ยาวที่สุดของ listing ต้องอ่านได้ครบโดยไม่ถูกตัด
+- ตัวหนังสือปกติ `SectionBody` จำกัดลูกที่ไม่ใช่ `Wide` ไว้ที่ `max-w-3xl` ห้ามใส่ `max-w-*` ที่ตัวห่อของหัวข้อ เพราะจะบีบ `Wide` ไปด้วย
+- ฟอนต์โค้ดปิด ligature ทั้งเว็บ (`globals.css`) ให้ `!=` `>=` `++` `--` แสดงตรงกับสไลด์ อย่าเปิดคืนในคอมโพเนนต์
 
 ## ตัวเล่น (`CodePlayer`)
 
@@ -62,9 +79,17 @@
 
 ## ความคืบหน้า
 
-- ทุก section มีปุ่ม `SectionDone` ใช้ id จาก `topics.ts`
-- `ProgressSummary` บนหน้าบท, `TopicProgress` ในหน้า `/learn` อ่านผ่าน `useProgress()` (localStorage ตอนนี้ Supabase ทีหลัง)
+- ทุก section มีปุ่ม `SectionDone` ท้ายหน้าหัวข้อ ใช้ id จาก `topics.ts`
+- `ProgressSummary` กับ `ChapterMap` บนหน้าบท, `TopicProgress` ในหน้า `/learn` อ่านผ่าน `useProgress()` (localStorage ตอนนี้ Supabase ทีหลัง)
 
 ## ก่อนบอกว่าบทจบ
 
-ใช้รายการ "บทหนึ่งถือว่าจบเมื่อ" ใน `.claude/autopilot.md` และเพิ่ม: ส่ง subagent รีวิวเทียบภาพสไลด์ทุกหน้าหนึ่งรอบ แก้ตามที่เจอ แล้ว `npm run check`
+- อ่านสไลด์ครบทุกหน้า ดูจากภาพหน้า ไม่ใช่แค่ข้อความที่ดึงมา
+- บทเรียนครบทุก section ใน `src/content/topics.ts` แต่ละ section มีหน้าของตัวเอง และมีภาพหรือของให้ลองกด
+- อัลกอริทึมคืนค่าเป็น step ชื่อฟังก์ชัน pseudocode และ index ตรงสไลด์
+- เทสต์เทียบกับตัวอย่างในสไลด์และเฉลยการบ้านของบทนั้น และเทสต์สุ่มอย่างน้อย 200 ชุดที่เช็คคุณสมบัติของโครงสร้าง
+- ควิซครบ 4 ระดับ สุ่มโจทย์ใหม่ได้ ตอบผิดบอกเหตุผล มีโจทย์แนวข้อสอบเก่าอย่างน้อย 2 แบบ
+- `docs/review/<topic>.md` บอกว่าแต่ละ section มาจากสไลด์หน้าไหน อะไรเสริมเอง
+- ส่ง subagent รีวิวเทียบภาพสไลด์ทุกหน้าหนึ่งรอบ แก้ตามที่เจอ
+- ดูหน้าจริงทั้งโหมดมืดและสว่าง ที่ 1280x850 และ 375x740 (แผนที่บท, ทุกหัวข้อ, ควิซ)
+- `npm run check` ผ่าน แล้ว commit

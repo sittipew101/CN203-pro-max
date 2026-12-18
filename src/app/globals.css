@@ -60,6 +60,8 @@
   body { background: var(--paper); color: var(--ink); line-height: 1.7; }
   h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
   :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+  /* ปิด ligature ของ JetBrains Mono ให้ != >= ++ -- แสดงเป็นตัวอักษรตรงกับสไลด์ */
+  code, pre, kbd, samp, .font-mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 }
 
 /* หัวเรื่องตัวขอบดำไส้ขาวแบบใน template ใช้กับหัวเรื่องหลักของหน้าเท่านั้น */
