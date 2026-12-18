@@ -29,7 +29,7 @@ export const topics: Topic[] = [
   {
     id: "heap", order: 1, title: "Heaps & Priority Queues", titleTh: "ฮีป",
     blurb: "ต้นไม้ที่ตัวใหญ่สุด (หรือเล็กสุด) อยู่บนยอดเสมอ",
-    part: "unconfirmed", ready: false,
+    part: "unconfirmed", ready: true,
     slides: ["CN203-Lec01-Heaps-PriorityQueues.pdf"], homework: ["hw01", "hw02"],
     sections: s("heap", [
       ["1.1", "What is a heap?"], ["1.2", "Implementation of a heap"],

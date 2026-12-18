@@ -27,10 +27,11 @@ interface Props {
   phase?: Phase;
   tags?: Tags;
   bad?: number[]; // node ที่ผิดกฎ heap ตอนตรวจก่อนเริ่ม
+  hideArray?: boolean; // ให้ผู้เรียกวาดแถว array เอง (เช่นควิซที่ต้องกดช่อง)
   n?: number; // ขนาด heap ปัจจุบัน ช่อง a[n..] คือส่วนที่เรียงแล้ว (heapSort) วาดในแถว array เท่านั้น
 }
 
-export function HeapViz({ a, focus = [], phase = "other", tags = {}, bad = [], n = a.length }: Props) {
+export function HeapViz({ a, focus = [], phase = "other", tags = {}, bad = [], n = a.length, hideArray }: Props) {
   const show = (v: number) => (Number.isNaN(v) ? "" : v);
   const levels = Math.max(1, Math.floor(Math.log2(Math.max(n, 1))) + 1);
   return (
@@ -53,7 +54,7 @@ export function HeapViz({ a, focus = [], phase = "other", tags = {}, bad = [], n
           );
         })}
       </svg>
-      <ol aria-label="array" className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-x-1.5 gap-y-2.5">
+      <ol aria-label="array" hidden={hideArray} className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-x-1.5 gap-y-2.5">
         {a.map((v, i) => {
           const s = look(i, focus, phase, bad);
           const sorted = i >= n; // เรียงเสร็จแล้ว ใช้พื้น accent-soft ตาม DESIGN.md ("เสร็จแล้ว")

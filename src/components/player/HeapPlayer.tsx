@@ -62,6 +62,8 @@ export function HeapPlayer({ fn, id }: { fn: HeapFn; id: string }) {
   const [error, setError] = useState<{ msg: string; a?: number[]; bad?: number[] } | null>(null);
   const [k, setK] = useState(0);
   const [open, setOpen] = useState(false);
+  // แถบปุ่มจะติดขอบจอก็ต่อเมื่อตัวเล่นนี้อยู่ในจอพอสมควร ไม่งั้นแถบของตัวเล่นที่ยังไม่ถึงจะไปบังเนื้อหาด้านบน
+  const [pinned, setPinned] = useState(false);
 
   const steps = useMemo(() => runHeap(fn, run.a, run.arg), [fn, run]);
   const last = steps.length - 1;
@@ -70,6 +72,14 @@ export function HeapPlayer({ fn, id }: { fn: HeapFn; id: string }) {
   const next = useCallback(() => setK((x) => Math.min(x + 1, last)), [last]);
   const prev = useCallback(() => setK((x) => Math.max(x - 1, 0)), []);
   const reset = useCallback(() => setK(0), []);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setPinned(e.intersectionRect.height >= Math.min(320, e.boundingClientRect.height * 0.5)), { threshold: Array.from({ length: 21 }, (_, k) => k / 20) });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -190,7 +200,7 @@ export function HeapPlayer({ fn, id }: { fn: HeapFn; id: string }) {
         </form>
       </details>
 
-      <div className="sticky bottom-0 z-20 order-2 -mx-5 mt-6 border-t-[1.5px] border-line bg-paper px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+      <div className={`${pinned ? "sticky bottom-0 z-20" : ""} order-2 -mx-5 mt-6 border-t-[1.5px] border-line bg-paper px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3`}>
         <p aria-live="polite" aria-atomic className="mx-auto mb-2 flex h-[5.25rem] max-w-xl items-center overflow-y-auto rounded-xl bg-card px-3 py-1.5 text-sm leading-snug sm:h-[3.5rem] sm:text-base">{step.explain}</p>
         <div className="mx-auto flex max-w-xl items-center gap-2">
           <button onClick={prev} disabled={k === 0} className="min-h-12 flex-1 rounded-xl border-[1.5px] border-line bg-card font-semibold disabled:opacity-40"><span aria-hidden>← </span>ถอยหลัง</button>

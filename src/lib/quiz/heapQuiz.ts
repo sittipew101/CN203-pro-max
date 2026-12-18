@@ -131,3 +131,19 @@ export function check(q: Question, answer: Answer): Result {
   const ok = q.variant === "build-result" ? "array" in answer && JSON.stringify(answer.array) === JSON.stringify(q.answer) : "value" in answer && answer.value === q.answer;
   return { ok, why: `คำตอบคือ ${Array.isArray(q.answer) ? `[${q.answer.join(", ")}]` : q.answer}.${note}` };
 }
+
+/** ทักษะที่ควิซแต่ละแบบวัด ใช้ให้ปุ่มซ่อมจุดที่พลาดเลือกแบบโจทย์ */
+export const SKILL_KINDS: Record<string, QuizKind[]> = {
+  "heap-heapify-flow": ["predict-next"],
+  "heap-sift-down": ["do-it", "spot-error"],
+  "heap-compare-count": ["exam-calc"],
+  "heap-build-result": ["exam-calc"],
+  "heap-concepts": [], // ซ่อมด้วยแฟลชการ์ด
+};
+export const SKILL_LABEL: Record<string, string> = {
+  "heap-heapify-flow": "ลำดับบรรทัดของ maxHeapify",
+  "heap-sift-down": "การจม (sift down) ของ node",
+  "heap-compare-count": "นับการเปรียบเทียบและการเรียก maxHeapify",
+  "heap-build-result": "ผลของ buildMaxHeap",
+  "heap-concepts": "ความหมายและสูตรของ heap",
+};

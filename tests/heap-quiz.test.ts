@@ -115,3 +115,13 @@ describe("exam-calc", () => {
     }
   });
 });
+
+describe("SKILL_KINDS", () => {
+  it("ทุกทักษะที่ makeQuestion ออกให้ มีแบบโจทย์สำหรับซ่อม และแบบนั้นออกทักษะเดิมจริง", async () => {
+    const { SKILL_KINDS } = await import("@/lib/quiz/heapQuiz");
+    for (const kind of QUIZ_KINDS) for (const s of seeds.slice(0, 40)) {
+      const q = makeQuestion(kind, s);
+      expect(SKILL_KINDS[q.skill], q.skill).toContain(kind);
+    }
+  });
+});

@@ -12,7 +12,9 @@ Next.js 16 (App Router), TypeScript, Tailwind 4, Vitest และ Supabase (Auth
 | `src/lib/exams.ts` | คำนวณสถิติข้อสอบ | พร้อม |
 | `src/lib/algorithms/` | อัลกอริทึมที่คืนค่าเป็น step | มีบท Heap แล้ว |
 | `src/components/player/` | ตัวเล่นโค้ดคู่ภาพ | มี maxHeapify แล้ว (`HeapifyPlayer`, `HeapViz`) |
-| `src/components/quiz/` | ควิซแต่ละแบบ | ต้องสร้าง |
+| `src/components/quiz/` | ควิซแต่ละแบบ (Quiz, Questions, Flashcards) | มีสำหรับบท Heap |
+| `src/lib/quiz/` | สร้างโจทย์จาก step engine และตรวจคำตอบ (ไม่มี React) | มีสำหรับบท Heap |
+| `src/lib/progress.ts` | ความคืบหน้าใน localStorage ผ่าน interface เดียว | พร้อม |
 | `src/lib/supabase/` | client ฝั่ง browser และ server | ต้องสร้าง |
 | `supabase/migrations/` | ตารางและสิทธิ์ | เขียนและเทสต์ในเครื่องแล้ว ยังไม่เคยรันบน Supabase จริง |
 | `tests/` | เทสต์ข้อมูลและ RLS | พร้อม |
