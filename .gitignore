@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- CN203 ---
+# งานของอาจารย์และข้อมูลส่วนตัวของคนอื่น ห้าม commit
+docs/source/
+docs/design-reference/
+
+next-env.d.ts
+.vercel
+.DS_Store
