@@ -113,7 +113,7 @@ export function makeQuestion(kind: HKind, seed: number): Question {
       const plOpts = options4(r, pl, [pl + 1, pl - 1, 1], 1, 5);
       const h0 = hashOf(s.k, cfg.N);
       const h0Opts = options4(r, h0, [(h0 + 1) % cfg.N, Math.floor(s.k / cfg.N)], 0, cfg.N - 1);
-      return { kind, id, skill: "hash-do", prompt: `${METHOD_LABEL[cfg.method]}, N = ${cfg.N}: ${formula(cfg)} insert key ${s.k} ลงตารางนี้ ตอบทีละคำถาม`, tables: [{ label: "ก่อน insert", table: s.table, hi: [hashOf(s.k, cfg.N)] }],
+      return { kind, id, skill: "hash-do", prompt: `${METHOD_LABEL[cfg.method]}, N = ${cfg.N}: ${formula(cfg)} insert key ${s.k} ลงตารางนี้ ตอบทีละคำถาม`, tables: [{ label: "ก่อน insert", table: s.table }],
         parts: [
           { prompt: `h(${s.k}) = ${s.k} mod ${cfg.N} คือช่องไหน`, options: h0Opts.map(String), answer: h0Opts.indexOf(h0), whys: h0Opts.map((o) => (o === h0 ? `ถูก ${s.k} mod ${cfg.N} = ${h0}` : `ไม่ใช่ ${s.k} mod ${cfg.N} = ${h0}`)) },
           { prompt: "ลองกี่ครั้ง (probe length) จนเจอช่องว่าง", options: plOpts.map(String), answer: plOpts.indexOf(pl), whys: plOpts.map((o) => (o === pl ? `ถูก ลอง ${s.seq.join(" → ")} ช่องสุดท้ายว่าง นับ ${pl} ครั้งรวมช่องว่าง` : `ไม่ใช่ ลำดับช่องคือ ${s.seq.join(" → ")} มี ${pl} ช่อง`)) },

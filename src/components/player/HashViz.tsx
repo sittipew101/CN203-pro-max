@@ -2,7 +2,7 @@ import type { Cell } from "@/lib/algorithms/hash";
 
 // ภาพ hash table: open addressing เป็นแถวของช่อง (index อยู่เหนือช่อง) ส่วน chaining เป็นแถวตั้งที่แต่ละช่องมี linked list
 // ไม่มี state ใช้ร่วมกับควิซได้
-const cell = "grid h-10 min-w-10 place-items-center border-[1.5px] border-line bg-card px-1 font-mono text-sm font-bold";
+const cell = "grid h-10 min-w-10 place-items-center border-[1.5px] px-1 font-mono text-sm font-bold";
 
 export function HashOpenViz({ table, hi = [], tail = [], label }: { table: Cell[]; hi?: number[]; tail?: number[]; label?: string }) {
   return (
@@ -10,7 +10,7 @@ export function HashOpenViz({ table, hi = [], tail = [], label }: { table: Cell[
       {table.map((c, i) => (
         <div key={i} className="flex flex-col items-center">
           <span className={`font-mono text-xs ${hi.includes(i) ? "font-bold text-ink" : "text-ink-soft"}`}>{i}</span>
-          <span className={`${cell} ${hi.includes(i) ? "border-on-accent bg-accent text-on-accent" : tail.includes(i) ? "bg-accent-soft" : ""}`}>{c ?? ""}</span>
+          <span className={`${cell} ${hi.includes(i) ? "border-on-accent bg-accent text-on-accent" : tail.includes(i) ? "border-line bg-accent-soft" : "border-line bg-card"}`}>{c ?? ""}</span>
         </div>
       ))}
     </div>
