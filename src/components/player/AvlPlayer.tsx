@@ -14,15 +14,18 @@ interface Preset { label: string; tree: Spec | null; op: "insert" | "remove"; k:
 // ต้นไม้ของแต่ละ preset คัดจากภาพสไลด์/ข้อสอบ (ตัวเลขทั้งหมดอ่านจากภาพ)
 const SLIDE_EX2: Spec = [44, [17, null, [32]], [78, [50, [48], [62]], [88]]];
 export const presets: Preset[] = [
+  { label: "สไลด์หน้า 9-11: insert 48 (ยังเป็น AVL)", tree: [78, [50, null, [62]], [88]], op: "insert", k: 48 },
+  { label: "สไลด์หน้า 9-11: insert 55 (ไม่เป็น AVL แล้ว)", tree: [78, [50, [48], [62]], [88]], op: "insert", k: 55 },
   { label: "สไลด์หน้า 15-16: insert 92 (case 1)", tree: [36, [27, [11]], [54, [42], [71, [63], [88]]]], op: "insert", k: 92 },
   { label: "สไลด์หน้า 17-18: insert 54 (case 4)", tree: SLIDE_EX2, op: "insert", k: 54 },
   { label: "สไลด์หน้า 21-22: remove 32 (case 3)", tree: SLIDE_EX2, op: "remove", k: 32 },
+  { label: "สไลด์หน้า 23-24: remove 17 (ลูกเดียว, case 3)", tree: SLIDE_EX2, op: "remove", k: 17 },
   { label: "สไลด์หน้า 25-26: remove 44 (successor 48)", tree: SLIDE_EX2, op: "remove", k: 44 },
   { label: "สไลด์หน้า 27-30: remove 78 (y มี BF 0, หมุนเดี่ยว)", tree: SLIDE_EX2, op: "remove", k: 78, tie: "single" },
   { label: "สไลด์หน้า 27-30: remove 78 (y มี BF 0, หมุนคู่)", tree: SLIDE_EX2, op: "remove", k: 78, tie: "double" },
   { label: "สไลด์หน้า 32-34: remove 9 (หมุนสองรอบ)", tree: [9, [4, [2, [1], [3]], [7, [5, null, [6]], [8]]], [11, [10], [12, null, [13]]]], op: "remove", k: 9 },
-  { label: "Hw03 ข้อ 3(ก) กลางภาค 2548: insert 52", tree: [62, [44, [17], [50, [48], [54]]], [78, null, [88]]], op: "insert", k: 52 },
-  { label: "Hw03 ข้อ 3(ข) กลางภาค 2548: remove 62", tree: [62, [44, [17], [50, [48], [54]]], [78, null, [88]]], op: "remove", k: 62 },
+  { label: "Hw03 ข้อ 3(ก) (ข้อสอบกลางภาค 2548): insert 52", tree: [62, [44, [17], [50, [48], [54]]], [78, null, [88]]], op: "insert", k: 52 },
+  { label: "Hw03 ข้อ 3(ข) (ข้อสอบกลางภาค 2548): remove 62", tree: [62, [44, [17], [50, [48], [54]]], [78, null, [88]]], op: "remove", k: 62 },
   { label: "กลางภาค 1/2552 ข้อ 5ก: insert 14", tree: [15, [4, [2, null, [3]], [10, [7], [12, null, [13]]]], [18, [16], [20, [19]]]], op: "insert", k: 14 },
   { label: "กลางภาค 1/2552 ข้อ 5ข: remove 15", tree: [15, [4, [2, null, [3]], [10, [7], [12, null, [13]]]], [18, [16], [20, [19]]]], op: "remove", k: 15 },
 ];
