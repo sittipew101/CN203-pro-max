@@ -4,7 +4,8 @@ import type { Step } from "./step";
 // สไลด์อธิบาย split/transfer/fusion เป็นภาพกับข้อความ ไม่มี pseudocode listing ด้านล่างเป็นของเราเรียบเรียงจากหน้า 17-31
 // และเอกสาร TopDownDeletion ตัวเลือก sibling เมื่อ transfer ได้ทั้งสองข้าง: เลือกซ้ายก่อน (สไลด์ไม่ระบุ)
 
-export interface T { id: number; keys: number[]; kids: T[] }
+/** slot = ลิงก์ช่องที่เท่าไรของพ่อ ใช้เฉพาะ multi-way tree ที่มีบางช่องว่าง (สไลด์หน้า 10-11) */
+export interface T { id: number; keys: number[]; kids: T[]; slot?: number }
 export interface S234 {
   root: T | null;
   /** node ที่กำลังพิจารณา */
@@ -78,13 +79,14 @@ export const code234 = {
 
 let nextId = 1;
 const mk = (keys: number[], kids: T[] = []): T => ({ id: nextId++, keys, kids });
+export const mkNode = mk;
 export function build(spec: Spec | null): T | null {
   if (!spec) return null;
   const [keys, ...kids] = spec;
   return mk([...keys], kids.map((k) => build(k)!));
 }
 export const shape = (t: T | null): Spec | null => (t ? ([t.keys, ...t.kids.map((k) => shape(k)!)] as Spec) : null);
-export const clone = (t: T | null): T | null => (t ? { id: t.id, keys: [...t.keys], kids: t.kids.map((k) => clone(k)!) } : null);
+export const clone = (t: T | null): T | null => (t ? { id: t.id, keys: [...t.keys], kids: t.kids.map((k) => clone(k)!), ...(t.slot !== undefined ? { slot: t.slot } : {}) } : null);
 export const inorder = (t: T | null): number[] => (t ? t.keys.flatMap((k, i) => [...(t.kids[i] ? inorder(t.kids[i]) : []), k]).concat(t.kids[t.keys.length] ? inorder(t.kids[t.keys.length]) : []) : []);
 export const height = (t: T | null): number => (!t ? -1 : t.kids.length ? 1 + height(t.kids[0]) : 0);
 export const countKeys = (t: T | null): number => (t ? t.keys.length + t.kids.reduce((s, k) => s + countKeys(k), 0) : 0);
@@ -158,7 +160,7 @@ function splitOverflow(r: Run, v: T, line: number): T {
   let parent = u;
   if (!u) { parent = mk([k3], [v, right]); r.root = parent; }
   else { u.keys.splice(i, 0, k3); u.kids.splice(i + 1, 0, right); }
-  r.snap(line, `split: ${k1} ${k2} อยู่ใน v', ${k4} อยู่ใน v'', ${k3} ขึ้นไปที่ ${u ? "พ่อ" : "root ใหม่"}`, { hi: [v, right, parent!], mark: k3 });
+  r.snap(line, `split: ${k1} ${k2} อยู่ใน v', ${k4} อยู่ใน v'', ${k3} ขึ้นไปที่ ${u ? "พ่อ" : "root ใหม่"}`, { hi: [v, right, parent!], mark: k3, vars: { up: k3 } });
   return parent!;
 }
 
@@ -209,7 +211,7 @@ export function insertTD(root: T | null, k: number): Step<S234>[] {
       r.snap(3, `เจอ 4-node (${KEYS(v)}) บนทางลง ต้อง split ก่อน`, { hi: [v], bad: [v], mark: k });
       const { top, left, right } = splitFull(r, v);
       v = k < b ? left : right;
-      r.snap(4, `split: ${b} ขึ้นไปที่${top.keys.length === 1 && top === r.root && top.kids.length === 2 ? " root ใหม่" : "พ่อ"} ที่เหลือแยกเป็นสองลูก ${k} ต้องไปทาง (${KEYS(v)})`, { hi: [left, right, top], mark: b });
+      r.snap(4, `split: ${b} ขึ้นไปที่${top.keys.length === 1 && top === r.root && top.kids.length === 2 ? " root ใหม่" : "พ่อ"} ที่เหลือแยกเป็นสองลูก ${k} ต้องไปทาง (${KEYS(v)})`, { hi: [left, right, top], mark: b, vars: { up: b } });
     }
     if (!v.kids.length) break;
     v = v.kids[sideOf(k, v)];
@@ -221,12 +223,14 @@ export function insertTD(root: T | null, k: number): Step<S234>[] {
   return r.steps;
 }
 
-const pickSib = (u: T, i: number): { w: T; side: "l" | "r"; rich: boolean } => {
+const pickSib = (u: T, i: number): { w: T; side: "l" | "r"; rich: boolean; tie: boolean } => {
   const l = i > 0 ? u.kids[i - 1] : undefined;
   const rr = i < u.kids.length - 1 ? u.kids[i + 1] : undefined;
-  if (l && l.keys.length >= 2) return { w: l, side: "l", rich: true };
-  if (rr && rr.keys.length >= 2) return { w: rr, side: "r", rich: true };
-  return l ? { w: l, side: "l", rich: false } : { w: rr!, side: "r", rich: false };
+  // tie = มีสองข้างและทางเลือกให้ผลต่างกัน (ทั้งคู่ให้ได้ หรือทั้งคู่ให้ไม่ได้) สไลด์ไม่บอกว่าเลือกข้างไหน เราเลือกซ้าย
+  const tie = !!l && !!rr && (l.keys.length >= 2) === (rr.keys.length >= 2);
+  if (l && l.keys.length >= 2) return { w: l, side: "l", rich: true, tie };
+  if (rr && rr.keys.length >= 2) return { w: rr, side: "r", rich: true, tie };
+  return l ? { w: l, side: "l", rich: false, tie } : { w: rr!, side: "r", rich: false, tie };
 };
 
 /** transfer: key ของพ่อลงมาที่ v และ key ของพี่น้องขึ้นไปที่พ่อ (หน้า 29) */
@@ -280,8 +284,8 @@ export function removeBU(root: T | null, k: number): Step<S234>[] {
   while (v.keys.length === 0) {
     const { u, i } = r.loc(v);
     if (!u) { r.root = null; r.snap(5, "root ว่าง ต้นไม้ว่าง", {}); return r.steps; }
-    const { w, side, rich } = pickSib(u, i);
-    r.snap(5, `node ว่าง (underflow) พี่น้องข้าง${side === "l" ? "ซ้าย" : "ขวา"} (${KEYS(w)}) ${rich ? "มี 2 key ขึ้นไป ทำ transfer ได้" : "มี 1 key ให้ไม่ได้ ต้องทำ fusion"}`, { hi: [v, w, u], bad: [v] });
+    const { w, side, rich, tie } = pickSib(u, i);
+    r.snap(5, `node ว่าง (underflow) พี่น้องข้าง${side === "l" ? "ซ้าย" : "ขวา"} (${KEYS(w)}) ${rich ? "มี 2 key ขึ้นไป ทำ transfer ได้" : "มี 1 key ให้ไม่ได้ ต้องทำ fusion"}`, { hi: [v, w, u], bad: [v], vars: { act: rich ? "transfer" : "fusion", side, tie: tie ? 1 : 0 } });
     if (rich) { transfer(r, v, u, i, w, side, 7); return r.steps; }
     const merged = fusion(r, v, u, i, w, side, 9);
     if (r.root === merged) return r.steps;
@@ -300,8 +304,8 @@ export function removeTD(root: T | null, k: number): Step<S234>[] {
   for (;;) {
     if (v !== r.root && v.keys.length === 1) {
       const { u, i } = r.loc(v);
-      const { w, side, rich } = pickSib(u!, i);
-      r.snap(3, `node (${KEYS(v)}) มี key เดียว ต้องเพิ่มก่อนลงต่อ พี่น้องข้าง${side === "l" ? "ซ้าย" : "ขวา"} (${KEYS(w)}) ${rich ? "มี 2 key ขึ้นไป จึง transfer" : "มี 1 key จึง fusion"}`, { hi: [v, w, u!], bad: [v] });
+      const { w, side, rich, tie } = pickSib(u!, i);
+      r.snap(3, `node (${KEYS(v)}) มี key เดียว ต้องเพิ่มก่อนลงต่อ พี่น้องข้าง${side === "l" ? "ซ้าย" : "ขวา"} (${KEYS(w)}) ${rich ? "มี 2 key ขึ้นไป จึง transfer" : "มี 1 key จึง fusion"}`, { hi: [v, w, u!], bad: [v], vars: { act: rich ? "transfer" : "fusion", side, tie: tie ? 1 : 0 } });
       if (rich) transfer(r, v, u!, i, w, side, 5);
       else v = fusion(r, v, u!, i, w, side, 7);
     }

@@ -149,3 +149,19 @@ describe("สุ่ม 200+ ชุด", () => {
     }
   });
 });
+
+import { mwBuild, mwSearch } from "@/lib/algorithms/multiway";
+describe("multi-way search (สไลด์หน้า 10-11)", () => {
+  const slide = () => mwBuild({ k: [50, 60, 80], c: { 0: { k: [30, 35] }, 1: { k: [58, 59], c: { 0: { k: [52, 54], c: { 2: { k: [57], c: { 0: { k: [55, 56] } } } } } } }, 2: { k: [63, 70, 73], c: { 0: { k: [61, 62] } } }, 3: { k: [96] } } });
+  it("search 62 สำเร็จ ผ่าน root → 63 70 73 → 61 62", () => {
+    const s = mwSearch(slide(), 62);
+    expect(s.at(-1)!.found).toBe(true);
+    expect(s.map((x) => x.node?.keys.join(" "))).toEqual(["50 60 80", "63 70 73", "61 62", "61 62"]);
+  });
+  it("search 51 ไม่สำเร็จที่ลิงก์ว่างใต้ 52 54", () => {
+    const s = mwSearch(slide(), 51);
+    expect(s.at(-1)!.found).toBe(false);
+    expect(s.at(-1)!.explain).toContain("ว่าง");
+    expect(s.length).toBe(4);
+  });
+});

@@ -63,7 +63,7 @@ export const topics: Topic[] = [
   {
     id: "tree-234", order: 4, title: "2-3-4 Trees", titleTh: "ต้นไม้ 2-3-4",
     blurb: "หนึ่ง node เก็บได้หลาย key ใบทุกใบอยู่ชั้นเดียวกัน",
-    part: "unconfirmed", ready: false,
+    part: "unconfirmed", ready: true,
     slides: ["CN203-Lec03B-234-Trees.pdf", "CN203-Lec03B-234-Trees-TopDownDeletion.pdf"], homework: ["hw04", "hw05"],
     sections: s("tree-234", [
       ["3b.1", "Multi-way search trees"], ["3b.2", "Searching in a multi-way search tree"],
