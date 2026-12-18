@@ -58,6 +58,7 @@ export function Sections() {
         <Wide><div className="max-w-md rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={SLIDE_HEAP} focus={[4, 1, 9, 10]} tags={{ 4: ["i"], 1: ["p"], 9: ["l"], 10: ["r"] }} /></div></Wide>
         <p className="text-base text-ink-soft">ถ้า i = 4 พ่อ (p) อยู่ที่ <M tex="\lfloor 3/2 \rfloor = 1" /> ลูกซ้าย (l) อยู่ที่ <M tex="2\cdot4+1 = 9" /> ลูกขวา (r) อยู่ที่ <M tex="2\cdot 4+2 = 10" /></p>
         <p>อีกข้อที่ใช้บ่อย: ใน heap ที่มี <M tex="n" /> ตัว <Code>A[n/2]</Code> ถึง <Code>A[n-1]</Code> เป็น leaf ทั้งหมด node ที่เป็น internal node ตัวสุดท้ายจึงอยู่ที่ index <M tex="n/2 - 1" /></p>
+        <p><b>ตัวอย่างแนวข้อสอบ</b> max-heap มี 2427 ตัว ค่าไม่ซ้ำกัน ค่าน้อยสุดอยู่ index ไหนได้บ้าง: ตัวน้อยสุดต้องไม่มีลูก (ถ้ามีลูก ลูกต้องน้อยกว่าไปอีก) จึงอยู่ใน leaf คือ <Code>A[1213]</Code> ถึง <Code>A[2426]</Code> (<M tex="n/2 = 1213" /> หารปัดลง) มี 1214 ตัว ถ้าจะหาว่าตัวน้อยสุดอยู่ตัวไหน ต้องเทียบ leaf ทุกตัวแบบหาค่าต่ำสุด ใช้ <M tex="1214 - 1 = 1213" /> ครั้ง</p>
         <InlineCheck id="1-2-parent" q="node ที่ index 5 มีพ่ออยู่ index อะไร" options={[
           { text: "2", ok: true, why: "(5 − 1) / 2 = 2" },
           { text: "3", ok: false, why: "3 คือ (5 + 1) / 2 สูตรของพ่อคือ (i − 1) / 2 เพราะ index เริ่มที่ 0" },
@@ -86,7 +87,7 @@ export function Sections() {
         <p><Code>maxHeapify(A, i)</Code> ซ่อมให้ subtree ที่ root อยู่ index <Code>i</Code> กลับเป็น max-heap โดยปล่อยให้ <Code>A[i]</Code> ลอยลง (float down) เงื่อนไขก่อนเรียกคือ subtree ของ leftChild(i) กับ rightChild(i) ต้องเป็น max-heap อยู่แล้ว มีแค่ <Code>A[i]</Code> ที่อาจเล็กกว่าลูก</p>
         <p>ลำดับในโค้ด: หา largest ระหว่าง i, l, r โดยเช็ค <Code>l &lt; n</Code> ก่อนเทียบ key (ถ้าไม่มีลูกก็ไม่เทียบ) ถ้า largest ไม่ใช่ i ให้สลับแล้วเรียกซ้ำที่ตำแหน่งที่ item ลงไป ถ้าเป็น i ก็จบ</p>
         <Wide><HeapPlayer fn="maxHeapify" id="p-heapify" /></Wide>
-        <p><b>ข้อสอบชอบถามจำนวนครั้ง</b> เจ้าของโปรเจกต์ยืนยันให้นับแบบนี้ (ยังไม่มีเฉลยทางการ) การเปรียบเทียบนับเฉพาะการเทียบ key ที่เกิดขึ้นจริง ถ้าลูกไม่มี (<Code>l &lt; n</Code> หรือ <Code>r &lt; n</Code> เป็นเท็จ) ตัว <Code>&amp;&amp;</Code> จะไม่เทียบ key จึงไม่นับ ส่วนการเรียก maxHeapify นับทุกครั้ง รวมครั้งที่ลงไปถึง leaf</p>
+        <p><b>ข้อสอบชอบถามจำนวนครั้ง</b> ยังไม่มีเฉลยทางการ เว็บนี้นับแบบนี้ การเปรียบเทียบนับเฉพาะการเทียบ key ที่เกิดขึ้นจริง ถ้าลูกไม่มี (<Code>l &lt; n</Code> หรือ <Code>r &lt; n</Code> เป็นเท็จ) ตัว <Code>&amp;&amp;</Code> จะไม่เทียบ key จึงไม่นับ ส่วนการเรียก maxHeapify นับทุกครั้ง รวมครั้งที่ลงไปถึง leaf</p>
       </Section>
 
       <Section k={3}>

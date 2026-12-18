@@ -102,6 +102,9 @@ export function checkMove(q: DoIt, done: number, move: Move): Result {
   if ("stop" in move) return { ok: false, why: `ยังหยุดไม่ได้ ${reason}` };
   const [x, y] = move.swap;
   if ((x === i && y === largest) || (x === largest && y === i)) return { ok: true, why: reason };
+  const other = x === i ? y : y === i ? x : -1;
+  if (other >= 0 && (other === l || other === l + 1) && cur[other] === cur[largest] && cur[other] > cur[i])
+    return { ok: false, why: `index ${other} (${cur[other]}) เท่ากับ index ${largest} (${cur[largest]}) แต่โค้ดในสไลด์ใช้ > ไม่ใช่ ≥ ถ้าเท่ากันจะคงตัวที่เจอก่อน (ลูกซ้าย) ไว้ ${reason}` };
   return { ok: false, why: `สลับคู่นี้ไม่ถูก ${reason}` };
 }
 

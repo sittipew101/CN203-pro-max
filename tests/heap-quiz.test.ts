@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildMaxHeap, finalState, maxHeapify, removeMax } from "@/lib/algorithms/heap";
 import { findHeapViolation } from "@/lib/algorithms/heapPlayer";
-import { buildCounts, checkMove, check, makeQuestion, QUIZ_KINDS } from "@/lib/quiz/heapQuiz";
+import { buildCounts, checkMove, check, makeQuestion, QUIZ_KINDS, type DoIt } from "@/lib/quiz/heapQuiz";
 
 const seeds = Array.from({ length: 200 }, (_, k) => k + 1);
 
@@ -123,5 +123,16 @@ describe("SKILL_KINDS", () => {
       const q = makeQuestion(kind, s);
       expect(SKILL_KINDS[q.skill], q.skill).toContain(kind);
     }
+  });
+});
+
+describe("do-it: ลูกสองตัวเท่ากัน", () => {
+  it("เลือกลูกขวาที่เท่ากับลูกซ้ายผิด และบอกว่าโค้ดใช้ > จึงคงฝั่งซ้าย", () => {
+    const q: DoIt = { kind: "do-it", id: "t", skill: "heap-sift-down", a: [1, 9, 9], i: 0, expectedSwaps: [[0, 1]] };
+    const wrong = checkMove(q, 0, { swap: [0, 2] });
+    expect(wrong.ok).toBe(false);
+    expect(wrong.why).toContain("เท่ากับ");
+    expect(wrong.why).toContain("ลูกซ้าย");
+    expect(maxHeapify([1, 9, 9], 0).filter((s) => s.line === 13).map((s) => s.vars.largest)).toEqual([1]);
   });
 });

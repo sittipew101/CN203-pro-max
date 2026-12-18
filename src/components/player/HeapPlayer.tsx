@@ -19,6 +19,7 @@ const presets: Record<HeapFn, Preset[]> = {
   buildMaxHeap: [
     { label: "สไลด์หน้า 23", a: [1, 2, 7, 14, 8, 16] },
     { label: "Hw02 ข้อ 1(ก)", a: HW02_A },
+    { label: "กลางภาค 2/2565 ข้อ 2", a: [6, 3, 5, 4, 18, 11, 12, 16, 10, 9] },
   ],
   insert: [{ label: "สไลด์หน้า 9-12: insert 10", a: [9, 7, 6, 2, 5], arg: 10 }],
   removeMax: [
@@ -56,6 +57,7 @@ function nearestToViewportCenter(me: HTMLElement | null) {
 export function HeapPlayer({ fn, id }: { fn: HeapFn; id: string }) {
   const first = presets[fn][0];
   const root = useRef<HTMLElement>(null);
+  const inView = useRef(false); // ปุ่มคีย์บอร์ดทำงานเฉพาะตอนตัวเล่นนี้อยู่ในจอ ไม่ไปแย่ง Home/ลูกศรของหน้าส่วนอื่น
   const [text, setText] = useState(first.a.join(", "));
   const [extra, setExtra] = useState(defaultExtra(first));
   const [run, setRun] = useState({ a: first.a, arg: first.arg ?? 0 });
@@ -76,14 +78,14 @@ export function HeapPlayer({ fn, id }: { fn: HeapFn; id: string }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setPinned(e.intersectionRect.height >= Math.min(320, e.boundingClientRect.height * 0.5)), { threshold: Array.from({ length: 21 }, (_, k) => k / 20) });
+    const io = new IntersectionObserver(([e]) => { const v = e.intersectionRect.height >= Math.min(320, e.boundingClientRect.height * 0.5); inView.current = v; setPinned(v); }, { threshold: Array.from({ length: 21 }, (_, k) => k / 20) });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (typing(e.target) || e.ctrlKey || e.metaKey || e.altKey || !nearestToViewportCenter(root.current)) return;
+      if (typing(e.target) || e.ctrlKey || e.metaKey || e.altKey || !inView.current || !nearestToViewportCenter(root.current)) return;
       if (e.key === "ArrowRight") next();
       else if (e.key === "ArrowLeft") prev();
       else if (e.key === "Home" || e.key === "r") reset();
