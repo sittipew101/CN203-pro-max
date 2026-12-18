@@ -23,7 +23,7 @@ export const presetsB: PresetB[] = [
   { label: "สไลด์หน้า 13: search U", t: 2, tree: SLIDE5, op: "search", k: "U" },
   { label: "สไลด์หน้า 14: search E (ไม่เจอ)", t: 2, tree: SLIDE5, op: "search", k: "E" },
   { label: "สไลด์หน้า 17: ต้นไม้ว่าง ใส่ M (B-Tree-Create)", t: 2, tree: null, op: "insert", k: "M" },
-  { label: "สไลด์หน้า 21: insert ตอน root เต็ม (t=4)", t: 4, tree: leaf("P Q R S T U V"), op: "insert", k: "A" },
+  { label: "สไลด์หน้า 21: insert ตอน root เต็ม (t=4, ใส่ A เอง)", t: 4, tree: leaf("P Q R S T U V"), op: "insert", k: "A" },
   { label: "สไลด์หน้า 27: insert P ลง y ที่เต็ม (t=3, ใบข้างเคียงเราเติมเอง)", t: 3, tree: [["L", "V"], leaf("H J"), leaf("M N Q T U"), leaf("W X")], op: "insert", k: "P" },
   { label: "สไลด์หน้า 28: insert B (ไม่ split)", t: 3, tree: SLIDE28, op: "insert", k: "B" },
   { label: "สไลด์หน้า 29: insert Q (split ลูก)", t: 3, tree: [k3("G", "M", "P", "X"), leaf("A B C D E"), leaf("J K"), leaf("N O"), leaf("R S T U V"), leaf("Y Z")], op: "insert", k: "Q" },

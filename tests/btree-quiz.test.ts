@@ -34,6 +34,16 @@ describe("makeQuestion (B-tree)", () => {
   });
 });
 
+describe("คำอธิบายสอดคล้องกับเฉลย", () => {
+  it("ตัวเลือกที่ถูกได้ why ขึ้นต้นด้วย ถูก และตัวผิดขึ้นต้นด้วย ไม่ใช่ (ข้อเลือกตอบและ do-it)", () => {
+    for (const kind of BTREE_KINDS) for (const seed of seeds) {
+      const q = makeQuestion(kind, seed);
+      if ("options" in q && "whys" in q) q.options.forEach((_, i) => { const w = check(q, { value: i }).why; expect(w.startsWith(i === q.answer ? "ถูก" : "ไม่ใช่"), `${kind} ${seed} ${i}: ${w}`).toBe(true); });
+      if (q.kind === "do-it") q.parts.forEach((p, k) => p.options.forEach((_, i) => { const w = checkPart(q, k, i).why; expect(w.startsWith(i === p.answer ? "ถูก" : "ไม่ใช่"), `do-it ${seed} ${k} ${i}: ${w}`).toBe(true); }));
+    }
+  });
+});
+
 describe("เฉลยมาจากเอนจิน", () => {
   it("exam-final: preorder ตรงกับผลของเอนจิน และต้นไม้ต้นทางถูกต้อง", () => {
     for (const seed of seeds) {

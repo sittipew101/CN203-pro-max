@@ -158,7 +158,10 @@ export function makeQuestion(kind: BKind, seed: number): Question {
       const extra = keysOf(root);
       while (cand.size < 4) cand.add(extra[Math.floor(r() * extra.length)] + (r() < 0.5 ? "" : ` ${extra[Math.floor(r() * extra.length)]}`));
       const rootOpts = shuffle(r, [...cand]);
-      const cnt = (label: string, a: number, why: string): Part => ({ prompt: label, options: ["0 ครั้ง", "1 ครั้ง", "2 ครั้ง", "3 ครั้ง"], answer: Math.min(a, 3), whys: [0, 1, 2, 3].map((i) => (i === a ? `ถูก ${why}` : `ไม่ใช่ ${why} (ได้ ${a} ครั้ง)`)) });
+      const cnt = (label: string, a: number, why: string): Part => {
+        const c = Math.min(a, 3);
+        return { prompt: label, options: ["0 ครั้ง", "1 ครั้ง", "2 ครั้ง", "3 ครั้งขึ้นไป"], answer: c, whys: [0, 1, 2, 3].map((i) => (i === c ? `ถูก ${why} (ได้ ${a} ครั้ง)` : `ไม่ใช่ ${why} (ได้ ${a} ครั้ง)`)) };
+      };
       const parts: Part[] = [];
       if (op === "insert") parts.push(cnt("เกิด split (B-Tree-Split-Child) กี่ครั้ง", countCode(steps, "splitChild"), "นับทุกครั้งที่ลงไปเจอ node เต็ม (รวม root)"));
       else {
