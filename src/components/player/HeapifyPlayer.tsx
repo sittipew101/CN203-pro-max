@@ -71,7 +71,7 @@ export function HeapifyPlayer() {
     if (v) {
       const [x, y] = [p.a[v.node], p.a[v.child]];
       return fail({
-        msg: `ยังเริ่มไม่ได้ ใต้ index ${p.i} ยังไม่เป็น heap: index ${v.node} (ค่า ${x}) เล็กกว่าลูก index ${v.child} (ค่า ${y}) maxHeapify ซ่อมได้ตัว i ตัวเดียว ลูกทั้งสองฝั่งของ i ต้องเป็น max-heap อยู่แล้ว`,
+        msg: `ยังเริ่มไม่ได้ ใต้ index ${p.i} ยังไม่เป็น heap. index ${v.node} (ค่า ${x}) เล็กกว่าลูก index ${v.child} (ค่า ${y}). maxHeapify ซ่อมได้แค่ตัว i ลูกทั้งสองฝั่งของ i ต้องเป็น max-heap อยู่แล้ว`,
         a: p.a,
         bad: [v.node, v.child],
       });
@@ -124,16 +124,16 @@ export function HeapifyPlayer() {
               </span>
               <span className="font-mono text-sm text-ink-soft">{step.line === 0 ? "หัวฟังก์ชัน" : `บรรทัด ${step.line}`}</span>
             </p>
+            <dl className="mb-3 grid grid-cols-3 gap-2 text-center">
+              {[["เทียบแล้ว", step.vars.comparisons], ["เรียก maxHeapify", step.vars.calls], ["ชั้นการเรียก (depth)", step.depth]].map(([label, v]) => (
+                <div key={label} className="rounded-lg border border-faint px-1 py-1">
+                  <dt className="text-[11px] leading-tight text-ink-soft">{label}</dt>
+                  <dd className="font-mono text-xl font-bold leading-snug">{v}</dd>
+                </div>
+              ))}
+            </dl>
             <HeapViz a={step.state.a} focus={step.focus.filter((f): f is number => typeof f === "number")} phase={phase} tags={tags} />
           </div>
-          <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-            {[["เทียบแล้ว", step.vars.comparisons], ["เรียก maxHeapify", step.vars.calls], ["ชั้นการเรียก (depth)", step.depth]].map(([label, v]) => (
-              <div key={label} className="rounded-xl border-[1.5px] border-line bg-card px-2 py-2">
-                <dt className="text-xs leading-tight text-ink-soft">{label}</dt>
-                <dd className="font-mono text-2xl font-bold">{v}</dd>
-              </div>
-            ))}
-          </dl>
           <p lang="en" className="mt-3 font-mono text-sm text-ink-soft">
             {(["i", "l", "r", "largest"] as const).filter((n) => n in step.vars).map((n) => `${n}=${step.vars[n]}`).join("  ")}
             {Object.keys(tags).length > 0 && <span className="block text-xs">lg = largest</span>}
