@@ -134,7 +134,7 @@ export function Tree234Player({ id, defaultPreset = 0, fns }: { id: string; defa
   );
 
   return (
-    <CodePlayer id={id} label={`ตัวเล่น ${OP_LABEL[run.op]}`} code={[...code234[step.code as keyof typeof code234]]} codeName={step.code} line={step.line} explain={step.explain} total={steps.length} k={k} setK={setK} chip={chips[kind]} counters={counters} input={input}>
+    <CodePlayer id={id} label={`ตัวเล่น ${OP_LABEL[run.op]}`} code={[...code234[step.code as keyof typeof code234]]} stacked codeName={step.code} line={step.line} explain={step.explain} total={steps.length} k={k} setK={setK} chip={chips[kind]} counters={counters} input={input}>
       <p className="mb-1 text-sm text-ink-soft">{run.label}: <b lang="en" className="font-mono text-ink">{OP_LABEL[run.op]} {run.k}</b></p>
       <TreeViz234 root={step.state.root} hi={step.state.hi} bad={step.state.bad} mark={step.state.mark} />
     </CodePlayer>

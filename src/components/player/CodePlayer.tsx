@@ -25,6 +25,8 @@ interface Props {
   vars?: React.ReactNode;
   /** ฟอร์มใส่ข้อมูลเอง อยู่ใต้ตัวเล่น */
   input?: React.ReactNode;
+  /** ภาพอยู่บน โค้ดอยู่ล่างเต็มความกว้าง ใช้เมื่อ listing มีบรรทัดยาวหรือภาพกว้าง (B-tree, 2-3-4) */
+  stacked?: boolean;
 }
 
 const typing = (t: EventTarget | null) => t instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
@@ -40,7 +42,7 @@ function nearestToViewportCenter(me: HTMLElement | null) {
 
 const chipCls = { accent: "border-on-accent bg-accent text-on-accent", ok: "border-ok text-ok", plain: "border-line" };
 
-export function CodePlayer({ id, label, code, codeName, line, explain, total, k, setK, chip, counters, children, vars, input }: Props) {
+export function CodePlayer({ id, label, code, codeName, line, explain, total, k, setK, chip, counters, children, vars, input, stacked }: Props) {
   const root = useRef<HTMLElement>(null);
   const pre = useRef<HTMLPreElement>(null);
   const inView = useRef(false); // คีย์บอร์ดทำงานเฉพาะตอนตัวเล่นนี้อยู่ในจอ ไม่แย่ง Home/ลูกศรของส่วนอื่นในหน้า
@@ -91,8 +93,8 @@ export function CodePlayer({ id, label, code, codeName, line, explain, total, k,
 
   return (
     <section ref={root} data-code-player id={id} aria-label={label} className="mt-6 flex scroll-mt-2 flex-col">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-5">
-        <div className="order-2 lg:order-1">
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 ${stacked ? "" : "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-5"}`}>
+        <div className={stacked ? "order-2" : "order-2 lg:order-1"}>
           <pre ref={pre} lang="en" aria-label={`pseudocode ${codeName}`} className="relative max-h-[28rem] overflow-auto card py-2 font-mono text-[13px] leading-7 sm:text-sm">
             {code.map((text, n) => (
               <div key={n} aria-current={n === line ? "step" : undefined} className={`flex border-l-4 pr-4 ${n === line ? "border-accent bg-accent-soft font-bold" : "border-transparent"} ${text.trimStart().startsWith("//") ? "text-ink-soft" : ""}`}>
@@ -103,7 +105,7 @@ export function CodePlayer({ id, label, code, codeName, line, explain, total, k,
           </pre>
         </div>
 
-        <div className="order-1 min-w-0 lg:order-2">
+        <div className={stacked ? "order-1 min-w-0" : "order-1 min-w-0 lg:order-2"}>
           <div className="card p-3 sm:p-4">
             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-0.5 text-sm font-bold ${chipCls[chip.tone ?? "plain"]}`}>
