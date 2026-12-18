@@ -1,4 +1,5 @@
-import type { HeapState } from "./heap";
+import { buildMaxHeap, heapSort, insert, maxHeapify, removeMax } from "./heap";
+import type { HeapFn, HeapState } from "./heap";
 import type { Step } from "./step";
 
 /** จังหวะเทียบ = step ที่ตัวนับการเปรียบเทียบเพิ่มขึ้น ไม่ดูจาก focus เพราะบรรทัด 11 ก็มีสอง focus แต่ไม่ได้เทียบ key */
@@ -39,4 +40,71 @@ export function parseHeapInput(text: string, iText: string): ParsedInput {
   const i = iText.trim() === "" ? NaN : Number(iText);
   if (!Number.isInteger(i) || i < 0 || i >= a.length) return { ok: false, error: `i ต้องเป็นจำนวนเต็มตั้งแต่ 0 ถึง ${a.length - 1}` };
   return { ok: true, a, i };
+}
+
+/** arg: maxHeapify = i, insert = key ฟังก์ชันอื่นไม่ใช้ */
+export function runHeap(fn: HeapFn, a: number[], arg = 0): Step<HeapState>[] {
+  switch (fn) {
+    case "maxHeapify": return maxHeapify(a, arg);
+    case "buildMaxHeap": return buildMaxHeap(a);
+    case "insert": return insert(a, arg);
+    case "removeMax": return removeMax(a);
+    case "heapSort": return heapSort(a);
+  }
+}
+
+export type ParsedArgs = { ok: true; a: number[]; arg: number } | { ok: false; error: string; a?: number[]; bad?: number[] };
+
+/** ตรวจ input ของตัวเล่นแต่ละฟังก์ชัน extra คือช่อง i (maxHeapify) หรือ key (insert) */
+export function parseHeapArgs(fn: HeapFn, text: string, extra: string): ParsedArgs {
+  if (fn === "maxHeapify") {
+    const p = parseHeapInput(text, extra);
+    if (!p.ok) return p;
+    const v = findHeapViolation(p.a, p.i, p.a.length);
+    if (!v) return { ok: true, a: p.a, arg: p.i };
+    const [x, y] = [p.a[v.node], p.a[v.child]];
+    return {
+      ok: false,
+      error: `ยังเริ่มไม่ได้ ใต้ index ${p.i} ยังไม่เป็น heap. index ${v.node} (ค่า ${x}) เล็กกว่าลูก index ${v.child} (ค่า ${y}). maxHeapify ซ่อมได้แค่ตัว i ลูกทั้งสองฝั่งของ i ต้องเป็น max-heap อยู่แล้ว`,
+      a: p.a,
+      bad: [v.node, v.child],
+    };
+  }
+  // ที่เหลือใช้ parseHeapInput ตรวจ array โดยให้ i = 0 ที่เป็นแค่ที่ว่าง
+  const p = parseHeapInput(text, "0");
+  if (!p.ok) return p;
+  let arg = 0;
+  if (fn === "insert") {
+    if (p.a.length >= MAX_NODES) return { ok: false, error: `insert เพิ่มอีก 1 ตัว array เดิมต้องไม่เกิน ${MAX_NODES - 1} ตัว` };
+    const key = extra.trim() === "" ? NaN : Number(extra);
+    if (!Number.isInteger(key) || key < MIN_VALUE || key > MAX_VALUE) return { ok: false, error: `ค่าที่จะ insert ต้องเป็นจำนวนเต็ม ${MIN_VALUE} ถึง ${MAX_VALUE}` };
+    arg = key;
+  }
+  if (fn === "insert" || fn === "removeMax") {
+    const v = findHeapViolation(p.a, -1, p.a.length);
+    if (v) {
+      return {
+        ok: false,
+        error: `${fn} ใช้กับ max-heap เท่านั้น. index ${v.node} (ค่า ${p.a[v.node]}) เล็กกว่าลูก index ${v.child} (ค่า ${p.a[v.child]})`,
+        a: p.a,
+        bad: [v.node, v.child],
+      };
+    }
+  }
+  return { ok: true, a: p.a, arg };
+}
+
+export type StepKind = "compare" | "skip" | "swap" | "shift" | "call" | "enter" | "stop" | "other";
+
+/** จัดจังหวะของ step ให้ตัวเล่นใช้แยกสีและชิป ตัดสินจากตัวนับและตำแหน่งบรรทัดตามสไลด์ */
+export function stepKind(steps: Step<HeapState>[], k: number): StepKind {
+  const { code, line, depth, vars } = steps[k];
+  if (isCompareStep(steps, k)) return "compare";
+  if (code === "maxHeapify" && (line === 5 || line === 9)) return "skip";
+  if ((code === "maxHeapify" && line === 13) || (code === "heapSort" && line === 3)) return "swap";
+  if (code === "insert" && line === 4) return "shift";
+  if (code === "maxHeapify" && line === 14) return "call";
+  if (line === 0) return depth > 0 ? "call" : "enter";
+  if ((code === "maxHeapify" && line === 11 && vars.largest === vars.i) || (code === "insert" && line === 7)) return "stop";
+  return "other";
 }

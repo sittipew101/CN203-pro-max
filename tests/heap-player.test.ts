@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildMaxHeap, maxHeapify } from "@/lib/algorithms/heap";
-import { findHeapViolation, isCompareStep, parseHeapInput } from "@/lib/algorithms/heapPlayer";
+import { buildMaxHeap, finalState, maxHeapify } from "@/lib/algorithms/heap";
+import { findHeapViolation, isCompareStep, parseHeapArgs, parseHeapInput, runHeap, stepKind } from "@/lib/algorithms/heapPlayer";
 
 describe("step ที่ไม่มีลูก (บรรทัด 5 และ 9)", () => {
   it("ไม่มีลูกทั้งสองข้าง: บอกว่าไม่ได้เทียบ ไม่ไฮไลต์คู่เทียบ ตัวนับไม่เพิ่ม", () => {
@@ -89,5 +89,68 @@ describe("parseHeapInput", () => {
   });
   it("รับได้พอดี 15 ตัว", () => {
     expect(parseHeapInput("1,2,3,4,5,6,7,8,9,10,11,12,13,14,15", "14").ok).toBe(true);
+  });
+});
+
+describe("runHeap / parseHeapArgs (ตัวเล่นครบ 5 ฟังก์ชัน)", () => {
+  it("runHeap เรียกเอนจินตามชื่อฟังก์ชัน", () => {
+    expect(finalState(runHeap("insert", [9, 7, 6, 2, 5], 10)).a).toEqual([10, 7, 9, 2, 5, 6]);
+    expect(finalState(runHeap("heapSort", [4, 1, 3])).a).toEqual([1, 3, 4]);
+    expect(finalState(runHeap("removeMax", [9, 7, 6, 2, 5, 1])).a).toEqual([7, 5, 6, 2, 1]);
+    expect(finalState(runHeap("buildMaxHeap", [1, 2, 7, 14, 8, 16])).a).toEqual([16, 14, 7, 2, 8, 1]);
+    expect(finalState(runHeap("maxHeapify", [1, 7, 6, 2, 5], 0)).a).toEqual([7, 5, 6, 2, 1]);
+  });
+  it("findHeapViolation(a, -1, n) ตรวจทั้งต้น", () => {
+    expect(findHeapViolation([1, 4, 3], -1, 3)).toEqual({ node: 0, child: 1 });
+    expect(findHeapViolation([9, 7, 6, 2, 5], -1, 5)).toBeNull();
+  });
+  it("insert: ต้องมีค่า key และ array ต้องเป็น heap อยู่แล้ว และไม่เกิน 14 ตัว", () => {
+    expect(parseHeapArgs("insert", "9, 7, 6, 2, 5", "10")).toEqual({ ok: true, a: [9, 7, 6, 2, 5], arg: 10 });
+    for (const [t, x] of [["9,7,6", ""], ["9,7,6", "x"], ["1,9", "5"], ["1,2,3,4,5,6,7,8,9,10,11,12,13,14,15", "5"], ["9,7,6", "1000"]] as const)
+      expect(parseHeapArgs("insert", t, x).ok, `${t} | ${x}`).toBe(false);
+  });
+  it("removeMax: ต้องเป็น heap, buildMaxHeap/heapSort รับ array อะไรก็ได้", () => {
+    expect(parseHeapArgs("removeMax", "1,9", "").ok).toBe(false);
+    expect(parseHeapArgs("removeMax", "9,7,6", "").ok).toBe(true);
+    expect(parseHeapArgs("buildMaxHeap", "1,2,3", "").ok).toBe(true);
+    expect(parseHeapArgs("heapSort", "3,3,1", "").ok).toBe(true);
+  });
+  it("maxHeapify ผ่าน parseHeapArgs เหมือน parseHeapInput", () => {
+    expect(parseHeapArgs("maxHeapify", "1,7,6,2,5", "0")).toEqual({ ok: true, a: [1, 7, 6, 2, 5], arg: 0 });
+    expect(parseHeapArgs("maxHeapify", "1,2,3", "3").ok).toBe(false);
+  });
+  it("ผิดแบบ heap ได้ข้อมูลโหนดที่ผิดกลับมาให้ UI ชี้", () => {
+    const r = parseHeapArgs("removeMax", "1,9", "");
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.bad).toEqual([0, 1]);
+  });
+});
+
+describe("stepKind", () => {
+  const kinds = (fn: Parameters<typeof runHeap>[0], a: number[], arg?: number) => {
+    const steps = runHeap(fn, a, arg);
+    return steps.map((s, k) => `${s.code}:${s.line}:${stepKind(steps, k)}`);
+  };
+  it("maxHeapify: เทียบ / ไม่ได้เทียบ / สลับ / เรียกซ้ำ / หยุด", () => {
+    const k = kinds("maxHeapify", [1, 7, 6, 2, 5], 0);
+    expect(k[0]).toBe("maxHeapify:0:enter");
+    expect(k).toContain("maxHeapify:5:compare");
+    expect(k).toContain("maxHeapify:13:swap");
+    expect(k).toContain("maxHeapify:14:call");
+    expect(k.at(-1)).toBe("maxHeapify:11:stop");
+    expect(kinds("maxHeapify", [1, 5], 0)).toContain("maxHeapify:9:skip");
+  });
+  it("insert: เทียบพ่อ แล้วเลื่อนพ่อลง (ไม่ใช่สลับ) และจบที่วาง key", () => {
+    const k = kinds("insert", [9, 7, 6, 2, 5], 10);
+    expect(k).toContain("insert:2:compare");
+    expect(k).toContain("insert:4:shift");
+    expect(k).not.toContain("insert:4:swap");
+    expect(k.at(-1)).toBe("insert:7:stop");
+  });
+  it("heapSort: สลับ root กับท้าย (บรรทัด 3)", () => {
+    expect(kinds("heapSort", [4, 1, 3])).toContain("heapSort:3:swap");
+  });
+  it("maxHeapify ที่ถูกเรียกซ้อนใน buildMaxHeap ไม่ใช่ 'enter' แต่เป็น 'call'", () => {
+    expect(kinds("buildMaxHeap", [1, 2, 7, 14, 8, 16]).filter((x) => x === "maxHeapify:0:call").length).toBeGreaterThan(0);
   });
 });
