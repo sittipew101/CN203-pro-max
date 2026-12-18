@@ -23,3 +23,15 @@ describe("chapter routing", () => {
     expect(nextUnfinished("heap", ids, new Set(ids))).toBe("/learn/heap/quiz");
   });
 });
+
+describe("slug ของทุกบท", () => {
+  it("ตัดชื่อบทที่มีขีดอยู่ในชื่อ (tree-234) ได้ถูก และแปลงกลับได้ทุกหัวข้อ", async () => {
+    const { topics } = await import("@/content/topics");
+    expect(sectionSlug("tree-234-3b-7")).toBe("3b-7");
+    for (const t of topics) {
+      const slugs = t.sections.map((s) => sectionSlug(s.id));
+      expect(new Set(slugs).size).toBe(slugs.length);
+      for (const s of t.sections) expect(sectionFromSlug(t.id, sectionSlug(s.id))?.id).toBe(s.id);
+    }
+  });
+});

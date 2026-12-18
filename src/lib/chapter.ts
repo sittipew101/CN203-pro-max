@@ -5,7 +5,7 @@ import { topics, type TopicId } from "@/content/topics";
 
 const topic = (t: TopicId) => topics.find((x) => x.id === t)!;
 
-export const sectionSlug = (id: string) => id.slice(id.indexOf("-") + 1);
+export const sectionSlug = (id: string) => id.slice((topics.find((t) => id.startsWith(`${t.id}-`))?.id.length ?? id.indexOf("-")) + 1);
 export const sectionHref = (t: TopicId, id: string) => `/learn/${t}/${sectionSlug(id)}`;
 export const quizHref = (t: TopicId) => `/learn/${t}/quiz`;
 
