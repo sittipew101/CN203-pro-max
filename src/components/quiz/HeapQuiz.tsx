@@ -26,6 +26,7 @@ const config: QuizConfig = {
     "exam-leaf": "แนวกลางภาค 2/2565 ข้อ 1",
     "reverse-insert": "ถามย้อนจากผลลัพธ์",
   },
+  skillPrefix: "heap",
   skillKinds: SKILL_KINDS,
   skillLabel: SKILL_LABEL,
   Cards: () => <Flashcards cards={heapCards} skill="heap-concepts" />,

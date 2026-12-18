@@ -1,9 +1,9 @@
 import { bf, height, type Ghost, type N } from "@/lib/algorithms/avl";
 
 // วาด AVL tree ให้เหมือนภาพสไลด์: ตัวเลขใน node, BF ข้าง node, ป้าย w/z/y/x ใต้ node ไม่มี state ใช้ร่วมกับควิซได้
-const DX = 38;
+const DX = 32;
 const ROW = 62;
-const R = 16;
+const R = 14;
 
 interface Pos { n: N; x: number; y: number; parent: Pos | null }
 
@@ -49,8 +49,11 @@ export function AvlViz({ root, tags = {}, focus = [], ring = null, ghost, showBf
   const byId = new Map(ps.map((p) => [p.n.id, p]));
   const gp = ghost ? byId.get(ghost.parent) : undefined;
   const H = (depth + 1) * ROW + 10;
+  // ต้นใหญ่ไม่ย่อจนตัวหนังสือเล็กเกินอ่าน ให้เลื่อนแนวนอนแทน (1 หน่วย = 1px)
+  const natural = W + PAD * 2;
   return (
-    <svg viewBox={`${-PAD} 0 ${W + PAD * 2} ${H}`} role="img" aria-label={label ?? `ต้นไม้ AVL ที่มี key ${ps.map((p) => p.n.key).join(", ")} เรียงจากซ้ายไปขวา`} style={{ maxWidth: (W + PAD * 2) * 1.5 }} className="mx-auto block w-full">
+    <div className="overflow-x-auto">
+    <svg viewBox={`${-PAD} 0 ${W + PAD * 2} ${H}`} role="img" aria-label={label ?? `ต้นไม้ AVL ที่มี key ${ps.map((p) => p.n.key).join(", ")} เรียงจากซ้ายไปขวา`} style={{ maxWidth: natural * 1.5, minWidth: Math.min(natural, 460) }} className="mx-auto block w-full">
       {ps.map((p) => p.parent && <line key={`e${p.n.id}`} x1={p.parent.x} y1={p.parent.y} x2={p.x} y2={p.y} className="stroke-ink-soft" strokeWidth={1.5} />)}
       {gp && ghost && (
         <g aria-label={`node ${ghost.key} ที่กำลังถูกลบ`}>
@@ -63,7 +66,7 @@ export function AvlViz({ root, tags = {}, focus = [], ring = null, ghost, showBf
         const on = focus.includes(p.n.id);
         const sel = picked.includes(p.n.id);
         const b = bf(p.n);
-        const bad = Math.abs(b) > 1;
+        const bad = showBf && Math.abs(b) > 1; // ซ่อน BF แล้วต้องไม่ใบ้ด้วยสีแดง
         const tag = tags[p.n.id];
         return (
           <g key={p.n.id} onClick={pick ? () => pick(p.n.id) : undefined} onKeyDown={pick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p.n.id); } } : undefined} role={pick ? "button" : undefined} tabIndex={pick ? 0 : undefined} aria-pressed={pick ? sel : undefined} aria-label={pick ? `node ${p.n.key}` : undefined} className={pick ? "cursor-pointer outline-none focus-visible:[&>circle:first-of-type]:stroke-[4]" : undefined}>
@@ -77,5 +80,6 @@ export function AvlViz({ root, tags = {}, focus = [], ring = null, ghost, showBf
       })}
       <title>{`สูง ${height(root)}`}</title>
     </svg>
+    </div>
   );
 }

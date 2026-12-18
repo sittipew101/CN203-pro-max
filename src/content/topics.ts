@@ -110,3 +110,6 @@ export const topics: Topic[] = [
     ]),
   },
 ];
+
+/** คำนำหน้าชื่อ skill ของแต่ละบท ใช้แยกความแม่นและจุดที่ต้องซ่อมต่อบท */
+export const skillPrefix: Record<TopicId, string> = { heap: "heap", sorting: "sort", avl: "avl", "tree-234": "t234", btree: "btree", hash: "hash", graph: "graph" };

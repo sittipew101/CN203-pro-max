@@ -97,8 +97,8 @@ function DoItQ({ q, report }: { q: DoIt; report: Report }) {
   const view = part === "succ" ? orig : shown;
   return (
     <div>
-      <p>ทำ <b lang="en" className="font-mono">{q.op}({q.k})</b> เอง {q.op === "remove" ? "(ลบแล้วต้นไม้ในรูปคือหลังตัด node ออก ยังไม่ได้ตรวจ BF) " : "(รูปคือหลังวาง leaf ใหม่ ยังไม่ได้หมุน) "}ตอบทีละจังหวะ ตรวจ BF ได้จากตัวเลขข้าง node</p>
-      <div className={wide}>{finished ? <AvlViz root={shown} /> : <AvlViz root={view} pick={part === "case" ? undefined : (id) => answer(keyOfId(view, id))} />}</div>
+      <p>ทำ <b lang="en" className="font-mono">{q.op}({q.k})</b> เอง {q.op === "remove" ? "(ลบแล้วต้นไม้ในรูปคือหลังตัด node ออก ยังไม่ได้ตรวจ BF) " : "(รูปคือหลังวาง leaf ใหม่ ยังไม่ได้หมุน) "}ตอบทีละจังหวะ รูปไม่แสดง BF ต้องนับความสูงเอง</p>
+      <div className={wide}>{finished ? <AvlViz root={shown} showBf={false} /> : <AvlViz root={view} showBf={false} pick={part === "case" ? undefined : (id) => answer(keyOfId(view, id))} />}</div>
       {!finished && <p className="mt-2 font-semibold">จังหวะที่ {i + 1} จาก {q.parts.length}: {PART_TEXT[part]}</p>}
       {!finished && part === "case" && <PickOne label="case" disabled={false} options={[1, 2, 3, 4].map((v) => ({ v, text: `case ${v}` }))} onPick={answer} />}
       <Verdict r={r} />

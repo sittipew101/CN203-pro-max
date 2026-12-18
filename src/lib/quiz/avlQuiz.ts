@@ -1,6 +1,6 @@
 import { avlCode, bf, build, finalTree, height, insert, maxHeightFor, minLeaves, minNodes, remove, shape, tree, type AvlFn, type AvlState, type N, type Spec } from "../algorithms/avl";
 import type { Step } from "../algorithms/step";
-import { rng, shuffle } from "./heapQuiz";
+import { rng, shuffle } from "./rng";
 
 // โจทย์ทุกข้อสร้างจากเอนจินใน avl.ts ไม่มีเฉลยที่เขียนมือ ทุกโจทย์ insert/remove เลือกเฉพาะกรณีที่ y ไม่มี BF 0
 // (สไลด์ไม่ได้กำหนดว่าต้องเลือก x ตัวไหนในกรณีนั้น จึงไม่เอามาถาม)
@@ -146,6 +146,20 @@ export function makeQuestion(kind: AvlKind, seed: number): Question {
   }
 }
 
+/** บอกว่าคำตอบที่ผิดตรงกับความผิดพลาดแบบไหน ไม่งั้นบอกตำแหน่งแรกที่ต่าง */
+function diagnose(q: ExamResult, a: Answer): string {
+  if (q.variant === "rotations") return "ที่ตอบมาไม่ตรง นับรอบการหมุนของ z ทุกตัวที่เจอระหว่างไล่ขึ้น (single หรือ double นับเป็น 1)";
+  const got = "array" in a ? a.array : [];
+  const t = tree(q.spec);
+  const steps = q.op === "insert" ? insert(t, q.k) : remove(t, q.k);
+  const first = steps.find((s) => s.explain.startsWith("หมุน"));
+  const before = steps.find((s) => s.state.roles.z !== undefined || s.line === 3);
+  if (!same(got, q.answer) && same(got, pre((before ?? steps[0]).state.root))) return "ที่ตอบคือต้นไม้ก่อนหมุน คุณไม่ได้ rebalance ให้ครบ";
+  if (first && q.op === "remove" && same(got, pre(first.state.root)) ) return "ที่ตอบคือต้นไม้หลังหมุนรอบแรก แต่ remove ต้องตรวจต่อถึง root อาจมี z ตัวต่อไป";
+  const i = got.findIndex((v, k) => v !== (q.answer as number[])[k]);
+  return got.length !== (q.answer as number[]).length ? `จำนวน key ไม่ตรง (ต้องมี ${(q.answer as number[]).length} ตัว)` : `ตัวที่ ${i + 1} ใน preorder ต่างจากเฉลย (คุณตอบ ${got[i]} เฉลยคือ ${(q.answer as number[])[i]})`;
+}
+
 const caseWord = (c: number) => ({ 1: "ขวา-ขวา (single)", 2: "ซ้าย-ซ้าย (single)", 3: "ขวา-ซ้าย (double)", 4: "ซ้าย-ขวา (double)" })[c];
 
 /** ตรวจทีละ part ของ do-it */
@@ -185,7 +199,9 @@ export function check(q: Question, a: Answer): Result {
     case "exam-result": {
       const ok = Array.isArray(q.answer) ? "array" in a && same(a.array, q.answer) : val === q.answer;
       const what = q.variant === "rotations" ? `จำนวนครั้งที่หมุน = ${q.answer}` : `preorder ของต้นไม้ที่ได้ = ${list(q.answer as number[])}`;
-      return { ok, why: `${what}. ${q.op === "insert" ? "insert: ใส่ leaf แล้วไล่ BF ขึ้น หา z ตัวแรก หมุนครั้งเดียว" : "remove: ถ้ามีสองลูกใช้ inorder successor แล้วไล่ BF ขึ้นถึง root หมุนทุกครั้งที่เจอ z"}` };
+      const how = q.op === "insert" ? "insert: ใส่ leaf แล้วไล่ BF ขึ้น หา z ตัวแรก หมุนครั้งเดียว" : "remove: ถ้ามีสองลูกใช้ inorder successor แล้วไล่ BF ขึ้นถึง root หมุนทุกครั้งที่เจอ z";
+      if (ok) return { ok, why: `${what}. ${how}` };
+      return { ok, why: `${diagnose(q, a)} ${what}. ${how}` };
     }
     case "exam-fill":
       return { ok: val === q.answer, why: `AVL ก็เป็น BST: เรียง node ตาม inorder (ซ้าย พ่อ ขวา) แล้วใส่ key จากน้อยไปมากตามลำดับ node ${q.names[q.target]} เป็นลำดับที่ ${q.target} ใน inorder จึงได้ ${q.answer}` };

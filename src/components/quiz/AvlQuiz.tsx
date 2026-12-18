@@ -17,6 +17,7 @@ const config: QuizConfig = {
     cards: "แฟลชการ์ด", "bf-of": "คำนวณ BF", "find-case": "เลือก case การหมุน", "spot-error": "จับผิดภาพ", "order-lines": "เรียงขั้นตอน",
     "do-it": "ทำ insert/remove เอง", "build-table": "เติมตารางทีละ insert", "exam-result": "แนวข้อสอบ: ผลของ insert/remove", "exam-fill": "แนวกลางภาค 2/2565: ใส่ key", "exam-min": "แนว Hw03 และกลางภาค: node น้อยสุด",
   },
+  skillPrefix: "avl",
   skillKinds: SKILL_KINDS,
   skillLabel: SKILL_LABEL,
   Cards: () => <Flashcards cards={avlCards} skill="avl-concepts" />,

@@ -71,3 +71,16 @@ describe("weakest: ทำถูกต่อเนื่องแล้วหล�
     expect(p.weakest(3)).toEqual(["s1"]);
   });
 });
+
+describe("แยกต่อบท", () => {
+  it("accuracy/weakest กรองตาม prefix ของ skill", () => {
+    const p = createProgress(undefined, []);
+    p.record("a", "heap-x", false);
+    p.record("b", "avl-y", false);
+    p.record("c", "avl-y", true);
+    expect(Object.keys(p.accuracy("avl"))).toEqual(["avl-y"]);
+    expect(p.weakest(3, "heap")).toEqual(["heap-x"]);
+    expect(p.weakest(3, "avl")).toEqual(["avl-y"]);
+    expect(Object.keys(p.accuracy()).sort()).toEqual(["avl-y", "heap-x"]);
+  });
+});

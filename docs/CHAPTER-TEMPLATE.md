@@ -12,10 +12,14 @@
 | `src/components/player/<X>Viz.tsx` | วาดโครงสร้าง ไม่มี state ใช้ร่วมกับควิซได้ | `HeapViz` |
 | `src/app/learn/<topic>/sections.tsx` | เนื้อหาทุกหัวข้อ export `SectionBody({k})` | |
 | `src/app/learn/<topic>/page.tsx` | แผนที่บท: หัวบท, `ProgressSummary`, `ChapterMap` | |
-| `src/app/learn/<topic>/[section]/page.tsx` | หน้าละหนึ่งหัวข้อ `/learn/<topic>/1-3` | |
+| `src/app/learn/<topic>/[section]/page.tsx` | หน้าละหนึ่งหัวข้อ เป็น wrapper บาง ๆ: `sectionParams`, `sectionMetadata`, `SectionPage` จาก `src/components/lesson/SectionPage.tsx` | `avl/[section]/page.tsx` |
 | `src/app/learn/<topic>/quiz/page.tsx` | ควิซท้ายบท | |
 | `src/lib/chapter.ts` | slug ของหัวข้อ, ก่อนหน้า/ถัดไป, หัวข้อที่ค้าง (ใช้ร่วมทุกบท) | |
 | `src/components/lesson/*` | ของที่กดได้เฉพาะหัวข้อ (ไม่ใช่ตัวเล่นโค้ด) | `PathDemo`, `PQDemo`, `CostCompare` |
+| `src/components/lesson/Prose.tsx` | `Prose`, `Code`, `Wide` ใช้เขียน `sections.tsx` ทุกบท | |
+| `src/components/quiz/<X>Quiz.tsx` | `QuizConfig` ของบท (ระดับ, ชื่อโหมด, `skillKinds`, `skillLabel`, `skillPrefix`, `Cards`, `Question`) ส่งให้ `Quiz` กลาง | `HeapQuiz`, `AvlQuiz` |
+| `src/components/quiz/<X>Questions.tsx` | หน้าตาของโจทย์แต่ละ kind ใช้ `Verdict` และ `btn` จาก `Questions.tsx` | `AvlQuestions` |
+| `src/lib/quiz/rng.ts` | `rng(seed)` และ `shuffle` ใช้ร่วมทุกบท ห้าม import จาก `heapQuiz.ts` | |
 | `src/lib/quiz/<topic>Quiz.ts` | สร้างโจทย์จาก seed และตรวจคำตอบ ไม่มี React | `heapQuiz.ts` |
 | `src/content/<topic>Cards.ts` | แฟลชการ์ด ทุกใบมีที่มาในสไลด์ | `heapCards.ts` |
 | `docs/review/<topic>.md` | section ไหนมาจากสไลด์หน้าไหน อะไรเสริมเอง | |
@@ -71,13 +75,18 @@
 | ระดับสอบ | นับ/ผลลัพธ์, โจทย์แนวข้อสอบเก่าอย่างน้อย 2 แบบ, ถามย้อนจากผลลัพธ์ |
 
 - `makeQuestion(kind, seed)` ต้อง deterministic ต่อ seed, id = `kind:seed`, มี `skill`
-- `check(q, answer)` คืน `{ ok, why }` ตอนผิด `why` ต้องบอกจุดที่ผิดกับเหตุผล ไม่ใช่แค่เฉลย
+- ชื่อ skill ขึ้นต้นด้วย prefix ของบทเสมอ (`avl-bf`, `t234-split`) prefix อยู่ใน `skillPrefix` ของ `topics.ts` และใน config ของบท ความแม่นและ "ซ่อมจุดที่พลาด" กรองตาม prefix นี้ (heap ใช้ `heap-`) id ของโจทย์ที่ซ้ำข้ามบทได้ (`do-it:12`, `card:c-def`) ถูกใส่ `<prefix>/` นำหน้าตอนบันทึกใน `useProgress` ยกเว้น heap ที่คง id เดิมไว้ให้ความคืบหน้าเก่ายังใช้ได้
+- ภาพของโจทย์ลงมือทำต้องไม่ใบ้คำตอบ เช่น ซ่อนค่า BF และสีแดงของ node ที่พัง ถ้าสิ่งที่ถามคือการหาค่านั้น
+- `check(q, answer)` คืน `{ ok, why }` ตอนผิด `why` ต้องบอกจุดที่ผิดกับเหตุผล ไม่ใช่แค่เฉลย: เทียบคำตอบกับความผิดพลาดที่พบบ่อย (เช่น ไม่ rebalance, หยุดหลังหมุนรอบแรก) บอกว่าตรงแบบไหน ถ้าไม่ตรงแบบไหนเลยให้บอกตำแหน่งแรกที่ต่าง
 - เฉลยคำนวณจากเอนจินเท่านั้น ห้ามพิมพ์เฉลยมือ
 - seed สุ่มฝั่ง client หลัง mount (ห้ามเริ่มที่ seed คงที่)
 - ข้อที่มีหลายจังหวะ (ลงมือทำ) บันทึกพลาดตั้งแต่ผิดครั้งแรก แต่ปุ่ม "ข้อต่อไป" ขึ้นเมื่อข้อจบเท่านั้น
 - ทุก skill ต้องอยู่ใน `SKILL_KINDS` และ `SKILL_LABEL` ปุ่ม "ซ่อมจุดที่พลาด" ใช้ตัวนี้ ทักษะหลุดเมื่อตอบถูกติดกันสองข้อล่าสุด
 
 ## ความคืบหน้า
+
+- `InlineCheck` รับ prop `skill` (ค่าเริ่มต้น `heap-concepts`) บทใหม่ต้องส่ง skill ของตัวเอง เช่น `avl-concepts` และ `Flashcards` รับ `{cards, skill}`
+- ภาพต้นไม้ใหญ่ต้องเลื่อนแนวนอนได้บนมือถือ ไม่ย่อจนตัวเลขอ่านไม่ออก (ดู `AvlViz`)
 
 - ทุก section มีปุ่ม `SectionDone` ท้ายหน้าหัวข้อ ใช้ id จาก `topics.ts`
 - `ProgressSummary` กับ `ChapterMap` บนหน้าบท, `TopicProgress` ในหน้า `/learn` อ่านผ่าน `useProgress()` (localStorage ตอนนี้ Supabase ทีหลัง)

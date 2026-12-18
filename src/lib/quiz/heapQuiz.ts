@@ -1,3 +1,4 @@
+import { rng, shuffle } from "./rng";
 import { buildMaxHeap, finalState, heapCode, insert, isMaxHeap, maxHeapify, removeMax, type HeapFn } from "../algorithms/heap";
 
 // โจทย์ทุกข้อสร้างจากเอนจินใน heap.ts ไม่มีเฉลยที่เขียนมือ ผลตรวจจึงตรงกับตัวเล่นเสมอ
@@ -24,16 +25,6 @@ export type Answer =
   | { pairs: number[] } | { lines: string[] } | { text: string } | { rows: number[][] } | { set: number[] } | { values: number[] };
 export interface Result { ok: boolean; why: string }
 
-export function rng(seed: number) {
-  let s = (seed * 2654435761) >>> 0; // mulberry32
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const values = (r: () => number, n: number) => Array.from({ length: n }, () => 1 + Math.floor(r() * 30));
 
@@ -49,11 +40,6 @@ function scenario(r: () => number) {
 const swapsOf = (a: number[], i: number): [number, number][] =>
   maxHeapify(a, i).filter((s) => s.line === 13).map((s) => [s.vars.i as number, s.vars.largest as number]);
 
-export const shuffle = <T,>(r: () => number, xs: T[]) => {
-  const a = [...xs];
-  for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
-  return a;
-};
 const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y);
 const list = (a: number[]) => `[${a.join(", ")}]`;
 

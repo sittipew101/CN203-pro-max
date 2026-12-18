@@ -17,8 +17,9 @@ export interface Progress {
   markDone(sectionId: string): void;
   /** questionId ซ้ำ = ไม่นับซ้ำ ใช้คำตอบแรก */
   record(questionId: string, skill: string, correct: boolean): void;
-  accuracy(): Record<string, { right: number; total: number }>;
-  weakest(n: number): string[];
+  /** prefix = คำนำหน้าชื่อทักษะของบทนั้น (เช่น "avl") ถ้าไม่ใส่คือทุกบท */
+  accuracy(prefix?: string): Record<string, { right: number; total: number }>;
+  weakest(n: number, prefix?: string): string[];
 }
 
 export function createProgress(storage: StorageLike | undefined, validIds: string[]): Progress {
@@ -50,21 +51,22 @@ export function createProgress(storage: StorageLike | undefined, validIds: strin
       memory = { ...memory, answers: { ...memory.answers, [qid]: { skill, ok } } };
       save();
     },
-    accuracy() {
+    accuracy(prefix) {
       const out: Record<string, { right: number; total: number }> = {};
       for (const a of Object.values(memory.answers)) {
+        if (prefix && !a.skill.startsWith(`${prefix}-`)) continue;
         const s = (out[a.skill] ??= { right: 0, total: 0 });
         s.total++;
         if (a.ok) s.right++;
       }
       return out;
     },
-    weakest(n) {
+    weakest(n, prefix) {
       // ทักษะที่สองคำตอบล่าสุดถูกทั้งคู่ถือว่าซ่อมแล้ว (answers เรียงตามลำดับที่ตอบ)
       const recent: Record<string, boolean[]> = {};
-      for (const a of Object.values(memory.answers)) (recent[a.skill] ??= []).push(a.ok);
+      for (const a of Object.values(memory.answers)) if (!prefix || a.skill.startsWith(`${prefix}-`)) (recent[a.skill] ??= []).push(a.ok);
       const fixed = (skill: string) => { const r = recent[skill] ?? []; return r.length >= 2 && r.at(-1) && r.at(-2); };
-      return Object.entries(this.accuracy())
+      return Object.entries(this.accuracy(prefix))
         .filter(([skill, s]) => s.right < s.total && !fixed(skill))
         .sort(([, p], [, q]) => p.right / p.total - q.right / q.total || q.total - p.total)
         .slice(0, n)
