@@ -114,10 +114,6 @@ function create(r: Run, depth: number) {
 }
 
 // ---------- split-child (หน้า 20) ----------
-function parentOf(r: Run, n: BN): BN | null {
-  const go = (p: BN): BN | null => { if (p.kids.includes(n)) return p; for (const c of p.kids) { const q = go(c); if (q) return q; } return null; };
-  return r.root && r.root !== n ? go(r.root) : null;
-}
 /** x = พ่อ, i = ลำดับลูก (1-based), y = x.kids[i-1] ที่เต็ม (2t-1 key) */
 function splitChild(r: Run, x: BN, i: number, y: BN, depth: number): BN {
   const t = r.t;

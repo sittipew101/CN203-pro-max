@@ -76,7 +76,7 @@ export const topics: Topic[] = [
   {
     id: "btree", order: 5, title: "B-Trees", titleTh: "บีทรี",
     blurb: "ต้นไม้เตี้ยและกว้าง ออกแบบมาให้อ่านดิสก์น้อยครั้ง",
-    part: "unconfirmed", ready: false,
+    part: "unconfirmed", ready: true,
     slides: ["CN203-Lec03C-B-Trees.pdf", "CN203-Lec03C-Pseudocode-B-Tree-Delete.pdf"], homework: ["hw05", "hw06"],
     sections: s("btree", [
       ["3c.1", "Definition"], ["3c.2", "Application of B-trees"], ["3c.3", "The height of a B-tree"],
