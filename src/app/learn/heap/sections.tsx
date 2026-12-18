@@ -8,15 +8,13 @@ import { InterfaceDiagram } from "@/components/lesson/InterfaceDiagram";
 import { PathDemo } from "@/components/lesson/PathDemo";
 import { PQDemo } from "@/components/lesson/PQDemo";
 import { topics } from "@/content/topics";
+import { Code, Prose, Wide } from "@/components/lesson/Prose";
 
 const sections = topics.find((t) => t.id === "heap")!.sections;
 
 // ต้นไม้ตัวอย่างจากสไลด์หน้า 6 (12 ตัว) ใช้ทั้งหัวข้อ 1.1 และ 1.2
 const SLIDE_HEAP = [95, 82, 51, 63, 70, 37, 10, 43, 27, 55, 34, 30];
 
-const Code = ({ children }: { children: React.ReactNode }) => <code lang="en" className="rounded bg-accent-soft px-1.5">{children}</code>;
-// ตัวเล่นและภาพกว้างเต็มพื้นที่เนื้อหา ส่วนตัวหนังสือถูกจำกัดที่ max-w-3xl โดย SectionBody
-const Wide = ({ children }: { children: React.ReactNode }) => <div data-wide>{children}</div>;
 
 const bodies: React.ReactNode[] = [
   // 1
@@ -186,7 +184,7 @@ const bodies: React.ReactNode[] = [
 
 /** เนื้อหาหัวข้อที่ k (0 = 1.1) ตัวหนังสือกว้างไม่เกิน max-w-3xl ส่วน Wide กว้างเต็ม */
 export function SectionBody({ k }: { k: number }) {
-  return <div className="space-y-4 text-lg [&_code]:font-mono [&_code]:text-base [&>*:not([data-wide])]:max-w-3xl">{bodies[k]}</div>;
+  return <Prose>{bodies[k]}</Prose>;
 }
 
 export const sectionCount = sections.length;

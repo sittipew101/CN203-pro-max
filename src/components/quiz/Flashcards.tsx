@@ -1,23 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { heapCards } from "@/content/heapCards";
+import type { Card } from "@/content/cards";
 import { progressActions } from "@/components/lesson/useProgress";
 
-export function Flashcards() {
+export function Flashcards({ cards, skill }: { cards: Card[]; skill: string }) {
   const [k, setK] = useState(0);
   const [show, setShow] = useState(false);
   const [marked, setMarked] = useState<Record<string, boolean>>({});
-  const card = heapCards[k % heapCards.length];
+  const card = cards[k % cards.length];
   const mark = (ok: boolean) => {
     setMarked((m) => ({ ...m, [card.id]: ok }));
-    progressActions.record(`card:${card.id}`, "heap-concepts", ok);
+    progressActions.record(`card:${card.id}`, skill, ok);
     setShow(false);
     setK((x) => x + 1);
   };
   return (
     <div>
-      <p className="text-sm text-ink-soft">การ์ด {(k % heapCards.length) + 1} จาก {heapCards.length} · ตอบในใจก่อน แล้วค่อยเปิดดู</p>
+      <p className="text-sm text-ink-soft">การ์ด {(k % cards.length) + 1} จาก {cards.length} · ตอบในใจก่อน แล้วค่อยเปิดดู</p>
       <div className="mt-2 min-h-40 rounded-2xl border-[1.5px] border-line bg-card p-5">
         <p className="text-lg font-semibold">{card.q}</p>
         {show && <p className="mt-3 border-t border-faint pt-3">{card.a}</p>}

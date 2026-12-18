@@ -1,5 +1,5 @@
 // การ์ดทบทวนจากสไลด์ Lec01 ทุกข้อมีที่มาในสไลด์ ตอบแบบจำได้/ยังไม่ได้ (ตัดสินเอง)
-export interface Card { id: string; q: string; a: string }
+import type { Card } from "./cards";
 
 export const heapCards: Card[] = [
   { id: "c-def", q: "heap ต้องมีคุณสมบัติอะไรบ้าง", a: "เป็น complete binary tree และมี heap-order property (max-heap: พ่อ ≥ ลูก, min-heap: พ่อ ≤ ลูก)" },

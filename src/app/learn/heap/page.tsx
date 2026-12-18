@@ -11,7 +11,7 @@ export default function HeapPage() {
       <PageTitle th="ฮีป" en="Heap">
         <p>ตาม Lec01 ของอาจารย์ 10 หัวข้อ แต่ละหัวข้อมีตัวเล่นหรือภาพให้ลองกด จบแล้วกด &quot;จบหัวข้อนี้&quot; ท้ายบทมีควิซ</p>
       </PageTitle>
-      <ProgressSummary />
+      <ProgressSummary topic="heap" />
       <ChapterMap topic="heap" />
     </>
   );

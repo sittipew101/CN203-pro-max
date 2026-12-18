@@ -1,35 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { makeQuestion, SKILL_KINDS, SKILL_LABEL, type QuizKind } from "@/lib/quiz/heapQuiz";
+import type { ComponentType } from "react";
 import { useProgress } from "@/components/lesson/useProgress";
-import { Flashcards } from "./Flashcards";
-import { QuestionView } from "./Questions";
 
-type Mode = QuizKind | "cards";
-const MODE_LABEL: Record<Mode, string> = {
-  cards: "แฟลชการ์ด",
-  "match-bigo": "เชื่อมเส้น big-O",
-  "predict-next": "ทายบรรทัดถัดไป",
-  "spot-error": "จับผิดภาพ",
-  "order-lines": "เรียงบรรทัดโค้ด",
-  "missing-line": "เติมบรรทัดที่หาย",
-  "do-it": "ลงมือสลับเอง",
-  "build-table": "เติมตาราง buildMaxHeap",
-  "exam-calc": "นับและผลลัพธ์",
-  "exam-leaf": "แนวกลางภาค 2/2565 ข้อ 1",
-  "reverse-insert": "ถามย้อนจากผลลัพธ์",
-};
-const levels: { id: string; label: string; modes: Mode[] }[] = [
-  { id: "warm", label: "อุ่นเครื่อง", modes: ["cards", "match-bigo"] },
-  { id: "understand", label: "เข้าใจ", modes: ["predict-next", "spot-error", "order-lines", "missing-line"] },
-  { id: "do", label: "ลงมือทำ", modes: ["do-it", "build-table"] },
-  { id: "exam", label: "ระดับสอบ", modes: ["exam-calc", "exam-leaf", "reverse-insert"] },
-];
+/** ค่าตั้งของควิซแต่ละบท: ระดับ, ป้ายชื่อโจทย์, ทักษะกับแบบโจทย์ที่ใช้ซ่อม, และตัวแสดงโจทย์ */
+export interface QuizConfig {
+  levels: { id: string; label: string; modes: string[] }[];
+  modeLabel: Record<string, string>;
+  skillKinds: Record<string, string[]>;
+  skillLabel: Record<string, string>;
+  Cards: ComponentType;
+  Question: ComponentType<{ kind: string; seed: number; onAnswered: () => void }>;
+}
+type Mode = string;
 const fresh = () => Math.floor(Math.random() * 1_000_000) + 1;
 
-export function Quiz() {
-  const [level, setLevel] = useState("warm");
+export function Quiz({ config }: { config: QuizConfig }) {
+  const { levels, modeLabel: MODE_LABEL, skillKinds: SKILL_KINDS, skillLabel: SKILL_LABEL, Cards, Question } = config;
+  const [level, setLevel] = useState(levels[0].id);
   const [mode, setMode] = useState<Mode>("cards");
   // seed สุ่มเฉพาะฝั่ง client (หลัง ready) server จึง render แค่ช่องว่าง ไม่เกิด hydration mismatch
   const [seed, setSeed] = useState<number | null>(null);
@@ -42,7 +31,7 @@ export function Quiz() {
   const pickLevel = (id: string) => { setLevel(id); go(levels.find((l) => l.id === id)!.modes[0]); };
   const repair = () => {
     const kinds = SKILL_KINDS[weak[0]];
-    if (kinds.length === 0) { setLevel("warm"); return go("cards"); }
+    if (kinds.length === 0) { setLevel(levels[0].id); return go("cards"); }
     const k = kinds[Math.floor(Math.random() * kinds.length)];
     setLevel(levels.find((l) => l.modes.includes(k))!.id);
     go(k);
@@ -61,9 +50,9 @@ export function Quiz() {
         <div className="mb-4 flex flex-wrap gap-2 text-sm">
           {L.modes.map((m) => <button key={m} onClick={() => go(m)} aria-pressed={m === mode} className={`min-h-11 rounded-lg border-[1.5px] px-3 ${m === mode ? "border-line bg-accent-soft font-bold" : "border-faint"}`}>{MODE_LABEL[m]}</button>)}
         </div>
-        {mode === "cards" ? <Flashcards /> : s === null ? <p className="text-ink-soft">กำลังสุ่มโจทย์</p> : (
+        {mode === "cards" ? <Cards /> : s === null ? <p className="text-ink-soft">กำลังสุ่มโจทย์</p> : (
           <>
-            <QuestionView q={makeQuestion(mode, s)} onAnswered={() => setAnswered(true)} />
+            <Question key={`${mode}:${s}`} kind={mode} seed={s} onAnswered={() => setAnswered(true)} />
             <button onClick={() => go(mode)} className={`mt-4 min-h-11 rounded-xl border-[1.5px] px-4 font-semibold ${answered ? "border-on-accent bg-accent text-on-accent" : "border-line"}`}>{answered ? "ข้อต่อไป" : "ข้ามไปข้อใหม่"}</button>
           </>
         )}

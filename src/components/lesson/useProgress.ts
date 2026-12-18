@@ -5,7 +5,6 @@ import { topics } from "@/content/topics";
 import { createProgress, type Progress } from "@/lib/progress";
 
 const sectionIds = topics.flatMap((t) => t.sections.map((s) => s.id));
-export const heapSectionIds = topics.find((t) => t.id === "heap")!.sections.map((s) => s.id);
 
 const empty = createProgress(undefined, sectionIds);
 let store: Progress | undefined;
