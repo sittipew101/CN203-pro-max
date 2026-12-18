@@ -94,7 +94,7 @@ export function HeapPlayer({ fn, id }: { fn: HeapFn; id: string }) {
   const shownVars = ["i", "l", "r", "largest", "p", "max"].filter((n) => n in step.vars && !(n === "i" && step.code === "insert"));
 
   const input = (
-    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 rounded-2xl border-[1.5px] border-line bg-card">
+    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 card">
       <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">ใส่ array เอง หรือเลือกตัวอย่าง</summary>
       <form onSubmit={(e) => { e.preventDefault(); start(text, extra); }} className="border-t border-faint p-4">
         <div className="flex flex-wrap items-end gap-3">

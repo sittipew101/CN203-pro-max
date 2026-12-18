@@ -55,6 +55,23 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
+/* ขนาดและระยะกลาง: ทุกหน้าใช้ผ่าน utility ด้านล่าง ห้ามใส่ max-w-* หรือระยะแยกในแต่ละหน้า
+   (ปรับมือถือภายหลังที่นี่ที่เดียว) */
+:root {
+  --w-page: 72rem;     /* กรอบทั้งหน้า ตรงกับ canvas 1440 ของ template หักขอบ */
+  --w-wide: 64rem;     /* ตัวเล่น ภาพอธิบาย ตาราง */
+  --w-read: 48rem;     /* ย่อหน้าเนื้อหา */
+  --gutter: 1.25rem;
+  --gap-section: 4rem;
+  --card-radius: 1rem;
+  --card-border: 1.5px;
+}
+@utility shell { max-width: var(--w-page); margin-inline: auto; width: 100%; padding-inline: var(--gutter); }
+@utility col-wide { max-width: var(--w-wide); margin-inline: auto; width: 100%; }
+@utility col-read { max-width: var(--w-read); margin-inline: auto; width: 100%; }
+@utility card { border-radius: var(--card-radius); border: var(--card-border) solid var(--line); background: var(--card); }
+@utility gap-section { margin-top: var(--gap-section); }
+
 @layer base {
   html { scroll-behavior: smooth; }
   body { background: var(--paper); color: var(--ink); line-height: 1.7; }

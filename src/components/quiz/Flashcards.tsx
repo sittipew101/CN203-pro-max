@@ -18,7 +18,7 @@ export function Flashcards({ cards, skill }: { cards: Card[]; skill: string }) {
   return (
     <div>
       <p className="text-sm text-ink-soft">การ์ด {(k % cards.length) + 1} จาก {cards.length} · ตอบในใจก่อน แล้วค่อยเปิดดู</p>
-      <div className="mt-2 min-h-40 rounded-2xl border-[1.5px] border-line bg-card p-5">
+      <div className="mt-2 min-h-40 card p-5">
         <p className="text-lg font-semibold">{card.q}</p>
         {show && <p className="mt-3 border-t border-faint pt-3">{card.a}</p>}
       </div>

@@ -48,7 +48,7 @@ export function Quiz({ config }: { config: QuizConfig }) {
           <button key={l.id} role="tab" aria-selected={l.id === level} onClick={() => pickLevel(l.id)} className={`min-h-11 rounded-xl border-[1.5px] px-4 font-semibold ${l.id === level ? "border-on-accent bg-accent text-on-accent" : "border-line bg-card"}`}>{l.label}</button>
         ))}
       </div>
-      <div className="mt-4 rounded-2xl border-[1.5px] border-line bg-card p-4">
+      <div className="mt-4 card p-4">
         <div className="mb-4 flex flex-wrap gap-2 text-sm">
           {L.modes.map((m) => <button key={m} onClick={() => go(m)} aria-pressed={m === mode} className={`min-h-11 rounded-lg border-[1.5px] px-3 ${m === mode ? "border-line bg-accent-soft font-bold" : "border-faint"}`}>{MODE_LABEL[m]}</button>)}
         </div>

@@ -10,7 +10,7 @@ export default function HomeworkPage() {
       <PageTitle th="การบ้านเก่า" en="Homework"><p>โจทย์ให้โหลดไปลองทำเอง ปุ่มดาวน์โหลดจะเปิดหลังต่อระบบเก็บไฟล์</p></PageTitle>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
         {homework.map((h) => (
-          <li key={h.id} className="flex items-center justify-between gap-4 rounded-2xl border-[1.5px] border-line bg-card p-5">
+          <li key={h.id} className="flex items-center justify-between gap-4 card p-5">
             <div>
               <h2 className="font-display text-lg font-bold">{h.title}</h2>
               <p className="text-ink-soft">{h.topic}</p>

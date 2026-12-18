@@ -12,11 +12,11 @@ export default function LearnPage() {
       <PageTitle th="เส้นทางการเรียน" en="Roadmap">
         <p>เรียงตามสไลด์ของอาจารย์ จะแบ่งเป็นมิดเทอมและไฟนอลเมื่อประกาศขอบเขตสอบแล้ว</p>
       </PageTitle>
-      <ol className="mt-12 max-w-3xl">
+      <ol className="col-read mt-12">
         {topics.map((t) => (
           <li key={t.id} className="relative border-l-[3px] border-line pb-10 pl-10 last:border-transparent">
             <span aria-hidden className="absolute -left-[1.45rem] top-0 grid size-11 place-items-center rounded-full border-[1.5px] border-on-accent bg-accent font-display text-lg font-bold text-on-accent">{t.order}</span>
-            <details className="rounded-2xl border-[1.5px] border-line bg-card p-5">
+            <details className="card p-5">
               <summary className="cursor-pointer">
                 <h2 lang="en" className="inline font-display text-xl font-bold">{t.title}</h2>
                 <p className="mt-1 text-ink-soft">{t.blurb}</p>

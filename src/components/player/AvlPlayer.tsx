@@ -99,7 +99,7 @@ export function AvlPlayer({ id, defaultPreset = 0, fn }: { id: string; defaultPr
   const shown = ["k", "w", "v", "h", "BF", "z", "y", "x", "successor"].filter((n) => n in step.vars);
 
   const input = (
-    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 rounded-2xl border-[1.5px] border-line bg-card">
+    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 card">
       <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">ใส่ต้นไม้เอง หรือเลือกตัวอย่าง</summary>
       <form onSubmit={(e) => { e.preventDefault(); custom(); }} className="border-t border-faint p-4">
         <div className="flex flex-wrap items-end gap-3">

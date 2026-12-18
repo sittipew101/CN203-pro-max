@@ -5,7 +5,7 @@ const links = [["/learn", "บทเรียน"], ["/homework", "การบ�
 
 export function SiteHeader() {
   return (
-    <header className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4">
+    <header className="relative z-10 shell flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
       <Link href="/" className="mr-auto font-display text-2xl font-extrabold">CN203</Link>
       <nav aria-label="เมนูหลัก" className="order-last flex w-full justify-between sm:order-none sm:w-auto sm:gap-6">
         {links.map(([href, label]) => (

@@ -19,7 +19,7 @@ const bodies: React.ReactNode[] = [
       <li>ทุก node ของ AVL ต้องมี BF เป็น −1, 0 หรือ +1</li>
     </ul>
     <p>ระวังทิศ: BF บวกแปลว่าขวาสูงกว่า สไลด์ใช้ขวาลบซ้าย ตำราบางเล่มใช้ซ้ายลบขวา สไลด์และเฉลย Hw03 ใช้ขวาลบซ้ายเหมือนกัน</p>
-    <Wide><div className="max-w-xl"><BfCalc /></div></Wide>
+    <Wide><div className="col-read"><BfCalc /></div></Wide>
     <InlineCheck id="3a-1-bf" skill={SK} q="node หนึ่งมี subtree ซ้ายเป็นต้นไม้ว่าง และ subtree ขวาเป็น node เดียว BF เท่าไร" options={[
       { text: "+1", ok: true, why: "ต้นไม้ว่างสูง −1 node เดียวสูง 0 BF = 0 − (−1) = +1 ยังเป็น AVL" },
       { text: "0", ok: false, why: "ซ้ายว่างสูง −1 ไม่ใช่ 0 จึงได้ 0 − (−1) = +1" },
@@ -118,7 +118,7 @@ const bodies: React.ReactNode[] = [
     </table></div>
     <p>ข้อสอบกลางภาค 1/2555 ให้ใช้ AVL เรียง n ตัวเลขใน <M tex="O(n \log n)" /> เฉลย Hw03 ข้อ 4: insert n ตัว ตัวละ <M tex="O(\log n)" /> รวม <M tex="O(n \log n)" /> แล้วเดิน inorder พิมพ์ทีละ node ใช้ <M tex="O(n)" /> รวมเป็น <M tex="O(n \log n)" /></p>
     <p>ลอง insert 1, 2, 3, … เรียงลำดับ BST ธรรมดาจะเป็นโซ่สูง n−1 ส่วน AVL หมุนตัวเองจนยังเตี้ย</p>
-    <Wide><div className="max-w-2xl"><SortedInsertDemo /></div></Wide>
+    <Wide><div className="col-read"><SortedInsertDemo /></div></Wide>
     <InlineCheck id="3a-6-remove" skill={SK} q="remove จาก AVL ใช้การหมุนได้กี่ครั้งในกรณีแย่สุด" options={[
       { text: "O(log n) ครั้ง ครั้งละ O(1)", ok: true, why: "หมุนแล้วความสูงอาจลด ตัวข้างบนอาจพังต่อ จึงหมุนได้ทุกชั้นถึง root รวม O(log n)" },
       { text: "ไม่เกิน 1 ครั้ง", ok: false, why: "นั่นคือ insert เท่านั้น remove ตัวอย่าง 7 ของสไลด์ต้องหมุนสองรอบ" },

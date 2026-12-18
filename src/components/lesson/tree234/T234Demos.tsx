@@ -19,7 +19,7 @@ export function MultiWayDemo() {
   const s = steps[Math.min(i, steps.length - 1)];
   const done = i >= steps.length - 1;
   return (
-    <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="card p-4">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold">ค้นหา key</span>
         {[62, 51, 57, 96].map((k) => <button key={k} onClick={() => { setKey(k); setI(0); }} aria-pressed={k === key} className={pill(k === key)}>{k}</button>)}
@@ -46,7 +46,7 @@ export function NodeTypes() {
       {types.map(([name, spec, note]) => {
         const root = build(spec)!;
         return (
-          <figure key={name} className="rounded-2xl border-[1.5px] border-line bg-card p-3 text-center">
+          <figure key={name} className="card p-3 text-center">
             <TreeViz234 root={{ ...root, kids: [] }} label={name} />
             <figcaption className="mt-1 text-sm"><b lang="en" className="font-mono">{name}</b> {note}</figcaption>
           </figure>
@@ -70,7 +70,7 @@ export function ValidGallery() {
   const root = useMemo(() => build(g.spec), [g]);
   const ok = is234(root);
   return (
-    <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="card p-4">
       <div className="mb-2 flex flex-wrap gap-2">{GALLERY.map((x, k) => <button key={x.name} onClick={() => setI(k)} aria-pressed={k === i} className={pill(k === i).replace("font-mono ", "")}>{x.name}</button>)}</div>
       <TreeViz234 root={root} label={g.name} />
       <p className={`mt-2 rounded-xl border-[1.5px] p-3 ${ok ? "border-ok" : "border-bad"}`}><b>{ok ? "✓ เป็น 2-3-4 tree" : "✗ ไม่ใช่ 2-3-4 tree"}</b> {g.why}</p>
@@ -83,7 +83,7 @@ export function HeightDemo() {
   const minKeys = 2 ** (h + 1) - 1;
   const maxKeys = 4 ** (h + 1) - 1;
   return (
-    <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="card p-4">
       <label className="block text-sm font-semibold">ความสูง h = {h}
         <input type="range" min={0} max={8} value={h} onChange={(e) => setH(Number(e.target.value))} className="mt-1 block w-full max-w-md" />
       </label>
@@ -113,7 +113,7 @@ export function SplitCompare() {
     return { ta, tb, na: n(a), nb: n(b), same: JSON.stringify(shape(ta)) === JSON.stringify(shape(tb)) };
   }, [c]);
   return (
-    <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="card p-4">
       <div className="mb-2 flex flex-wrap gap-2">{CMP.map((x, k) => <button key={x.label} onClick={() => setI(k)} aria-pressed={k === i} className={pill(k === i).replace("font-mono ", "")}>{x.label}</button>)}</div>
       <p className="mb-1 text-sm text-ink-soft">ต้นไม้เริ่มต้น</p>
       <TreeViz234 root={build(c.tree)} label="ต้นไม้เริ่มต้น" />

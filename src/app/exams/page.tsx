@@ -17,7 +17,7 @@ function ShareTable({ kind, title }: { kind: Exam["kind"]; title: string }) {
     <section className="mt-14">
       <h2 className="font-display text-3xl font-bold">{title}</h2>
       <p className="mt-1 text-ink-soft">ตัวเลขคือ % ของคะแนนเต็มปีนั้น ช่องยิ่งเข้มยิ่งออกเยอะ</p>
-      <div className="mt-5 overflow-x-auto rounded-2xl border-[1.5px] border-line bg-card" tabIndex={0} role="region" aria-label={title}>
+      <div className="mt-5 overflow-x-auto card" tabIndex={0} role="region" aria-label={title}>
         <table className="w-full min-w-[42rem] text-center tabular-nums">
           <thead>
             <tr className="border-b-[1.5px] border-line">

@@ -23,7 +23,7 @@ export function PathDemo() {
   const levels = h + 1;
 
   return (
-    <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="card p-4">
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm font-semibold">n = <span className="w-7 font-mono">{n}</span>
           <input type="range" min={1} max={31} value={n} onChange={(e) => setN(Number(e.target.value))} className="w-40 accent-accent" />

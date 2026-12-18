@@ -31,11 +31,11 @@ const bodies: React.ReactNode[] = [
         </ul>
         <p>บทนี้เรียนผ่าน max-heap ตามสไลด์ min-heap ใช้แนวคิดเดียวกัน แก้ทิศของการเปรียบเทียบนิดเดียว</p>
         <p>heap เป็นต้นไม้ที่เรียงหลวม ๆ (<i lang="en">weakly ordered</i>) ตามเส้นทางจาก root ลงไปถึง leaf ค่าเรียงจากมากไปน้อย แต่ heap ไม่ได้บอกว่าลูกซ้ายกับลูกขวาตัวไหนใหญ่กว่า ต่างจาก BST ที่ซ้ายเล็กขวาใหญ่เสมอ</p>
-        <Wide><div className="grid max-w-3xl gap-4 sm:grid-cols-2">
-          <figure className="rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={[82, 63, 70, 43, 27, 55]} /><figcaption className="mt-2 text-sm text-ink-soft">max-heap (สไลด์หน้า 4) 82 ใหญ่สุดอยู่ root</figcaption></figure>
-          <figure className="rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={[1, 3, 6, 5, 7, 9]} /><figcaption className="mt-2 text-sm text-ink-soft">min-heap (สไลด์หน้า 4) 1 เล็กสุดอยู่ root</figcaption></figure>
+        <Wide><div className="col-read grid gap-4 sm:grid-cols-2">
+          <figure className="card p-4"><HeapViz a={[82, 63, 70, 43, 27, 55]} /><figcaption className="mt-2 text-sm text-ink-soft">max-heap (สไลด์หน้า 4) 82 ใหญ่สุดอยู่ root</figcaption></figure>
+          <figure className="card p-4"><HeapViz a={[1, 3, 6, 5, 7, 9]} /><figcaption className="mt-2 text-sm text-ink-soft">min-heap (สไลด์หน้า 4) 1 เล็กสุดอยู่ root</figcaption></figure>
         </div></Wide>
-        <Wide><div className="max-w-md rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={SLIDE_HEAP} /></div></Wide>
+        <Wide><div className="max-w-md card p-4"><HeapViz a={SLIDE_HEAP} /></div></Wide>
         <p className="text-base text-ink-soft">ตัวอย่าง max-heap 12 ตัว (จากสไลด์หน้า 6) เลข 95 อยู่ root ส่วน 82 กับ 51 ไม่มีความสัมพันธ์ว่าตัวไหนใหญ่กว่าในเชิงโครงสร้างของ heap นอกจากทั้งคู่ไม่เกิน 95</p>
         <InlineCheck id="1-1-sibling" q="ใน max-heap ลูกซ้ายของ node หนึ่งต้องน้อยกว่าลูกขวาไหม" options={[
           { text: "ไม่ต้อง", ok: true, why: "heap กำหนดแค่พ่อกับลูก ซ้ายกับขวาจะตัวไหนใหญ่กว่าก็ได้ ในรูปข้างบน 82 ใหญ่กว่า 51" },
@@ -49,7 +49,7 @@ const bodies: React.ReactNode[] = [
         <p>heap เป็น complete tree ดังนั้น array เต็มตั้งแต่ index 0 ถึง <M tex="n-1" /> (<M tex="n" /> คือจำนวน node) ไม่มีช่องว่างตรงกลาง จึงหาญาติของ node ที่ index <M tex="i" /> ได้ด้วยสูตร</p>
         <M block tex="\begin{aligned}\mathrm{parent}(i) &= \lfloor (i-1)/2 \rfloor \\ \mathrm{leftChild}(i) &= 2i+1 \\ \mathrm{rightChild}(i) &= 2i+2\end{aligned}" />
         <p>ในสไลด์ <Code>(i - 1) / 2</Code> คือหารจำนวนเต็ม (ปัดเศษทิ้ง)</p>
-        <Wide><div className="max-w-md rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={SLIDE_HEAP} focus={[4, 1, 9, 10]} tags={{ 4: ["i"], 1: ["p"], 9: ["l"], 10: ["r"] }} /></div></Wide>
+        <Wide><div className="max-w-md card p-4"><HeapViz a={SLIDE_HEAP} focus={[4, 1, 9, 10]} tags={{ 4: ["i"], 1: ["p"], 9: ["l"], 10: ["r"] }} /></div></Wide>
         <p className="text-base text-ink-soft">ถ้า i = 4 พ่อ (p) อยู่ที่ <M tex="\lfloor 3/2 \rfloor = 1" /> ลูกซ้าย (l) อยู่ที่ <M tex="2\cdot4+1 = 9" /> ลูกขวา (r) อยู่ที่ <M tex="2\cdot 4+2 = 10" /></p>
         <p>อีกข้อที่ใช้บ่อย: ใน heap ที่มี <M tex="n" /> ตัว <M tex="A[\lfloor n/2 \rfloor]" /> ถึง <M tex="A[n-1]" /> เป็น leaf ทั้งหมด internal node ตัวสุดท้ายจึงอยู่ที่ index <M tex="\lfloor n/2 \rfloor - 1" /> (สไลด์เขียน <Code>n/2</Code> แบบหารจำนวนเต็ม)</p>
         <p><b>ตัวอย่างแนวข้อสอบ</b> max-heap มี 2427 ตัว ค่าไม่ซ้ำกัน ค่าน้อยสุดอยู่ index ไหนได้บ้าง: ตัวน้อยสุดต้องไม่มีลูก (ถ้ามีลูก ลูกต้องน้อยกว่าไปอีก) จึงอยู่ใน leaf คือ <Code>A[1213]</Code> ถึง <Code>A[2426]</Code> (<M tex="\lfloor 2427/2 \rfloor = 1213" />) มี 1214 ตัว ถ้าจะหาว่าตัวน้อยสุดอยู่ตัวไหน ต้องเทียบ leaf ทุกตัวแบบหาค่าต่ำสุด ใช้ <M tex="1214 - 1 = 1213" /> ครั้ง</p>
@@ -182,7 +182,7 @@ const bodies: React.ReactNode[] = [
   </>
 ];
 
-/** เนื้อหาหัวข้อที่ k (0 = 1.1) ตัวหนังสือกว้างไม่เกิน max-w-3xl ส่วน Wide กว้างเต็ม */
+/** เนื้อหาหัวข้อที่ k (0 = 1.1) ตัวหนังสืออยู่ในคอลัมน์ col-read ส่วน Wide กว้างเต็ม */
 export function SectionBody({ k }: { k: number }) {
   return <Prose>{bodies[k]}</Prose>;
 }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AvlViz } from "@/components/player/AvlViz";
 import { bf, build, fibTree, height, minLeaves, minNodes, restructure, tree, unbalancedNodes, type N, type Spec } from "@/lib/algorithms/avl";
 
-const Card = ({ children }: { children: React.ReactNode }) => <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">{children}</div>;
+const Card = ({ children }: { children: React.ReactNode }) => <div className="card p-4">{children}</div>;
 const pill = (on: boolean) => `min-h-11 rounded-xl border-[1.5px] px-3 font-mono text-sm ${on ? "border-on-accent bg-accent font-bold text-on-accent" : "border-line"}`;
 
 const Pick = ({ v, set, name }: { v: number; set: (n: number) => void; name: string }) => (

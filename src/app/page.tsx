@@ -31,7 +31,7 @@ export default function Home() {
         <h2 className="font-display text-3xl font-bold">เรียนอะไรบ้าง</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map((t) => (
-            <li key={t.id} className="rounded-2xl border-[1.5px] border-line bg-card p-5">
+            <li key={t.id} className="card p-5">
               <h3 lang="en" className="font-display text-xl font-bold">{t.title}</h3>
               <p className="mt-1 text-ink-soft">{t.blurb}</p>
             </li>
@@ -39,7 +39,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="mt-16 max-w-3xl">
+      <section className="col-read mt-16">
         <h2 className="font-display text-3xl font-bold">เกณฑ์คะแนน</h2>
         <p className="mt-3">รอประกาศของเทอม 2/2569 เมื่ออาจารย์แจ้งแล้วจะอัปเดตสัดส่วนคะแนน ขอบเขตมิดเทอม และไฟนอลตรงนี้</p>
       </section>

@@ -20,7 +20,7 @@ export async function sectionMetadata(t: TopicId, params: Promise<{ section: str
 export function SectionPage({ topic: t, params, Body }: { topic: TopicId; params: Promise<{ section: string }>; Body: React.ComponentType<{ k: number }> }) {
   return (
     <>
-      <Link href={`/learn/${t}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-text decoration-accent decoration-2 underline-offset-4 hover:underline"><span aria-hidden>←&nbsp;</span>{topic(t).title}: แผนที่บท</Link>
+      <Link href={`/learn/${t}`} className="col-read flex min-h-11 items-center text-sm font-semibold text-accent-text decoration-accent decoration-2 underline-offset-4 hover:underline"><span aria-hidden>←&nbsp;</span>{topic(t).title}: แผนที่บท</Link>
       <Suspense fallback={<p className="mt-4 text-ink-soft">กำลังเปิดหัวข้อ</p>}>
         <SectionView topic={t} params={params} Body={Body} />
       </Suspense>
@@ -36,7 +36,7 @@ async function SectionView({ topic: t, params, Body }: { topic: TopicId; params:
   const { prev, next } = neighbors(t, slug);
   return (
     <article id={s.id} aria-labelledby={`${s.id}-h`}>
-      <h1 id={`${s.id}-h`} lang="en" className="mb-6 mt-2 max-w-3xl font-display text-3xl font-bold sm:text-4xl"><span className="mr-3 font-mono text-2xl text-accent-text">{s.no}</span>{s.title}</h1>
+      <h1 id={`${s.id}-h`} lang="en" className="col-read mb-6 mt-2 font-display text-3xl font-bold sm:text-4xl"><span className="mr-3 font-mono text-2xl text-accent-text">{s.no}</span>{s.title}</h1>
       <Body k={k} />
       <SectionDone id={s.id} />
       <SectionNav prev={prev} next={next} />

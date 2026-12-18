@@ -14,7 +14,7 @@ export function CostCompare() {
     { op: "removeMax", sorted: 1, heap: Math.floor(Math.log2(n - 1)), sNote: "หยิบตัวท้าย", hNote: "เหลือ n−1 ตัว ตัวที่ย้ายมา root จมลงถึง leaf" },
   ];
   return (
-    <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="card p-4">
       <div role="group" aria-label="จำนวน item" className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold">n =</span>
         {SIZES.map((s) => (

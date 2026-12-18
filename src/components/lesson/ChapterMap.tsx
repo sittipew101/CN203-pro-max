@@ -14,11 +14,11 @@ export function ChapterMap({ topic }: { topic: TopicId }) {
   const resume = nextUnfinished(topic, list.map((s) => s.id), done);
   const started = list.some((s) => done.has(s.id));
   return (
-    <div className="mt-8 max-w-3xl">
+    <div className="col-read mt-8">
       <Link href={ready ? resume : sectionHref(topic, list[0].id)} className="inline-flex min-h-12 items-center rounded-xl border-[1.5px] border-on-accent bg-accent px-6 text-lg font-bold text-on-accent hover:brightness-105">
         {!ready || !started ? "เริ่มเรียน" : all ? "ไปทำควิซ" : "เรียนต่อ"}<span aria-hidden>&nbsp;→</span>
       </Link>
-      <ol className="mt-6 divide-y divide-faint rounded-2xl border-[1.5px] border-line bg-card">
+      <ol className="mt-6 divide-y divide-faint card">
         {list.map((s) => {
           const ok = ready && done.has(s.id);
           const here = ready && started && !all && sectionHref(topic, s.id) === resume;

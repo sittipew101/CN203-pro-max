@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip antialiased">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-24 pt-8">{children}</main>
+        <main className="shell flex-1 pb-24 pt-8">{children}</main>
       </body>
     </html>
   );

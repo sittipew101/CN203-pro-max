@@ -44,7 +44,7 @@ export function PQDemo({ full = false }: { full?: boolean }) {
   );
 
   return (
-    <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="card p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         {col("Input", input)}
         <span aria-hidden className="self-center text-xl text-ink-soft sm:mt-16"><span className="sm:hidden">↓</span><span className="hidden sm:inline">→</span></span>

@@ -93,7 +93,7 @@ export function CodePlayer({ id, label, code, codeName, line, explain, total, k,
     <section ref={root} data-code-player id={id} aria-label={label} className="mt-6 flex scroll-mt-2 flex-col">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-5">
         <div className="order-2 lg:order-1">
-          <pre ref={pre} lang="en" aria-label={`pseudocode ${codeName}`} className="relative max-h-[28rem] overflow-auto rounded-2xl border-[1.5px] border-line bg-card py-2 font-mono text-[13px] leading-7 sm:text-sm">
+          <pre ref={pre} lang="en" aria-label={`pseudocode ${codeName}`} className="relative max-h-[28rem] overflow-auto card py-2 font-mono text-[13px] leading-7 sm:text-sm">
             {code.map((text, n) => (
               <div key={n} aria-current={n === line ? "step" : undefined} className={`flex border-l-4 pr-4 ${n === line ? "border-accent bg-accent-soft font-bold" : "border-transparent"} ${text.trimStart().startsWith("//") ? "text-ink-soft" : ""}`}>
                 <span aria-hidden className="w-9 shrink-0 select-none pr-3 text-right text-ink-soft">{n === 0 ? "" : n}</span>
@@ -104,7 +104,7 @@ export function CodePlayer({ id, label, code, codeName, line, explain, total, k,
         </div>
 
         <div className="order-1 min-w-0 lg:order-2">
-          <div className="rounded-2xl border-[1.5px] border-line bg-card p-3 sm:p-4">
+          <div className="card p-3 sm:p-4">
             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-0.5 text-sm font-bold ${chipCls[chip.tone ?? "plain"]}`}>
                 <span aria-hidden>{chip.icon}</span>{chip.label}
@@ -121,8 +121,8 @@ export function CodePlayer({ id, label, code, codeName, line, explain, total, k,
         </div>
       </div>
 
-      <div className={`${pinned ? "sticky bottom-0 z-20" : ""} order-2 -mx-5 mt-4 border-t-[1.5px] border-line bg-paper px-5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2`}>
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 lg:flex-row lg:items-center">
+      <div className={`${pinned ? "sticky bottom-0 z-20" : ""} order-2 -mx-[var(--gutter)] mt-4 border-t-[length:var(--card-border)] border-line bg-paper px-[var(--gutter)] pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2`}>
+        <div className="col-wide flex flex-col gap-2 lg:flex-row lg:items-center">
           <div aria-live="polite" aria-atomic className="h-[4.75rem] min-w-0 flex-1 overflow-y-auto rounded-xl bg-card px-3 py-1.5 text-sm leading-snug lg:h-14 lg:text-base">
             <p lang="en" className="truncate font-mono text-xs text-accent-text lg:hidden">{lineText}</p>
             <p>{explain}</p>

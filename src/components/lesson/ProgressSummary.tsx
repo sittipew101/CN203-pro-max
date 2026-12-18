@@ -16,7 +16,7 @@ export function ProgressSummary({ topic }: { topic: TopicId }) {
     </div>
   );
   return (
-    <dl className="mt-6 grid max-w-md grid-cols-2 gap-3">
+    <dl className="col-read mt-6 grid grid-cols-2 gap-3">
       {stat("ที่เรียน", learned, "ยังไม่เริ่ม")}
       {stat("ความแม่น", acc, "ยังไม่ได้ทำควิซ")}
     </dl>

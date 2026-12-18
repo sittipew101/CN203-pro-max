@@ -10,7 +10,7 @@ export function InlineCheck({ id, q, options, skill = "heap-concepts" }: { id: s
   const [picked, setPicked] = useState<number | null>(null);
   const chosen = picked === null ? null : options[picked];
   return (
-    <div className="my-6 rounded-2xl border-[1.5px] border-line bg-card p-4">
+    <div className="my-6 card p-4">
       <p className="font-semibold">ลองตอบดู: {q}</p>
       <div className="mt-3 flex flex-col gap-2">
         {options.map((o, k) => (
