@@ -51,8 +51,8 @@ const bodies: React.ReactNode[] = [
       <li>ลงได้ไม่เกิน <i>h</i> ชั้น</li>
       <li>รวมกรณีแย่สุด <M tex="O(hm)" /> (linear) หรือ <M tex="O(h \log m)" /> (binary)</li>
     </ul>
-    <p>เรื่อง <i>m</i> ในข้อสอบ: สำหรับ order 4 สไลด์หน้า 16 เขียน <M tex="O(h \cdot 3)" /> กับ <M tex="O(h \log 3)" /> เพราะ node หนึ่งมี key ไม่เกิน 3 ตัว ซึ่งเป็นค่าคงที่ ถ้า <i>h</i> เป็น <M tex="O(\log n)" /> ก็ได้ <M tex="O(\log n)" /></p>
-    <p>ปัญหาของ multi-way search tree ธรรมดาคือ <i>h</i> ไม่มีขอบบน อาจสูงเท่ากับ n ต้องมีกฎให้ต้นไม้สมดุลก่อน ซึ่งคือ 2-3-4 tree</p>
+    <p>หมายเหตุ: สำหรับ order 4 สไลด์หน้า 16 เขียน <M tex="O(h \cdot 3)" /> กับ <M tex="O(h \log 3)" /> เพราะ node หนึ่งมี key ไม่เกิน 3 ตัว ซึ่งเป็นค่าคงที่ ถ้า <i>h</i> เป็น <M tex="O(\log n)" /> ก็ได้ <M tex="O(\log n)" /></p>
+    <p>ปัญหาของ multi-way search tree ธรรมดา (ข้อสังเกตของเรา ไม่ได้อยู่ในสไลด์) คือ <i>h</i> ไม่มีขอบบนที่รับประกัน จึงยังบอกไม่ได้ว่าเวลาเป็น <M tex="O(\log n)" /> ต้องมีกฎให้ต้นไม้สมดุลก่อน ซึ่งคือ 2-3-4 tree</p>
     <InlineCheck id="3b-3-cost" skill={SK} q="multi-way search tree order m สูง h ค้นหาใน node ด้วย binary search กรณีแย่สุดใช้เวลาเท่าไร" options={[
       { text: "O(h log m)", ok: true, why: "ลง h ชั้น ชั้นละ binary search ใน node ที่มี key ไม่เกิน m − 1 ตัว ใช้ O(log m)" },
       { text: "O(h m)", ok: false, why: "นั่นคือเวลาตอนไล่ทีละ key (linear) ไม่ใช่ binary search" },
@@ -79,9 +79,9 @@ const bodies: React.ReactNode[] = [
   // 3b.5
   <>
     <p><b>ทฤษฎีบท</b> (สไลด์หน้า 15): 2-3-4 tree ที่เก็บ n key มีความสูง <M tex="O(\log n)" /></p>
-    <p>พิสูจน์: ให้ความสูงเป็น <i>h</i> ที่ชั้น <i>i</i> มี key อย่างน้อย <M tex="2^i" /> ตัว (ทุก node มีอย่างน้อย 1 key และมีลูก 2 ตัวขึ้นไป) ดังนั้น</p>
+    <p>พิสูจน์: ให้ความสูงเป็น <i>h</i> ที่ชั้น <i>i</i> มี key อย่างน้อย <M tex="2^i" /> ตัว ดังนั้น</p>
     <p className="text-center"><M block tex="n \ge 1 + 2 + 2^2 + \dots + 2^h = 2^{h+1} - 1 \;\Rightarrow\; h \le \log_2(n+1) - 1" /></p>
-    <p>ในทางกลับกัน ถ้าทุก node เป็น 4-node (3 key) ก็เก็บได้มากสุด <M tex="4^{h+1} - 1" /> ตัว ซึ่งเฉลย Hw04 ข้อ 1 ได้จากสูตรทั่วไป <M tex="N(m,h) = m^{h+1} - 1" /> ของ multi-way search tree order <i>m</i> (ชั้น 0 มี 1 node, ชั้น 1 มี m node, … ชั้น h มี <M tex="m^h" /> node แต่ละ node ใส่ได้ m − 1 key)</p>
+    <p>ในทางกลับกัน ถ้าทุก node เป็น 4-node (3 key) ก็เก็บได้มากสุด <M tex="4^{h+1} - 1" /> ตัว ซึ่งเฉลย Hw04 ข้อ 1 และ 2 ได้จากสูตรทั่วไป <M tex="N(m,h) = m^{h+1} - 1" /> ของ multi-way search tree order <i>m</i> (ชั้น 0 มี 1 node, ชั้น 1 มี m node, … ชั้น h มี <M tex="m^h" /> node แต่ละ node ใส่ได้ m − 1 key)</p>
     <Wide><div className="max-w-3xl"><HeightDemo /></div></Wide>
     <InlineCheck id="3b-5-n" skill={SK} q="2-3-4 tree สูง 3 เก็บ key ได้มากสุดกี่ตัว (Hw04 ข้อ 2)" options={[
       { text: "255", ok: true, why: "4^(3+1) − 1 = 256 − 1 = 255 (ทุก node เป็น 4-node)" },
@@ -95,7 +95,7 @@ const bodies: React.ReactNode[] = [
     <p>เวลา: ลงได้ <M tex="h = O(\log n)" /> ชั้น และแต่ละ node มี key ไม่เกิน 3 ตัว จึงเทียบไม่เกิน 3 ครั้งต่อชั้น กรณีแย่สุด <M tex="O(\log n)" /></p>
     <Wide><div className="max-w-5xl"><Tree234Player id="p-search" fns={["search"]} /></div></Wide>
     <InlineCheck id="3b-6-cmp" skill={SK} q="ค้นหา key ในใบของ 2-3-4 tree ที่สูง h เทียบ key ได้มากสุดกี่ครั้ง" options={[
-      { text: "3(h+1) ครั้ง", ok: true, why: "มี h + 1 ชั้น แต่ละ node มี key ไม่เกิน 3 ตัว" },
+      { text: "3(h+1) ครั้ง", ok: true, why: "มี h + 1 ชั้น แต่ละ node มี key ไม่เกิน 3 ตัว (นับของเรา สไลด์เขียนเป็น O(h·3))" },
       { text: "h ครั้ง", ok: false, why: "ชั้นหนึ่งอาจเทียบหลายครั้ง (ถึง 3 ครั้งใน 4-node)" },
       { text: "log n ครั้ง", ok: false, why: "log n เป็นขอบของ h ไม่ใช่จำนวนครั้งเทียบทั้งหมด" },
     ]} />
@@ -124,7 +124,7 @@ const bodies: React.ReactNode[] = [
       <li>ใส่ <i>k</i> ในใบใช้ <M tex="O(1)" /></li>
       <li>ถ้าล้น split ครั้งละ <M tex="O(1)" /> กรณีแย่สุด split ต่อกันถึง root ได้ <M tex="O(\log n)" /> ครั้ง</li>
     </ol>
-    <p>รวมแล้ว insert ใช้ <M tex="O(\log n)" /> กรณีแย่สุด เท่ากับ AVL แต่ไม่มีการหมุน</p>
+    <p>รวมแล้ว insert ใช้ <M tex="O(\log n)" /> กรณีแย่สุด</p>
     <InlineCheck id="3b-8-splits" skill={SK} q="insert หนึ่งครั้งใน 2-3-4 tree (bottom-up) split ได้มากสุดกี่ครั้ง" options={[
       { text: "O(log n) ครั้ง", ok: true, why: "overflow ส่งต่อขึ้นไปได้ทีละชั้นถึง root ซึ่งมี O(log n) ชั้น" },
       { text: "ไม่เกิน 1 ครั้ง", ok: false, why: "ตัวอย่างสไลด์หน้า 21 (insert 10) split สองครั้ง" },
@@ -161,7 +161,7 @@ const bodies: React.ReactNode[] = [
     <p><b>ตัวเลือก sibling:</b> สไลด์ไม่บอกว่าเมื่อทั้งซ้ายและขวา transfer ได้ ให้เลือกข้างไหน ตัวเล่นนี้เลือกซ้ายก่อน ถ้าโจทย์เจอกรณีนี้จริงให้ถามผู้สอนว่าต้องการข้างไหน</p>
     <Wide><div className="max-w-5xl"><Tree234Player id="p-delbu" fns={["removeBU"]} /></div></Wide>
     <h3 className="font-display text-xl font-bold">แบบ top-down</h3>
-    <p>เอกสาร TopDownDeletion ของอาจารย์ลบแบบรอบเดียวจาก root ลงใบ แก้ <b>ก่อน</b> ลงไปถึง node ที่มี key เดียว (ที่ไม่ใช่ root) ทุกตัว เพื่อให้ใบที่ถึงมีอย่างน้อย 2 key แล้วลบได้เลยโดยไม่ underflow ทำ 3 อย่างเดิมคือ transfer (หมุน key ผ่านพ่อ), fusion (ดึง key พ่อลงมา) และถ้าพ่อเป็น root ที่มี key เดียวแล้วรวมกับ sibling ที่มี key เดียว node รวมเป็น root ใหม่ ความสูงลดลง</p>
+    <p>เอกสาร TopDownDeletion (โน้ต CS 61B ที่แจกคู่กับสไลด์ เรียก transfer ว่า rotation) ลบแบบรอบเดียวจาก root ลงใบ แก้ <b>ก่อน</b> ลงไปถึง node ที่มี key เดียว (ที่ไม่ใช่ root) ทุกตัว เพื่อให้ใบที่ถึงมีอย่างน้อย 2 key แล้วลบได้เลยโดยไม่ underflow ทำ 3 อย่างเดิมคือ transfer (หมุน key ผ่านพ่อ), fusion (ดึง key พ่อลงมา) และถ้าพ่อเป็น root ที่มี key เดียวแล้วรวมกับ sibling ที่มี key เดียว node รวมเป็น root ใหม่ ความสูงลดลง</p>
     <p>ถ้า <i>k</i> อยู่ใน internal node ให้ไปหา successor ตามทาง (ลงลูกที่ตามหลัง <i>k</i> แล้วซ้ายสุด) ระหว่างทางแก้ node ที่มี key เดียวเหมือนเดิม เมื่อถึงใบ ให้เอา successor ออกแล้วเอาไปใส่แทน <i>k</i> ตัวอย่างในเอกสารลบ 40 ผ่าน fusion, transfer และ fusion ตามลำดับ</p>
     <Wide><div className="max-w-5xl"><Tree234Player id="p-deltd" fns={["removeTD"]} defaultPreset={0} /></div></Wide>
     <InlineCheck id="3b-10-fusion" skill={SK} q="v ว่างหลังลบ (bottom-up) และ sibling ที่ติดกันเป็น 2-node ทั้งหมด ทำอะไร" options={[
@@ -198,7 +198,7 @@ const bodies: React.ReactNode[] = [
       <li>ตอน insert/delete ต้องสร้างและทำลาย node ต่างชนิดกัน และต้องย้ายลิงก์กับข้อมูลระหว่าง node (overhead)</li>
       <li>ถ้าใช้ struct แบบ 4-node ตัวเดียวสำหรับทุกชนิด จะเปลืองที่เมื่อเก็บ 2-node หรือ 3-node</li>
     </ul>
-    <p>ต่อไปคือ B-Tree ซึ่งเป็นภาพทั่วไปของแนวคิดนี้ ทำควิซท้ายบทเพื่อเช็กว่า insert และ delete คล่องหรือยัง</p>
+    <p>บทถัดไปคือ B-Tree ทำควิซท้ายบทเพื่อเช็กว่า insert และ delete คล่องหรือยัง</p>
     <InlineCheck id="3b-12-why" skill={SK} q="ข้อได้เปรียบของ 2-3-4 tree เมื่อเทียบกับ AVL ตามสไลด์คืออะไร" options={[
       { text: "insert/delete แบบ top-down ผ่านต้นไม้รอบเดียว และเตี้ยกว่าเมื่อ key เท่ากัน", ok: true, why: "สองข้อนี้คือสรุปหน้า 33" },
       { text: "ไม่มีการเทียบ key ใน node", ok: false, why: "ตรงข้าม: ต้องเทียบ key ทีละตัวใน node ซึ่งสไลด์ยกเป็นข้อเสีย" },

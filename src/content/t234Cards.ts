@@ -4,7 +4,7 @@ import type { Card } from "./cards";
 export const t234Cards: Card[] = [
   { id: "c-def", q: "2-3-4 tree คืออะไร", a: "multi-way search tree order 4 ที่มี balance property (internal node ทุกตัวมีลิงก์ไป subtree ที่ไม่ว่างครบ) และ depth property (ใบทุกใบลึกเท่ากัน) (สไลด์หน้า 13)" },
   { id: "c-nodes", q: "node ของ 2-3-4 tree มีกี่แบบ", a: "2-node (1 key, 2 ลิงก์), 3-node (2 key, 3 ลิงก์), 4-node (3 key, 4 ลิงก์) (หน้า 13)" },
-  { id: "c-multi", q: "node ที่มี d ลิงก์ในต้นไม้ order m เก็บกี่ key", a: "d − 1 key โดย 2 ≤ d ≤ m (หน้า 3-4) BST คือ order 2" },
+  { id: "c-multi", q: "node ที่มี d ลิงก์ในต้นไม้ order m เก็บกี่ key", a: "d − 1 key โดย 2 ≤ d ≤ m (หน้า 4) BST คือ order 2 (หน้า 7)" },
   { id: "c-h", q: "ความสูงของ 2-3-4 tree ที่เก็บ n key", a: "O(log n): n ≥ 2^(h+1) − 1 จึง h ≤ log₂(n+1) − 1 (หน้า 15)" },
   { id: "c-search", q: "ค้นหาใน 2-3-4 tree ใช้เวลาเท่าไร", a: "O(h·3) ถ้าไล่เทียบใน node หรือ O(h log 3) ถ้า binary search และเพราะ h = O(log n) ได้ O(log n) (หน้า 16)" },
   { id: "c-split", q: "insert แบบ bottom-up: node ล้นเป็น 5-node ทำอย่างไร", a: "split: v′ เป็น 3-node เก็บ k1 k2, v″ เป็น 2-node เก็บ k4 และ k3 ขึ้นไปใส่พ่อ (สร้าง root ใหม่ถ้า v เป็น root) overflow อาจลามขึ้นไป (หน้า 19)" },

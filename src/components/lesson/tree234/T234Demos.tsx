@@ -92,7 +92,7 @@ export function HeightDemo() {
         <div className="rounded-xl bg-paper p-3"><dt className="text-sm text-ink-soft">key มากสุด (ทุก node เป็น 4-node)</dt><dd className="font-mono text-lg font-bold"><M tex={`4^{${h + 1}}-1 = ${maxKeys}`} /></dd></div>
         <div className="rounded-xl bg-paper p-3"><dt className="text-sm text-ink-soft">จำนวนใบ</dt><dd className="font-mono text-lg font-bold"><M tex={`2^{${h}} \\ldots 4^{${h}}`} /> = {2 ** h} ถึง {4 ** h}</dd></div>
       </dl>
-      <p className="mt-2 text-sm text-ink-soft">ตรงข้าม: ถ้ามี n key ความสูงจะอยู่ระหว่าง <M tex="\log_4(n+1)-1" /> ถึง <M tex="\log_2(n+1)-1" /></p>
+      <p className="mt-2 text-sm text-ink-soft">ช่วงจำนวนใบมาจากเอกสาร TopDownDeletion ส่วนช่วงของ h ข้างล่างเป็นการแก้อสมการของเรา ตรงข้าม: ถ้ามี n key ความสูงจะอยู่ระหว่าง <M tex="\log_4(n+1)-1" /> ถึง <M tex="\log_2(n+1)-1" /></p>
     </div>
   );
 }
@@ -121,7 +121,7 @@ export function SplitCompare() {
         <div><p className="text-sm font-semibold">bottom-up: split {r.na} ครั้ง</p><TreeViz234 root={r.ta} label="ผล bottom-up" /></div>
         <div><p className="text-sm font-semibold">top-down: split {r.nb} ครั้ง</p><TreeViz234 root={r.tb} label="ผล top-down" /></div>
       </div>
-      <p className="mt-2 rounded-xl bg-paper p-3">{r.same ? "ครั้งนี้ผลเหมือนกัน แต่ไม่ได้เหมือนเสมอไป: top-down แยก 4-node ทุกตัวบนทางลงแม้ยังไม่จำเป็น จึงอาจ split มากกว่า และต้นไม้ต่างได้" : "ผลต่างกัน เพราะ top-down แยก 4-node ที่เจอบนทางลงทันที (key กลางขึ้น) ส่วน bottom-up รอจนล้นแล้วแยก 5-node (key ที่ 3 ขึ้น) ข้อสอบจะบอกว่าให้ใช้แบบไหน"}</p>
+      <p className="mt-2 rounded-xl bg-paper p-3">{r.same ? "ครั้งนี้ผลเหมือนกัน แต่ไม่ได้เหมือนเสมอไป: top-down แยก 4-node ทุกตัวบนทางลงแม้ยังไม่จำเป็น จึงอาจ split มากกว่า และต้นไม้ต่างได้" : "ผลต่างกัน เพราะ top-down แยก 4-node ที่เจอบนทางลงทันที (key กลางขึ้น) ส่วน bottom-up รอจนล้นแล้วแยก 5-node (key ที่ 3 ขึ้น) โจทย์ Hw04 ระบุทุกข้อว่าใช้แบบไหน"}</p>
     </div>
   );
 }

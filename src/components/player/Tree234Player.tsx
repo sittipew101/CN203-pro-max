@@ -19,6 +19,8 @@ const S25: Spec = [[10, 15, 24], [[2, 8]], [[12]], [[18]], [[27, 32, 35]]];
 const HW4_4: Spec = [[30, 50, 70], [[10, 15, 25]], [[35, 40]], [[60]], [[80, 84, 87]]];
 const HW4_3: Spec = [[12], [[2, 7, 10], [[1]], [[3, 4, 5]], [[9]], [[11]]], [[15], [[14]], [[17]]]];
 export const presets: Preset[] = [
+  { label: "สไลด์หน้า 17: insert 27 (ไม่ล้น)", tree: [[15, 24], [[12]], [[18]], [[32, 35]]], op: "insertBU", k: 27 },
+  { label: "สไลด์หน้า 20: insert 15 ใส่ต่อจาก 4 6 12 (Ex1)", tree: [[4, 6, 12]], op: "insertBU", k: 15 },
   { label: "สไลด์หน้า 17-19: insert 30 (bottom-up, split)", tree: [[15, 24], [[12]], [[18]], [[27, 32, 35]]], op: "insertBU", k: 30 },
   { label: "สไลด์หน้า 21: insert 10 (split สองชั้น)", tree: [[5, 12, 15], [[3, 4]], [[6, 8, 11]], [[13, 14]], [[17]]], op: "insertBU", k: 10 },
   { label: "Hw04 ข้อ 3 (กลางภาค 2547): insert 6 bottom-up", tree: HW4_3, op: "insertBU", k: 6 },
@@ -31,8 +33,9 @@ export const presets: Preset[] = [
   { label: "Hw04 ข้อ 5 (กลางภาค 2547): delete 17 bottom-up", tree: HW4_3, op: "removeBU", k: 17 },
   { label: "Hw04 ข้อ 6 (ปลายภาค 2548): delete 2 bottom-up", tree: [[4], [[2], [[1]], [[3]]], [[6, 8], [[5]], [[7]], [[9]]]], op: "removeBU", k: 2 },
   { label: "TopDownDeletion: delete 40 top-down", tree: [[40], [[20], [[14], [[10]], [[18]]], [[32], [[25]], [[33]]]], [[50], [[43], [[42]], [[47]]], [[62, 70, 79], [[57, 60]], [[66]], [[74]], [[81]]]]], op: "removeTD", k: 40 },
-  { label: "สไลด์หน้า 14: search 35", tree: [[10, 15, 24], [[2, 8]], [[12]], [[18]], [[32, 35]]], op: "search", k: 35 },
-  { label: "สไลด์หน้า 14: search 17 (ไม่เจอ)", tree: [[10, 15, 24], [[2, 8]], [[12]], [[18]], [[32, 35]]], op: "search", k: 17 },
+  { label: "Hw04 ข้อ 4ข: insert 90 ลงผลของข้อ ก (top-down)", tree: [[50], [[15, 30], [[10]], [[20, 25]], [[35, 40]]], [[70], [[60]], [[80, 84, 87]]]], op: "insertTD", k: 90 },
+  { label: "ตัวอย่างของเรา บนต้นไม้หน้า 14: search 35", tree: [[10, 15, 24], [[2, 8]], [[12]], [[18]], [[32, 35]]], op: "search", k: 35 },
+  { label: "ตัวอย่างของเรา บนต้นไม้หน้า 14: search 17 (ไม่เจอ)", tree: [[10, 15, 24], [[2, 8]], [[12]], [[18]], [[32, 35]]], op: "search", k: 17 },
 ];
 
 export function parseKeys(text: string): { ok: true; keys: number[] } | { ok: false; error: string } {
