@@ -3,7 +3,7 @@ export type Phase = "compare" | "swap" | "stop" | "other";
 export type Tags = Record<number, string[]>;
 
 const W = 352; // กว้างพอให้ leaf 8 ตัวห่างกัน 44 ต่อ node ได้ 4 ชั้น (15 node)
-const ROW = 64;
+const ROW = 70; // เว้นที่ให้ป้ายชื่อตัวแปร (เช่น largest) บรรทัดที่สองใต้เลข index
 const R = 19;
 
 const pos = (i: number) => {
@@ -46,10 +46,8 @@ export function HeapViz({ a, focus = [], phase = "other", tags = {}, bad = [], n
               {s.ring && <circle cx={x} cy={y} r={R + 5} fill="none" className="stroke-ink" strokeWidth={2} strokeDasharray={s.ring === "dashed" ? "4 3" : undefined} />}
               <circle cx={x} cy={y} r={R} className={`${s.fill} ${s.bad ? "stroke-bad" : "stroke-ink"}`} strokeWidth={s.bad ? 3 : 1.5} />
               <text x={x} y={y} textAnchor="middle" dominantBaseline="central" className={`font-mono text-[14px] font-bold ${s.text}`}>{show(v)}</text>
-              <text x={x} y={y + R + 15} textAnchor="middle" className="font-mono text-[10px]">
-                <tspan className="fill-ink-soft">{i}</tspan>
-                {tags[i] && <tspan className="fill-accent-text font-bold"> {tags[i].join("·")}</tspan>}
-              </text>
+              <text x={x} y={y + R + 13} textAnchor="middle" className="font-mono text-[10px] fill-ink-soft">{i}</text>
+              {tags[i] && <text x={x} y={y + R + 25} textAnchor="middle" className="fill-accent-text font-mono text-[10px] font-bold">{tags[i].join("·")}</text>}
             </g>
           );
         })}
@@ -61,7 +59,8 @@ export function HeapViz({ a, focus = [], phase = "other", tags = {}, bad = [], n
           return (
             <li key={i} className="flex flex-col items-center">
               <span className={`grid h-10 w-full place-items-center rounded-lg border-[1.5px] border-line font-mono text-sm font-bold ${sorted ? "bg-accent-soft" : s.cell} ${ringCls(s.ring)}`}>{show(v)}</span>
-              <span className="mt-0.5 font-mono text-[10px] leading-4 text-ink-soft">{i}{tags[i] && <b className="text-accent-text"> {tags[i].join("·")}</b>}</span>
+              <span className="mt-0.5 font-mono text-[10px] leading-3 text-ink-soft">{i}</span>
+              {tags[i] && <b className="whitespace-nowrap font-mono text-[10px] leading-3 text-accent-text">{tags[i].join("·")}</b>}
             </li>
           );
         })}

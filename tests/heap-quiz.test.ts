@@ -18,7 +18,7 @@ describe("makeQuestion", () => {
   it("ทุกโจทย์ที่สุ่มจาก maxHeapify ต้องผ่านเงื่อนไขของสไลด์ (subtree ใต้ i เป็น heap)", () => {
     for (const s of seeds) for (const kind of ["predict-next", "spot-error", "do-it"] as const) {
       const q = makeQuestion(kind, s);
-      if (q.kind === "exam-calc") continue;
+      if (q.kind !== "predict-next" && q.kind !== "spot-error" && q.kind !== "do-it") continue;
       expect(findHeapViolation(q.a, q.i, q.a.length), `${kind}:${s}`).toBeNull();
       expect(q.a.length).toBeLessThanOrEqual(15);
     }

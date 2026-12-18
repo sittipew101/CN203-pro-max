@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle } from "@/components/PageTitle";
 import { topics } from "@/content/topics";
+import { TopicProgress } from "@/components/lesson/TopicProgress";
 
 export const metadata: Metadata = { title: "บทเรียน" };
 
@@ -20,6 +21,7 @@ export default function LearnPage() {
                 <h2 lang="en" className="inline font-display text-xl font-bold">{t.title}</h2>
                 <p className="mt-1 text-ink-soft">{t.blurb}</p>
                 <p className="mt-2 text-sm font-semibold text-accent-text">{t.sections.length} หัวข้อ, {t.ready ? "พร้อมเรียน" : "กำลังทำบทเรียน"}</p>
+                {t.ready && <TopicProgress ids={t.sections.map((x) => x.id)} />}
               </summary>
               {t.ready && <Link href={`/learn/${t.id}`} className="mt-4 inline-flex min-h-11 items-center rounded-xl border-[1.5px] border-on-accent bg-accent px-5 font-semibold text-on-accent hover:brightness-105">เข้าไปเรียน</Link>}
               <ul lang="en" className="mt-4 space-y-1 border-t border-faint pt-4">

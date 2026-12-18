@@ -57,3 +57,17 @@ describe("progress", () => {
     expect(accuracyPercent({})).toBeNull();
   });
 });
+
+describe("weakest: ทำถูกต่อเนื่องแล้วหลุด", () => {
+  it("ผิดหนึ่งครั้งขึ้นเป็นจุดอ่อน ถูกติดกันสองข้อล่าสุดแล้วหายไป", () => {
+    const p = createProgress(mem(), ids);
+    p.record("a:1", "s1", false);
+    expect(p.weakest(3)).toEqual(["s1"]);
+    p.record("a:2", "s1", true);
+    expect(p.weakest(3)).toEqual(["s1"]);
+    p.record("a:3", "s1", true);
+    expect(p.weakest(3)).toEqual([]);
+    p.record("a:4", "s1", false);
+    expect(p.weakest(3)).toEqual(["s1"]);
+  });
+});

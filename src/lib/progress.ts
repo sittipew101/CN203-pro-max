@@ -60,8 +60,12 @@ export function createProgress(storage: StorageLike | undefined, validIds: strin
       return out;
     },
     weakest(n) {
+      // ทักษะที่สองคำตอบล่าสุดถูกทั้งคู่ถือว่าซ่อมแล้ว (answers เรียงตามลำดับที่ตอบ)
+      const recent: Record<string, boolean[]> = {};
+      for (const a of Object.values(memory.answers)) (recent[a.skill] ??= []).push(a.ok);
+      const fixed = (skill: string) => { const r = recent[skill] ?? []; return r.length >= 2 && r.at(-1) && r.at(-2); };
       return Object.entries(this.accuracy())
-        .filter(([, s]) => s.right < s.total)
+        .filter(([skill, s]) => s.right < s.total && !fixed(skill))
         .sort(([, p], [, q]) => p.right / p.total - q.right / q.total || q.total - p.total)
         .slice(0, n)
         .map(([skill]) => skill);
