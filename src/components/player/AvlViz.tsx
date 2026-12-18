@@ -44,12 +44,13 @@ export function AvlViz({ root, tags = {}, focus = [], ring = null, ghost, showBf
   const ps = layout(root);
   if (ps.length === 0) return <p className="grid min-h-24 place-items-center text-ink-soft">ต้นไม้ว่าง (สูง −1)</p>;
   const depth = Math.max(...ps.map((p) => Math.round((p.y - R - 6) / ROW))) + (ghost ? 1 : 0);
+  const PAD = 26; // เผื่อที่ให้ป้าย BF ที่ยื่นออกนอก node ริมซ้าย/ขวา
   const W = ps.length * DX + (ghost ? DX : 0);
   const byId = new Map(ps.map((p) => [p.n.id, p]));
   const gp = ghost ? byId.get(ghost.parent) : undefined;
   const H = (depth + 1) * ROW + 10;
   return (
-    <svg viewBox={`-6 0 ${W + 12} ${H}`} role="img" aria-label={label ?? `ต้นไม้ AVL ที่มี key ${ps.map((p) => p.n.key).join(", ")} เรียงจากซ้ายไปขวา`} style={{ maxWidth: Math.max(W + 12, 220) * 1.25 }} className="mx-auto block w-full">
+    <svg viewBox={`${-PAD} 0 ${W + PAD * 2} ${H}`} role="img" aria-label={label ?? `ต้นไม้ AVL ที่มี key ${ps.map((p) => p.n.key).join(", ")} เรียงจากซ้ายไปขวา`} style={{ maxWidth: (W + PAD * 2) * 1.5 }} className="mx-auto block w-full">
       {ps.map((p) => p.parent && <line key={`e${p.n.id}`} x1={p.parent.x} y1={p.parent.y} x2={p.x} y2={p.y} className="stroke-ink-soft" strokeWidth={1.5} />)}
       {gp && ghost && (
         <g aria-label={`node ${ghost.key} ที่กำลังถูกลบ`}>
@@ -69,7 +70,7 @@ export function AvlViz({ root, tags = {}, focus = [], ring = null, ghost, showBf
             {(on && ring) && <circle cx={p.x} cy={p.y} r={R + 4} fill="none" className="stroke-ink" strokeWidth={2} strokeDasharray={ring === "dashed" ? "4 3" : undefined} />}
             <circle cx={p.x} cy={p.y} r={R} className={`${on || sel ? "fill-accent" : "fill-card"} ${bad ? "stroke-bad" : "stroke-ink"}`} strokeWidth={bad || sel ? 3 : 1.5} />
             <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" className={`font-mono text-[13px] font-bold ${on || sel ? "fill-on-accent" : "fill-ink"}`}>{names?.[p.n.id] ?? p.n.key}</text>
-            {showBf && <text x={p.x + R + 1} y={p.y - R + 1} textAnchor="start" className={`font-mono text-[10px] font-bold ${bad ? "fill-bad" : "fill-ink-soft"}`}>{b > 0 ? `+${b}` : b}</text>}
+            {showBf && <text x={p.parent && p.x < p.parent.x ? p.x - R - 1 : p.x + R + 1} y={p.y - R + 1} textAnchor={p.parent && p.x < p.parent.x ? "end" : "start"} className={`font-mono text-[10px] font-bold ${bad ? "fill-bad" : "fill-ink-soft"}`}>{b > 0 ? `+${b}` : b}</text>}
             {tag && <text x={p.x} y={p.y + R + 13} textAnchor="middle" className="fill-accent-text font-mono text-[11px] font-bold">{tag}</text>}
           </g>
         );

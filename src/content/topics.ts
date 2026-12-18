@@ -57,7 +57,7 @@ export const topics: Topic[] = [
     slides: ["CN203-Lec03A-AVL-Trees.pdf"], homework: ["hw03"],
     sections: s("avl", [
       ["3a.1", "AVL trees"], ["3a.2", "Examples of AVL trees"], ["3a.3", "Height of an AVL tree"],
-      ["3a.4", "Inserting a new item"], ["3a.5", "Removing an item"], ["3a.6", "Performance of an AVL tree"],
+      ["3a.4", "Inserting a new item into an AVL tree"], ["3a.5", "Removing an item from an AVL tree"], ["3a.6", "Performance of an AVL tree"],
     ]),
   },
   {

@@ -71,7 +71,7 @@ export function MinNodesDemo() {
     <Card>
       <div role="group" aria-label="ความสูง h" className="flex flex-wrap items-center gap-2">
         <span lang="en" className="font-mono font-semibold">h =</span>
-        {[0, 1, 2, 3, 4, 5, 6].map((n) => <button key={n} aria-pressed={n === h} onClick={() => setH(n)} className={pill(n === h)}>{n}</button>)}
+        {[0, 1, 2, 3, 4].map((n) => <button key={n} aria-pressed={n === h} onClick={() => setH(n)} className={pill(n === h)}>{n}</button>)}
       </div>
       <div className="mt-3"><AvlViz root={t} showBf={false} label={`AVL tree สูง ${h} ที่มี node น้อยที่สุด`} /></div>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
