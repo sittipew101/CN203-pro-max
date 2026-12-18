@@ -12,7 +12,7 @@
 - [x] อ่าน `docs/source/CN203-Lec01-Heaps-PriorityQueues.pdf` ทุกหน้า โดยดูภาพประกอบด้วย
 - [x] `src/lib/algorithms/heap.ts`: maxHeapify, buildMaxHeap, insert, removeMax, heapsort คืนค่าเป็น step ใช้ชื่อและบรรทัดตามสไลด์
 - [x] เทสต์กับ Hw01, Hw02 (เฉลยใน `docs/source/homework/Sol/`) และข้อสอบ Midterm 2/2560 ข้อ 1
-- [ ] ตัวเล่นโค้ดคู่ภาพ แสดงทั้งต้นไม้และ array พร้อมกัน ใช้คีย์บอร์ดได้
+- [x] ตัวเล่นโค้ดคู่ภาพ แสดงทั้งต้นไม้และ array พร้อมกัน ใช้คีย์บอร์ดได้ (ที่ `/learn/heap` ตอนนี้มีเฉพาะ maxHeapify ฟังก์ชันอื่นยังไม่ทำ)
 - [ ] บทเรียนหัวข้อ 1.1 ถึง 1.10 ที่ `/learn/heap`
 - [ ] ควิซครบ 4 ระดับ
 - [ ] % ที่เรียน, % ความแม่น, ปุ่มซ่อมจุดที่พลาด (เก็บ localStorage ก่อน)

@@ -1,0 +1,68 @@
+// ต้นไม้กับ array ใช้ role และสไตล์ชุดเดียวกัน ไฮไลต์จึงตรงกันทั้งสองที่
+export type Phase = "compare" | "swap" | "stop" | "other";
+export type Tags = Record<number, string[]>;
+
+const W = 352; // กว้างพอให้ leaf 8 ตัวห่างกัน 44 ต่อ node ได้ 4 ชั้น (15 node)
+const ROW = 64;
+const R = 19;
+
+const pos = (i: number) => {
+  const d = Math.floor(Math.log2(i + 1));
+  const k = i - (2 ** d - 1);
+  return { x: ((k + 0.5) / 2 ** d) * W, y: d * ROW + R + 8 };
+};
+
+function look(i: number, focus: number[], phase: Phase, bad: number[]) {
+  if (bad.includes(i)) return { fill: "fill-card", cell: "bg-card text-bad border-bad border-[3px]", ring: "solid" as const, text: "fill-bad", bad: true };
+  if (!focus.includes(i)) return { fill: "fill-card", cell: "bg-card", ring: null, text: "fill-ink" };
+  if (phase === "swap") return { fill: "fill-accent", cell: "bg-accent text-on-accent", ring: "dashed" as const, text: "fill-on-accent" };
+  return { fill: "fill-accent", cell: "bg-accent text-on-accent", ring: phase === "compare" ? ("solid" as const) : null, text: "fill-on-accent" };
+}
+
+const ringCls = (ring: "solid" | "dashed" | null) => (ring === "dashed" ? "outline-dashed outline-2 outline-offset-2 outline-ink" : ring === "solid" ? "outline outline-2 outline-offset-2 outline-ink" : "");
+
+interface Props {
+  a: number[];
+  focus?: number[];
+  phase?: Phase;
+  tags?: Tags;
+  bad?: number[]; // node ที่ผิดกฎ heap ตอนตรวจก่อนเริ่ม
+}
+
+export function HeapViz({ a, focus = [], phase = "other", tags = {}, bad = [] }: Props) {
+  const n = a.length;
+  const levels = Math.floor(Math.log2(n)) + 1;
+  return (
+    <div>
+      <svg viewBox={`0 0 ${W} ${levels * ROW + 8}`} role="img" aria-label={`ต้นไม้ของ array ${a.join(", ")}`} className="mx-auto block w-full max-w-md">
+        {a.map((_, i) => i > 0 && <line key={i} x1={pos((i - 1) >> 1).x} y1={pos((i - 1) >> 1).y} x2={pos(i).x} y2={pos(i).y} className="stroke-ink-soft" strokeWidth={1.5} />)}
+        {a.map((v, i) => {
+          const { x, y } = pos(i);
+          const s = look(i, focus, phase, bad);
+          return (
+            <g key={i}>
+              {s.ring && <circle cx={x} cy={y} r={R + 5} fill="none" className="stroke-ink" strokeWidth={2} strokeDasharray={s.ring === "dashed" ? "4 3" : undefined} />}
+              <circle cx={x} cy={y} r={R} className={`${s.fill} ${s.bad ? "stroke-bad" : "stroke-ink"}`} strokeWidth={s.bad ? 3 : 1.5} />
+              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" className={`font-mono text-[14px] font-bold ${s.text}`}>{v}</text>
+              <text x={x} y={y + R + 15} textAnchor="middle" className="font-mono text-[10px]">
+                <tspan className="fill-ink-soft">{i}</tspan>
+                {tags[i] && <tspan className="fill-accent-text font-bold"> {tags[i].join("·")}</tspan>}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <ol aria-label="array" className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-x-1.5 gap-y-2.5">
+        {a.map((v, i) => {
+          const s = look(i, focus, phase, bad);
+          return (
+            <li key={i} className="flex flex-col items-center">
+              <span className={`grid h-10 w-full place-items-center rounded-lg border-[1.5px] border-line font-mono text-sm font-bold ${s.cell} ${ringCls(s.ring)}`}>{v}</span>
+              <span className="mt-0.5 font-mono text-[10px] leading-4 text-ink-soft">{i}{tags[i] && <b className="text-accent-text"> {tags[i].join("·")}</b>}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}

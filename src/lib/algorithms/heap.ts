@@ -137,7 +137,7 @@ function heapifyBody(t: Trace, i: number) {
       5,
       { i, l, r },
       l < t.n ? [l, i] : [i],
-      l < t.n ? `ลูกซ้าย ${a[l]} ไม่มากกว่า ${a[i]}` : `ไม่มีลูกซ้าย เพราะ ${l} ≥ n (${t.n}) เลยไม่ต้องเทียบ`,
+      l < t.n ? `ลูกซ้าย ${a[l]} ไม่มากกว่า ${a[i]}` : `ไม่มีลูกซ้าย เพราะ l = ${l} ≥ n (${t.n}) ไม่มีลูกฝั่งนี้ จึงไม่ได้เทียบ`,
     );
     largest = i;
     t.emit("maxHeapify", 8, { i, l, r, largest }, [largest], `ตอนนี้ตัวที่ใหญ่สุดยังเป็นตัวเองที่ index ${i}`);
@@ -153,7 +153,7 @@ function heapifyBody(t: Trace, i: number) {
       9,
       { i, l, r, largest },
       r < t.n ? [r, largest] : [largest],
-      r < t.n ? `ลูกขวา ${a[r]} ไม่มากกว่า ${a[largest]}` : `ไม่มีลูกขวา เพราะ ${r} ≥ n (${t.n})`,
+      r < t.n ? `ลูกขวา ${a[r]} ไม่มากกว่า ${a[largest]}` : `ไม่มีลูกขวา เพราะ r = ${r} ≥ n (${t.n}) ไม่มีลูกฝั่งนี้ จึงไม่ได้เทียบ`,
     );
   }
 
@@ -175,7 +175,11 @@ function heapifyBody(t: Trace, i: number) {
       11,
       { i, l, r, largest },
       [i],
-      i < t.n ? `${a[i]} ไม่เล็กกว่าลูกแล้ว subtree นี้เป็น max-heap จบการเรียกนี้` : `ไม่มีอะไรต้องทำ จบการเรียกนี้`,
+      i >= t.n
+        ? `largest == i (${i}) ไม่มีอะไรต้องทำ จบการเรียกนี้`
+        : l >= t.n
+          ? `index ${i} ไม่มีลูก largest จึงยังเป็น i (largest == i) จบการเรียกนี้`
+          : `largest == i (${i}) เพราะ ${a[i]} ไม่เล็กกว่าลูก จึงหยุด subtree นี้เป็น max-heap จบการเรียกนี้`,
     );
   }
 }
