@@ -53,7 +53,7 @@ export const topics: Topic[] = [
   {
     id: "avl", order: 3, title: "AVL Trees", titleTh: "ต้นไม้ AVL",
     blurb: "BST ที่หมุนตัวเองให้สมดุลทุกครั้งที่แก้ข้อมูล",
-    part: "unconfirmed", ready: false,
+    part: "unconfirmed", ready: true,
     slides: ["CN203-Lec03A-AVL-Trees.pdf"], homework: ["hw03"],
     sections: s("avl", [
       ["3a.1", "AVL trees"], ["3a.2", "Examples of AVL trees"], ["3a.3", "Height of an AVL tree"],

@@ -24,7 +24,7 @@ export type Answer =
   | { pairs: number[] } | { lines: string[] } | { text: string } | { rows: number[][] } | { set: number[] } | { values: number[] };
 export interface Result { ok: boolean; why: string }
 
-function rng(seed: number) {
+export function rng(seed: number) {
   let s = (seed * 2654435761) >>> 0; // mulberry32
   return () => {
     s = (s + 0x6d2b79f5) >>> 0;
@@ -49,7 +49,7 @@ function scenario(r: () => number) {
 const swapsOf = (a: number[], i: number): [number, number][] =>
   maxHeapify(a, i).filter((s) => s.line === 13).map((s) => [s.vars.i as number, s.vars.largest as number]);
 
-const shuffle = <T,>(r: () => number, xs: T[]) => {
+export const shuffle = <T,>(r: () => number, xs: T[]) => {
   const a = [...xs];
   for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
   return a;

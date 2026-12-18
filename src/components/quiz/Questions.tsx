@@ -9,12 +9,12 @@ import { progressActions } from "@/components/lesson/useProgress";
 /** finished = false: บันทึกว่าพลาดแต่ข้อยังไม่จบ ปุ่ม "ข้อต่อไป" ยังไม่ขึ้น */
 type Report = (ok: boolean, finished?: boolean) => void;
 
-function Verdict({ r }: { r: Result | null }) {
+export function Verdict({ r }: { r: Result | null }) {
   if (!r) return null;
   return <p role="status" className={`mt-3 rounded-xl border-[1.5px] p-3 ${r.ok ? "border-ok text-ok" : "border-bad text-bad"}`}><b><span aria-hidden>{r.ok ? "✓ " : "✗ "}</span>{r.ok ? "ถูก" : "ยังไม่ใช่"}</b> {r.why}</p>;
 }
 
-const btn = "min-h-11 rounded-xl border-[1.5px] border-line px-3 font-medium enabled:hover:bg-accent-soft disabled:opacity-60";
+export const btn = "min-h-11 rounded-xl border-[1.5px] border-line px-3 font-medium enabled:hover:bg-accent-soft disabled:opacity-60";
 
 function PredictNextQ({ q, report }: { q: PredictNext; report: Report }) {
   const [r, setR] = useState<Result | null>(null);
