@@ -33,6 +33,7 @@
 - [x] AVL (3a.1-3a.6, ตัวเล่น insert/remove, ควิซ 4 ระดับ) ดู docs/review/avl.md
 - [x] 2-3-4 Tree (3b.1-3b.12, ตัวเล่น insert/delete ทั้ง bottom-up และ top-down, ควิซ 4 ระดับ) ดู docs/review/tree-234.md
 - [x] B-Tree (3c.1-3c.13, ตัวเล่น search/insert/delete ตาม pseudocode ใน PDF, ควิซ 4 ระดับ) ดู docs/review/btree.md
+- [x] Hash Table (4.1-4.8, ตัวเล่น insert/search ของ chaining, linear, quadratic, double hashing, ควิซ 4 ระดับ) ดู docs/review/hash.md
 - [ ] ตามลำดับที่อาจารย์สอนจริง โดยใช้แม่แบบจากบท Heap
 - [ ] สถิติข้อสอบละเอียด: ดูรายข้อ กรองเรื่องที่ยังสอน
 

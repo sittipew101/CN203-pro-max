@@ -89,7 +89,7 @@ export const topics: Topic[] = [
   {
     id: "hash", order: 6, title: "Hash Tables", titleTh: "ตารางแฮช",
     blurb: "คำนวณช่องจาก key แล้วหาทางไปต่อเมื่อชนกัน",
-    part: "unconfirmed", ready: false,
+    part: "unconfirmed", ready: true,
     slides: ["CN203-Lec04-HashTables.pdf", "CN203-Lec04-HowToDesignHashTables.pdf"], homework: ["hw07", "hw08"],
     sections: s("hash", [
       ["4.1", "Hash tables: what is it?"], ["4.2", "Performance of hash tables"], ["4.3", "Design goal"],
