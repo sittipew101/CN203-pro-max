@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 // 1.10: งานกรณีแย่สุดต่อหนึ่งครั้ง sorted array ต้องเลื่อน n ตัวตอน insert, heap ขยับไม่เกินความสูงต้นไม้
-const SIZES = [10, 100, 1000, 1_000_000];
+const SIZES = [10, 100, 1000, 10_000];
 const fmt = (x: number) => x.toLocaleString("en-US");
 
 export function CostCompare() {
@@ -11,7 +11,7 @@ export function CostCompare() {
   const h = Math.floor(Math.log2(n + 1)); // node ใหม่ที่ index n อยู่ลึก floor(log2(n+1)) ชั้น
   const rows: { op: string; sorted: number; heap: number; sNote: string; hNote: string }[] = [
     { op: "insert", sorted: n, heap: h, sNote: "item ใหม่ priority ต่ำสุด เลื่อนทุกตัว", hNote: "ดันขึ้นจาก node ใหม่ถึง root" },
-    { op: "removeMax", sorted: 1, heap: Math.floor(Math.log2(n)), sNote: "หยิบตัวท้าย", hNote: "จมจาก root ถึง leaf (ชั้นละไม่เกิน 2 การเทียบ)" },
+    { op: "removeMax", sorted: 1, heap: Math.floor(Math.log2(n - 1)), sNote: "หยิบตัวท้าย", hNote: "เหลือ n−1 ตัว ตัวที่ย้ายมา root จมลงถึง leaf" },
   ];
   return (
     <div className="rounded-2xl border-[1.5px] border-line bg-card p-4">
@@ -41,7 +41,7 @@ export function CostCompare() {
           );
         })}
       </div>
-      <p className="mt-4 text-base">ตัวเลขคือจำนวนตัวที่ต้องเลื่อน หรือจำนวนชั้นที่ต้องขยับ n เพิ่มทีละ 10 เท่า sorted array ทำงานเพิ่ม 10 เท่า heap เพิ่มแค่ราว 3 ชั้น</p>
+      <p className="mt-4 text-base">ตัวเลขคือจำนวนตัวที่ต้องเลื่อน หรือจำนวนชั้นที่ต้องขยับ n เพิ่มทีละ 10 เท่า sorted array ทำงานเพิ่ม 10 เท่า ส่วน heap เพิ่มแค่ 3 ถึง 4 ชั้น</p>
     </div>
   );
 }

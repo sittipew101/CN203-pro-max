@@ -246,3 +246,17 @@ describe("แก้ตามรีวิว", () => {
     expect(removeMax([9, 7, 6]).filter((s) => s.code === "removeMax").every((s) => s.depth === 0)).toBe(true);
   });
 });
+
+describe("heapSort สไลด์หน้า 22-25", () => {
+  it("[1,2,7,14,8,16]: build ได้ 16 14 7 2 8 1 แล้วเรียงทีละรอบตามภาพสไลด์", () => {
+    const steps = heapSort([1, 2, 7, 14, 8, 16]);
+    expect(afterEachRound(steps, "heapSort", 2)).toEqual([
+      [14, 8, 7, 2, 1, 16],
+      [8, 2, 7, 1, 14, 16],
+      [7, 2, 1, 8, 14, 16],
+      [2, 1, 7, 8, 14, 16],
+      [1, 2, 7, 8, 14, 16],
+    ]);
+    expect(steps.find((s) => s.code === "heapSort" && s.line === 2)!.state.a).toEqual([16, 14, 7, 2, 8, 1]);
+  });
+});

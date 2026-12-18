@@ -27,7 +27,10 @@ const presets: Record<HeapFn, Preset[]> = {
     { label: "สไลด์หน้า 13-17", a: [9, 7, 6, 2, 5, 1] },
     { label: "Hw02 ข้อ 1(ข)", a: HW02_HEAP },
   ],
-  heapSort: [{ label: "Hw02 ข้อ 1 (array โจทย์)", a: HW02_A }],
+  heapSort: [
+    { label: "สไลด์หน้า 22-25", a: [1, 2, 7, 14, 8, 16] },
+    { label: "Hw02 ข้อ 1 (array โจทย์)", a: HW02_A },
+  ],
 };
 
 const extraField: Partial<Record<HeapFn, string>> = { maxHeapify: "i", insert: "ค่าที่จะ insert" };

@@ -46,6 +46,10 @@ export function Sections() {
         </ul>
         <p>บทนี้เรียนผ่าน max-heap ตามสไลด์ min-heap ใช้แนวคิดเดียวกัน แก้ทิศของการเปรียบเทียบนิดเดียว</p>
         <p>heap เป็นต้นไม้ที่เรียงหลวม ๆ (<i lang="en">weakly ordered</i>) ตามเส้นทางจาก root ลงไปถึง leaf ค่าเรียงจากมากไปน้อย แต่ heap ไม่ได้บอกว่าลูกซ้ายกับลูกขวาตัวไหนใหญ่กว่า ต่างจาก BST ที่ซ้ายเล็กขวาใหญ่เสมอ</p>
+        <Wide><div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+          <figure className="rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={[82, 63, 70, 43, 27, 55]} /><figcaption className="mt-2 text-sm text-ink-soft">max-heap (สไลด์หน้า 4) 82 ใหญ่สุดอยู่ root</figcaption></figure>
+          <figure className="rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={[1, 3, 6, 5, 7, 9]} /><figcaption className="mt-2 text-sm text-ink-soft">min-heap (สไลด์หน้า 4) 1 เล็กสุดอยู่ root</figcaption></figure>
+        </div></Wide>
         <Wide><div className="max-w-md rounded-2xl border-[1.5px] border-line bg-card p-4"><HeapViz a={SLIDE_HEAP} /></div></Wide>
         <p className="text-base text-ink-soft">ตัวอย่าง max-heap 12 ตัว (จากสไลด์หน้า 6) เลข 95 อยู่ root ส่วน 82 กับ 51 ไม่มีความสัมพันธ์ว่าตัวไหนใหญ่กว่าในเชิงโครงสร้างของ heap นอกจากทั้งคู่ไม่เกิน 95</p>
         <InlineCheck id="1-1-sibling" q="ใน max-heap ลูกซ้ายของ node หนึ่งต้องน้อยกว่าลูกขวาไหม" options={[
@@ -161,11 +165,14 @@ export function Sections() {
         <ul className="list-disc space-y-2 pl-6">
           <li><b>insert</b>: ถ้า array เต็มให้โยน <Code>PQFullException</Code> (ข้อจำกัดที่มาจากการเลือก array ตัว ADT ไม่ได้ห้ามไว้) ถ้าไม่ เริ่มที่ช่องท้ายสุดที่มีข้อมูล เลื่อน item ที่ priority มากกว่า newItem ไปทางขวาหนึ่งช่อง ทำจนเจอตัวที่ไม่มากกว่า แล้ววาง newItem ที่ช่องถัดจากนั้น</li>
           <li><b>removeMax</b> / <b>max</b>: ตัวสุดท้ายคือตัวที่ priority มากสุด removeMax คืน <Code>item[--nItems]</Code> ส่วน max คืน <Code>item[nItems-1]</Code> ถ้าว่างโยน <Code>PQEmptyException</Code></li>
+          <li><b>constructor</b> <Code>PQ(int maxSize)</Code> สร้าง <Code>item = new PQItem[maxSize]</Code> และตั้ง <Code>nItems = 0</Code> ส่วน <Code>size()</Code> คืน <Code>nItems</Code> และ <Code>isEmpty()</Code> คืน <Code>nItems == 0</Code></li>
+          <li><Code>PQFullException</Code> กับ <Code>PQEmptyException</Code> เป็นคลาสที่ <Code>extends RuntimeException</Code> ใช้แจ้งว่าใส่ตอนเต็มหรือเอาออกตอนว่าง</li>
         </ul>
+        <p>ตรงนี้ priority <b>เลขมากสำคัญกว่า</b> ตัว priority สูงสุดจึงอยู่ท้าย array (ต่างจากรูปหน้า 31 ในหัวข้อ 1.6 ที่ใช้อันดับ 1 สำคัญสุด) สิ่งที่เหมือนกันคือ removeMax เอาตัวที่ priority สูงสุดออกก่อนเสมอ</p>
         <p>ตัวเล่นข้างล่างใช้โค้ด insert จากสไลด์หน้า 42 ตัวอย่างตัวเลขเป็นของเราเอง (สไลด์ไม่มีตัวเลข) และเทียบ priority ด้วยตัวเลขตรง ๆ แทน <Code>compareTo</Code></p>
         <Wide><SortedArrayPlayer id="p-sorted" /></Wide>
         <h3 className="pt-2 font-display text-xl font-bold">แบบที่ 2: heap</h3>
-        <p>ใช้ array เป็น max-heap เลย มี <Code>parent</Code>, <Code>leftChild</Code>, <Code>rightChild</Code> เป็น private method ด้วยสูตรเดียวกับหัวข้อ 1.2 และมี <Code>maxHeapify</Code>, <Code>insert</Code>, <Code>removeMax</Code> ตรงกับที่เรียนในหัวข้อ 1.3 แค่เทียบ key ด้วย <Code>compareTo</Code> และใช้ <Code>nItems</Code> แทน <Code>n</Code> ส่วน <Code>max()</Code> คืน <Code>item[0]</Code></p>
+        <p>ใช้ array เป็น max-heap เลย มี <Code>parent</Code>, <Code>leftChild</Code>, <Code>rightChild</Code> เป็น private method (เรียกได้เฉพาะจาก method ในคลาสนี้เอง คนใช้ PQ ไม่ต้องรู้ว่าข้างในเป็น heap) ด้วยสูตรเดียวกับหัวข้อ 1.2 และมี <Code>maxHeapify</Code>, <Code>insert</Code>, <Code>removeMax</Code> ตรงกับที่เรียนในหัวข้อ 1.3 (insert เช็ค <Code>nItems == item.length</Code> แล้วโยน <Code>PQFullException</Code> ก่อนเหมือนแบบ sorted array) แค่เทียบ key ด้วย <Code>compareTo</Code> และใช้ <Code>nItems</Code> แทน <Code>n</Code> ส่วน <Code>max()</Code> คืน <Code>item[0]</Code></p>
       </Section>
 
       <Section k={9}>
