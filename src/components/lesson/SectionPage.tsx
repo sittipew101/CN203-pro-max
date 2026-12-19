@@ -14,6 +14,7 @@ const topic = (t: TopicId) => topics.find((x) => x.id === t)!;
 export const sectionParams = (t: TopicId) => topic(t).sections.map((s) => ({ section: sectionSlug(s.id) }));
 
 export async function sectionMetadata(t: TopicId, params: Promise<{ section: string }>): Promise<Metadata> {
+  "use cache"; // ทุกหัวข้อมาจาก generateStaticParams ให้ metadata prerender ได้ ไม่งั้น Next 16.3 บล็อก prefetch
   const s = sectionFromSlug(t, (await params).section);
   return { title: s ? `${s.no} ${s.title} | ${topic(t).title}` : topic(t).title };
 }
