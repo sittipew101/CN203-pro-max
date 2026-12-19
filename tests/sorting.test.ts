@@ -7,7 +7,7 @@ const final = (s: ReturnType<typeof mergeSort>) => last(s).state.rows[0].cells;
 
 describe("mergesort (สไลด์หน้า 5-15)", () => {
   it("ตัวอย่างหน้า 6: 64 21 33 70 12 85 → 12 21 33 64 70 85", () => expect(final(mergeSort([64, 21, 33, 70, 12, 85]))).toEqual([12, 21, 33, 64, 70, 85]));
-  it("ตัวอย่างหน้า 8-11: merge 24 45 63 85 กับ 17 31 50 54 ได้ 17 24 31 45 50 54 63 85", () => {
+  it("ตัวอย่างหน้า 8-10: merge 24 45 63 85 กับ 17 31 50 54 ได้ 17 24 31 45 50 54 63 85", () => {
     const s = mergeSort([24, 45, 63, 85, 17, 31, 50, 54]);
     expect(final(s)).toEqual([17, 24, 31, 45, 50, 54, 63, 85]);
     // merge ชั้นบนสุดเทียบ 6 ครั้ง: ฝั่งขวาหมดก่อน 63 85 ที่เหลือไม่ต้องเทียบ
@@ -106,11 +106,11 @@ describe("counting sort (สไลด์หน้า 10-17)", () => {
 });
 
 describe("radix sort (หน้า 18-20)", () => {
-  it("ตัวอย่างหน้า 19: 329 457 657 839 436 720 355 ทีละหลัก", () => {
-    const s = radixSort([329, 457, 657, 839, 436, 720, 355], 3, 10);
+  it("ตัวอย่างหน้า 19: 329 657 457 839 436 720 355 ทีละหลัก", () => {
+    const s = radixSort([329, 657, 457, 839, 436, 720, 355], 3, 10);
     const afterPass = (i: number) => s.find((x) => x.code === "radixSort" && x.line === 2 && x.vars.i === i)!.state.rows[0].cells;
-    expect(afterPass(0)).toEqual([720, 355, 436, 457, 657, 329, 839]);
-    expect(afterPass(1)).toEqual([720, 329, 436, 839, 355, 457, 657]);
+    expect(afterPass(0)).toEqual([720, 355, 436, 657, 457, 329, 839]);
+    expect(afterPass(1)).toEqual([720, 329, 436, 839, 355, 657, 457]);
     expect(afterPass(2)).toEqual([329, 355, 436, 457, 657, 720, 839]);
   });
   it("random 200 seed: เรียงถูกทุก base", () => {

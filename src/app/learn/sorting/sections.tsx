@@ -22,7 +22,7 @@ const bodies: React.ReactNode[] = [
       { text: "10 ครั้ง", ok: false, why: "ตัวสุดท้ายที่เหลือตัวเดียวถูกต่อท้ายได้เลยโดยไม่เทียบ จึงไม่ถึง 10" },
       { text: "5 ครั้ง", ok: false, why: "5 คือกรณีน้อยสุด (ชุดหนึ่งน้อยกว่าอีกชุดทั้งหมด) ไม่ใช่มากสุด" },
     ]} />
-    <p><b>External sorting (หน้า 16-27):</b> ถ้าข้อมูลใหญ่เกินหน่วยความจำ (external sort) สไลด์ใช้ไฟล์ 16 record แบ่งเป็น 4 block ละ 4 record โดยในหน่วยความจำมีที่พอสำหรับ 3 block คือ <Code>arr1</Code>, <Code>arr2</Code> สำหรับอ่านเข้า กับ <Code>arr3</Code> สำหรับผล merge ทำเหมือน mergesort แต่อ่านทีละ block เขียน <Code>arr3</Code> ลงไฟล์เมื่อได้ครบหนึ่ง block ไล่ merge จาก 4 ชุดเหลือ 2 ชุดและเหลือ 1 ชุด</p>
+    <p><b>External sorting (หน้า 16-27):</b> Internal sort เรียงข้อมูลที่อยู่ในหน่วยความจำ ทุกวิธีก่อนหน้านี้เป็นแบบนี้ ส่วน external sort เรียงข้อมูลที่เก็บบนดิสก์และใหญ่เกินหน่วยความจำ mergesort เป็นวิธีที่เหมาะกับงานนี้ (ตาราง I/E ในหัวข้อ 2a.2) สไลด์ใช้ไฟล์ 16 record แบ่งเป็น 4 block ละ 4 record โดยในหน่วยความจำมีที่พอสำหรับ 3 block คือ <Code>arr1</Code>, <Code>arr2</Code> สำหรับอ่านเข้า กับ <Code>arr3</Code> สำหรับผล merge แต่ละ block ถูกเรียงในหน่วยความจำก่อน (เช่นด้วย quicksort) แล้วเขียนลงไฟล์ จากนั้นทำเหมือน mergesort แต่อ่านทีละ block เขียน <Code>arr3</Code> ลงไฟล์เมื่อได้ครบหนึ่ง block ไล่ merge จาก 4 ชุดเหลือ 2 ชุดและเหลือ 1 ชุด</p>
     <InlineCheck id="2a-1-1-stable" skill={SK} q="ใน merge หน้า 11 ถ้า A[p] เท่ากับ A[r] พอดี โค้ดหยิบตัวไหนก่อน" options={[
       { text: "A[r] (ตัวฝั่งขวา)", ok: true, why: "เงื่อนไขเป็น A[p] < A[r] แบบ strict ถ้าเท่ากันจะเข้า else แล้วหยิบ A[r] ถ้าอยากให้ stable ต้องใช้ ≤ สไลด์หน้า 58 บอกว่า mergesort stable ซึ่งจริงเมื่อ merge หยิบฝั่งซ้ายก่อนตอนเท่ากัน โค้ดหน้า 11 ตามที่พิมพ์จึงสลับ key เท่ากัน ลองเลือกตัวอย่าง key เท่ากันในตัวเล่น" },
       { text: "A[p] (ตัวฝั่งซ้าย)", ok: false, why: "เงื่อนไข A[p] < A[r] เป็นเท็จเมื่อเท่ากัน จึงไม่เข้าสาขาที่หยิบ A[p]" },
@@ -110,7 +110,7 @@ const bodies: React.ReactNode[] = [
   // 2b.2.3 Bucket sort
   <>
     <p><b lang="en">Bucket sort</b> (หน้า 21) สมมติว่า key เป็นจำนวนเต็มช่วง 0 ถึง <i>k−1</i> ใช้ key เป็น index แจก item ลง <i>k</i> bucket ที่แต่ละอันเป็น linked list จากนั้นเดินไล่ bucket จาก 0 ไปสุด ดึง item จากหัวรายการใส่คืน A ทีละตัวจนรายการว่าง</p>
-    <p>ตัวอย่างในสไลด์หน้า 22-29 ใช้คู่ key,ข้อมูล เช่น 7,d: ใส่ 7,d 1,c 3,a 7,g 3,b 7,e เห็นว่า 7 ได้ลำดับ d g e และ 3 ได้ a b เหมือนลำดับที่เข้ามา เพราะต่อท้ายรายการเสมอ จึง stable</p>
+    <p>ตัวอย่างในสไลด์หน้า 22-29 ใช้คู่ key,ข้อมูล เช่น 7,d: ใส่ 7,d 1,c 3,a 7,g 3,b 7,e เห็นว่า 7 ได้ลำดับ d g e และ 3 ได้ a b เหมือนลำดับที่เข้ามา เพราะต่อท้ายรายการเสมอ จึง stable (ข้อสรุปนี้เป็นของเราเอง สไลด์ไม่ได้พูดถึง stability ของ bucket sort)</p>
     <Wide><div className="col-wide"><SortPlayer id="p-sort-bucket" algo="bucket" defaultPreset={0} /></div></Wide>
     <p><b>วิเคราะห์ (หน้า 30):</b> สร้าง bucket <M tex="O(k)" /> ต่อ item ลง bucket <M tex="O(n)" /> ดึงคืน <M tex="O(n+k)" /> รวม <M tex="O(n+k)" /> และถ้า <M tex="k \in O(n)" /> ก็เป็น <M tex="O(n)" /> เหมือน counting sort ต่างที่ bucket sort เก็บตัว item เองต่อกัน ส่วน counting sort เก็บแค่จำนวน</p>
     <InlineCheck id="2b-2-3-time" skill={SK} q="bucket sort เรียง n ตัวที่ key อยู่ช่วง 0 ถึง k−1 ใช้เวลาเท่าไร" options={[

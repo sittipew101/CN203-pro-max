@@ -104,7 +104,7 @@ export function SummaryTable() {
       </div>
       <div className="mt-3 overflow-x-auto"><table className="min-w-[34rem] border-collapse text-left"><thead><tr className="border-b-[1.5px] border-line"><th className="pr-4">วิธี</th><th className="pr-4">worst</th><th className="pr-4">average</th><th className="pr-4">best</th><th className="pr-4">stable</th><th className="pr-4">I/E</th><th>in-place</th></tr></thead>
         <tbody>{shown.map((r) => <tr key={r.name} className="border-b border-faint"><td className="py-1 pr-4" lang="en">{r.name}</td>{[r.worst, r.avg, r.best].map((c, i) => <td key={i} className="pr-4 font-mono">O({c.replace("²", "²")})</td>)}<td className="pr-4">{tick(r.stable)}</td><td className="pr-4 font-mono">{r.ext}</td><td>{tick(r.inplace)}</td></tr>)}</tbody></table></div>
-      <p className="mt-2 text-sm text-ink-soft">I = internal (เรียงในหน่วยความจำ) E = external (ใช้พื้นที่ภายนอกเพิ่ม) คัดจากตารางในสไลด์หน้า 59 ทั้งหมด</p>
+      <p className="mt-2 text-sm text-ink-soft">I = internal (เรียงในหน่วยความจำ) E = external (เรียงข้อมูลที่เก็บบนดิสก์ mergesort เป็นตัวที่เหมาะ) คัดจากตารางในสไลด์หน้า 59 ทั้งหมด</p>
     </div>
   );
 }
