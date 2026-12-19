@@ -6,6 +6,8 @@ import { SectionNav } from "@/components/lesson/SectionNav";
 import { SectionSidebar } from "@/components/lesson/SectionSidebar";
 import { topics, type TopicId } from "@/content/topics";
 import { neighbors, sectionFromSlug, sectionSlug } from "@/lib/chapter";
+import { HEAP_CHECK_SECTIONS } from "@/lib/quiz/heapStages";
+import Link from "next/link";
 
 const topic = (t: TopicId) => topics.find((x) => x.id === t)!;
 
@@ -39,6 +41,15 @@ async function SectionView({ topic: t, params, Body }: { topic: TopicId; params:
         <p className="font-display text-2xl font-semibold text-pink-text">{s.no}</p>
         <h1 id={`${s.id}-h`} lang="en" className="mb-6 text-5xl font-semibold">{s.title}</h1>
         <Body k={k} />
+        {t === "heap" && HEAP_CHECK_SECTIONS.includes(s.no) && (
+          <section aria-labelledby={`${s.id}-check`} className="mt-10 flex items-center justify-between gap-6 rounded-[var(--card-radius)] bg-green-soft px-6 py-7">
+            <div>
+              <h2 id={`${s.id}-check`} className="text-2xl font-semibold">เช็คก่อนไปต่อ 3 ด่าน</h2>
+              <p className="mt-1">สุ่มจากหัวข้อนี้เป็นหลัก ปนกับหัวข้อก่อนหน้า</p>
+            </div>
+            <Link href={`/learn/heap/quiz?check=${s.no}`} className="btn-primary shrink-0">เริ่มด่านแรก</Link>
+          </section>
+        )}
         <SectionNav prev={prev} next={next} done={<SectionDone id={s.id} />} />
       </article>
     </div>

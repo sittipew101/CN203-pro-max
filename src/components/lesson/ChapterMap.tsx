@@ -52,8 +52,9 @@ export function ChapterMap({ topic, children }: { topic: TopicId; children?: Rea
         </ol>
         <section id={`${topic}-quiz`} className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[var(--card-radius)] bg-green-soft px-6 py-6">
           <div>
-            <h2 className="text-xl font-bold">ควิซท้ายบท</h2>
-            <p className="mt-1">ทวนทั้งบทก่อนไปบทถัดไป</p>
+            {/* ควิซแบบด่านใช้กับ Heap บทเดียว บทอื่นยังเป็นควิซแบบเดิม */}
+            <h2 className="text-xl font-bold">{topic === "heap" ? "ควิซท้ายบท 5 ด่าน" : "ควิซท้ายบท"}</h2>
+            <p className="mt-1">{topic === "heap" ? "สุ่มจากทั้งบท เรื่องที่เคยพลาดจะออกบ่อยขึ้น" : "ทวนทั้งบทก่อนไปบทถัดไป"}</p>
           </div>
           <Link href={quizHref(topic)} className="btn-primary">เริ่มทำควิซ</Link>
         </section>

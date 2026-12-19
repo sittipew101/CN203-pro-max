@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { heapCode, maxHeapify } from "@/lib/algorithms/heap";
 import { check, checkMove, type BuildTable, type DoIt, type ExamCalc, type ExamLeaf, type MatchBigO, type MissingLine, type OrderLines, type PredictNext, type Question, type Result, type ReverseInsert, type SpotError } from "@/lib/quiz/heapQuiz";
 import { HeapViz } from "@/components/player/HeapViz";
@@ -275,8 +275,14 @@ function LeafQ({ q, report }: { q: ExamLeaf; report: Report }) {
   );
 }
 
-export function QuestionView({ q, onAnswered }: { q: Question; onAnswered?: () => void }) {
-  const report: Report = (ok, finished = true) => { progressActions.record(q.id, q.skill, ok); if (finished) onAnswered?.(); };
+/** onResult ได้ ok = ไม่เคยตอบผิดเลยในข้อนี้ (ข้อที่ทำหลายขั้นอย่าง do-it พลาดขั้นเดียวก็นับว่าพลาด) */
+export function QuestionView({ q, onAnswered, onResult }: { q: Question; onAnswered?: () => void; onResult?: (ok: boolean) => void }) {
+  const failed = useRef(false);
+  const report: Report = (ok, finished = true) => {
+    progressActions.record(q.id, q.skill, ok);
+    if (!ok) failed.current = true;
+    if (finished) { onAnswered?.(); onResult?.(!failed.current); }
+  };
   switch (q.kind) {
     case "predict-next": return <PredictNextQ key={q.id} q={q} report={report} />;
     case "spot-error": return <SpotErrorQ key={q.id} q={q} report={report} />;

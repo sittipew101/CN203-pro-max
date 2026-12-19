@@ -64,7 +64,7 @@ describe("deck", () => {
       const r = rng(seed + 1);
       let d: Deck = newDeck(CARDS.slice(0, 4), seed);
       expect(d.order).toHaveLength(4);
-      let shown: string[] = [];
+      const shown: string[] = [];
       let missed: string[] = [];
       let steps = 0;
       while (!deckDone(d)) {

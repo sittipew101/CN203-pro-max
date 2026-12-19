@@ -149,6 +149,16 @@
   code, pre, kbd, samp, .font-mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 }
 
+/* ควิซแบบด่าน (ภาพ 05) จังหวะตาม docs/DESIGN.md หัวข้อ Motion */
+@keyframes card-in { from { transform: translateX(56px); } to { transform: none; } }
+@keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+@keyframes drop-pop { 0% { transform: scale(.86); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+@keyframes burst { from { transform: translate(0, 0) scale(.3); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+.anim-card-in { animation: card-in .34s cubic-bezier(.3, .9, .3, 1); }
+.anim-shake { animation: shake .4s ease-in-out; }
+.anim-drop { animation: drop-pop .32s cubic-bezier(.2, 1.3, .4, 1); }
+.anim-burst { animation: burst .9s cubic-bezier(.15, .7, .3, 1) forwards; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   /* ปิดทั้งหมดแทนการตั้ง 0.01ms ซึ่งทำให้ทุก property (transition-property ค่าเริ่มต้นคือ all) ค้างค่าเก่าไปหนึ่งเฟรม */
