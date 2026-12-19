@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeaderAuth } from "./HeaderAuth";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [["/learn", "บทเรียน"], ["/homework", "การบ้าน"], ["/exams", "ข้อสอบเก่า"]] as const;
@@ -13,7 +14,7 @@ export function SiteHeader() {
         ))}
       </nav>
       <ThemeToggle />
-      <Link href="/login" className="rounded-xl border-[1.5px] border-on-accent bg-accent px-4 py-2 font-semibold text-on-accent hover:brightness-105">เข้าสู่ระบบ</Link>
+      <HeaderAuth />
     </header>
   );
 }

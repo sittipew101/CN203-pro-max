@@ -30,6 +30,9 @@
 3. ไปที่ Table Editor ต้องเห็นตาราง `profiles`, `section_progress`, `quiz_attempts` และขึ้นว่ามี RLS เปิดอยู่ทั้งสามตาราง
 4. รันไฟล์นี้ครั้งเดียว ถ้ารันซ้ำจะ error ว่ามีตารางอยู่แล้ว ซึ่งไม่เป็นอันตราย
 
+## 3.1 รูปโปรไฟล์
+รัน `supabase/migrations/0002_avatars.sql` ใน SQL Editor ด้วย (สร้าง bucket `avatars` ขนาดไม่เกิน 256 KB ต่อรูป ใครก็ดูรูปได้ แต่เขียนได้เฉพาะโฟลเดอร์ของตัวเอง) ปุ่มเปลี่ยนรูปที่ `/profile` ยังไม่เคยทดสอบกับ Supabase จริง
+
 ## 4. เปิด Google login
 1. ไป console.cloud.google.com สร้างโปรเจกต์ใหม่ แล้วไป APIs & Services > OAuth consent screen ตั้งเป็น External ใส่ชื่อแอปกับอีเมลของคุณ
 2. ไป Credentials > Create credentials > OAuth client ID ชนิด Web application
