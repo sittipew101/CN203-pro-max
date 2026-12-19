@@ -1,22 +1,16 @@
 "use client";
 
+import { useAccount } from "@/components/account/useAccount";
 import { useEffect, useState } from "react";
-import type { Session } from "@supabase/supabase-js";
-import { getSupabase, supabaseEnabled } from "@/lib/supabase";
+import { supabaseEnabled } from "@/lib/supabase";
 import { syncProgress } from "@/lib/sync";
 import { progressActions, useProgress } from "@/components/lesson/useProgress";
 
 const btn = "btn-primary";
 
+/** ใช้ที่เก็บเดียวกับ useAccount จะได้ไม่มีตัวฟังสถานะล็อกอินซ้อนกันหลายตัว */
 export function useSession() {
-  const db = getSupabase();
-  const [session, setSession] = useState<Session | null | undefined>(db ? undefined : null);
-  useEffect(() => {
-    if (!db) return;
-    db.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = db.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, [db]);
+  const { db, session } = useAccount();
   return { db, session };
 }
 

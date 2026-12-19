@@ -6,6 +6,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
+import { NamePrompt } from "@/components/account/NamePrompt";
 import { themeScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="relative isolate flex min-h-dvh flex-col overflow-x-clip antialiased">
         <SiteHeader />
         <main className="shell flex-1 pb-24 pt-10">{children}</main>
+        <NamePrompt />
       </body>
     </html>
   );
