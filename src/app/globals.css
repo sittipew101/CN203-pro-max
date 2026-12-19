@@ -154,3 +154,6 @@
   /* ปิดทั้งหมดแทนการตั้ง 0.01ms ซึ่งทำให้ทุก property (transition-property ค่าเริ่มต้นคือ all) ค้างค่าเก่าไปหนึ่งเฟรม */
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* สวิตช์ลดการเคลื่อนไหวในหน้าตั้งค่า ใช้กฎเดียวกับ prefers-reduced-motion */
+html.reduce-motion { scroll-behavior: auto; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; }
