@@ -43,7 +43,7 @@ export function SortViz({ state, hi = {}, base = 0, ptrs }: { state: SortState; 
       {state.rows.map((r, n) => (
         <SortRow key={r.label} row={r} hi={hi[r.label] ?? []} base={r.label === "C" ? 0 : base} ptrs={n === 0 && ptrs !== false ? state.ptrs : undefined} dim={n === 0 && state.range ? (i) => i < lo || i > up : undefined} />
       ))}
-      {state.buckets && <Buckets buckets={state.buckets} hi={Object.values(state.ptrs)[0]} />}
+      {state.buckets && <Buckets buckets={state.buckets} hi={state.bucket} />}
     </div>
   );
 }

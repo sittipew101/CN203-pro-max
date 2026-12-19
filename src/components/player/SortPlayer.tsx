@@ -91,7 +91,7 @@ export function SortPlayer({ id, algo, defaultPreset = 0 }: { id: string; algo: 
     if (step.line === 6) hi.C = f;
     else if (f.length) { hi.A = f; const key = A[f[0]]; if (typeof key === "number") hi.C = [key]; }
   } else hi.A = f.filter((x) => typeof x === "number");
-  if (step.code === "merge") hi.temp = [step.state.rows[1].cells.filter((c) => c !== null).length - 1].filter((x) => x >= 0 && step.line !== 3);
+  if (step.code === "merge") hi.temp = [(step.state.rows[1]?.cells ?? []).filter((c) => c !== null).length - 1].filter((x) => x >= 0 && step.line !== 3);
 
   function start(p: Preset & { name: string }) {
     setRun(p); setK(0); setError(null); setOpen(false);

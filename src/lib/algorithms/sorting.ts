@@ -11,6 +11,7 @@ export interface SortState {
   buckets?: string[][];
   ptrs: Record<string, number>; // ชื่อตัวชี้ → index ใน row แรก
   range?: [number, number]; // ช่วง [lo, hi] ที่กำลังทำงาน
+  bucket?: number; // bucket ที่กำลังทำงาน (bucket sort)
 }
 export interface Item {
   k: number;
@@ -68,7 +69,7 @@ export function mergeSort(keys: number[], tags?: string[]): SortStep[] {
     while (p <= q) { temp.push(A[p]); p++; R.push("merge", 10, d, S({ p, q, r, s }, [start, s], temp), v(), [p - 1], `ขวาหมดก่อน ย้าย ${temp[temp.length - 1].k} จากซ้ายลง temp`); }
     while (r <= s) { temp.push(A[r]); r++; R.push("merge", 12, d, S({ p, q, r, s }, [start, s], temp), v(), [r - 1], `ซ้ายหมดก่อน ย้าย ${temp[temp.length - 1].k} จากขวาลง temp`); }
     for (let j = 0; j < temp.length; j++) A[start + j] = temp[j];
-    R.push("merge", 15, d, S({}, [start, s]), v(), [], `คัดลอก temp กลับ A[${start}..${s}]`);
+    R.push("merge", 15, d, S({}, [start, s], temp), v(), [], `คัดลอก temp กลับ A[${start}..${s}]`);
   };
 
   const rec = (lo: number, hi: number, d: number) => {
@@ -207,7 +208,7 @@ export function radixSort(keys: number[], d: number, base: number, tags?: string
   for (let i = 0; i < d; i++) {
     R.push("radixSort", 1, 0, S(i), { i, d, r: base }, [], `รอบที่ ${i + 1}: ดูหลัก ${i} (0 = หลักน้อยสุด)`);
     A = A.map((a, idx) => ({ a, idx })).sort((x, y) => digit(x.a.k, i) - digit(y.a.k, i) || x.idx - y.idx).map((x) => x.a);
-    R.push("radixSort", 2, 0, S(i), { i, d, r: base }, [], `เรียงตามหลัก ${i} ด้วย stable sort (counting sort)`);
+    R.push("radixSort", 2, 0, S(i), { i, d, r: base }, [], `เรียงตามหลัก ${i} ด้วย stable sort (stable sort ตามหลักนี้)`);
   }
   return R.steps;
 }
@@ -221,13 +222,13 @@ export function bucketSort(items: Item[], k: number): SortStep[] {
   const out: Item[] = [];
   // ก่อนเริ่มเอากลับ A แสดงต้นฉบับ พอเริ่มเอากลับแสดงเฉพาะที่ใส่คืนแล้ว
   let phase: "fill" | "drain" = "fill";
-  const show = (ptrs: Record<string, number> = {}): SortState => (phase === "fill" ? { rows: [row("A", A, true)], buckets: B.map((b) => [...b]), ptrs } : { rows: [row("A", out, true, n)], buckets: B.map((b) => [...b]), ptrs });
+  const show = (ptrs: Record<string, number> = {}, bucket?: number): SortState => (phase === "fill" ? { rows: [row("A", A, true)], buckets: B.map((b) => [...b]), ptrs, bucket } : { rows: [row("A", out, true, n)], buckets: B.map((b) => [...b]), ptrs, bucket });
   const lab = (x: Item) => `${x.k},${x.t ?? ""}`;
   R.push("bucketSort", 0, 0, show(), { n, k }, [], `A มี ${n} ตัว key อยู่ในช่วง 0..${k - 1}`);
   R.push("bucketSort", 1, 0, show(), { n, k }, [], `สร้าง linked list B[0..${k - 1}] ว่าง ๆ`);
   for (let i = 0; i < n; i++) {
     B[A[i].k].push(lab(A[i]));
-    R.push("bucketSort", 3, 0, show({ i }), { i, n, k }, [i], `ต่อ ${lab(A[i])} ท้าย B[${A[i].k}] (ต่อท้ายเสมอ ลำดับเดิมเลยไม่สลับ)`);
+    R.push("bucketSort", 3, 0, show({ i }, A[i].k), { i, n, k }, [i], `ต่อ ${lab(A[i])} ท้าย B[${A[i].k}] (ต่อท้ายเสมอ ลำดับเดิมเลยไม่สลับ)`);
   }
   R.push("bucketSort", 4, 0, show(), { n, k }, [], "ใส่ครบแล้ว เริ่มไล่ bucket จาก 0");
   phase = "drain";
@@ -236,7 +237,7 @@ export function bucketSort(items: Item[], k: number): SortStep[] {
   for (let j = 0; j < k; j++) {
     if (!queue[j].length) continue;
     while (queue[j].length) { out.push(queue[j].shift()!); B[j].shift(); }
-    R.push("bucketSort", 5, 0, show({ j }), { j, n, k }, [j], `ดึงทุกตัวจาก B[${j}] ใส่ A ต่อจากเดิม`);
+    R.push("bucketSort", 5, 0, show({}, j), { j, n, k }, [j], `ดึงทุกตัวจาก B[${j}] ใส่ A ต่อจากเดิม`);
   }
   return R.steps;
 }

@@ -142,3 +142,20 @@ describe("lower bound (หน้า 7-8)", () => {
     for (let n = 1; n <= 8; n++) expect(mergeBounds(n)[1]).toBeGreaterThanOrEqual(decisionBound(n));
   });
 });
+
+describe("ความสม่ำเสมอของ step และขอบเขต", () => {
+  it("merge: ทุก step มีแถว temp ครบ และ bucket sort ไฮไลต์ bucket ของ key ตอนใส่", () => {
+    const s = mergeSort([24, 45, 63, 85, 17, 31, 50, 54]);
+    s.filter((x) => x.code === "merge").forEach((x) => expect(x.state.rows.length).toBe(2));
+    const b = bucketSort([{ k: 7, t: "d" }, { k: 1, t: "c" }], 10);
+    expect(b.find((x) => x.line === 3)!.state.bucket).toBe(7);
+  });
+  it("mergeBounds ตรงกับการลองทุก permutation สำหรับ n = 1..8", () => {
+    for (let n = 1; n <= 8; n++) {
+      let lo = Infinity, hi = 0;
+      const perm = (a: number[], k: number) => { if (k === a.length) { const c = (last(mergeSort(a)).vars.cmp as number) ?? 0; lo = Math.min(lo, c); hi = Math.max(hi, c); return; } for (let i = k; i < a.length; i++) { [a[k], a[i]] = [a[i], a[k]]; perm(a, k + 1); [a[k], a[i]] = [a[i], a[k]]; } };
+      perm(Array.from({ length: n }, (_, i) => i), 0);
+      expect([lo, hi], `n=${n}`).toEqual(mergeBounds(n));
+    }
+  });
+});
