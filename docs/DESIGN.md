@@ -49,11 +49,16 @@
 - ของตกแต่งใน `src/components/Decor.tsx`: `Glow` พื้นฟุ้งมุมขวาบนกับขอบล่าง (วางใน header ทุกหน้า หน้าแรกกับล็อกอินใช้แบบใหญ่ เป็นหยดมิ้นต์ขวาบนกับแสงมิ้นต์ม่วงซ้ายล่าง ค่าตาม mockup 01-home-source.html), `Flower` ดอกไม้ห้ากลีบ (หน้าแรก ล็อกอิน จบควิซ), `Asterisk` วาดด้วย SVG ไม่ก็อปภาพจาก template **ไม่ใช้ใกล้ภาพอธิบายอัลกอริทึม**
 - ภาพอัลกอริทึม: node ปกติพื้น `card` ขอบ `ink`, ตัวปัจจุบันพื้น `green` ตัว `on-shape`, ตัวที่เอามาเทียบหรือสลับด้วย (largest, พ่อ) พื้น `pink` ป้ายเป็น `pink-text` (ภาพ 04) ทุกตัวที่มีสีต้องมีป้ายชื่อ ไม่พึ่งสีอย่างเดียว, เสร็จแล้วพื้น `green-soft`, ป้ายตัวแปรใช้ `green-text`
 
+- ป๊อปอัป: `<dialog>` เปิดด้วย `showModal()` พื้น `card` มุม 28px ฉากหลัง `on-shape/50` กว้าง 460-480px ป๊อปอัปตั้งชื่อปิดด้วย Escape ไม่ได้ (ภาพ 06.1, 09.3)
+- แท็บบัญชี `AccountTabs`: ตัวที่เลือกมีเส้นล่าง `green` 2px ใต้เส้น `hair` ยาวเต็ม แท็บผู้ดูแลขึ้นเฉพาะ admin (ภาพ 09-11)
+- สวิตช์ `Switch`: 56x32 เปิด `green-text` ปิด `ink-soft/60` ใช้ `role="switch"`; ตัวเลือกธีมเป็นแคปซูล `role="radiogroup"` ตัวที่เลือกพื้น `green-text` (ภาพ 09.2)
+- ปุ่มอันตราย (ลบบัญชี): ขอบและตัวหนังสือ `pink-text` ปุ่มยืนยันพื้น `pink-text` ตัว `on-green-text`
+
 ## Motion
 - พลิกการ์ด .6s `cubic-bezier(.3,.9,.3,1)` รอบแกน Y, การ์ดใบใหม่เลื่อนเข้า .34s
 - เส้นหดกลับ .24s ease-out, คำเด้งกลับ .28s `cubic-bezier(.2,1.3,.4,1)`
 - ถูก: วงกลมสีแตกออก .9s ผิด: สั่นซ้ายขวา .4s วางลงช่อง: เด้ง .32s
-- `prefers-reduced-motion` (และสวิตช์ "ลดการเคลื่อนไหว" เมื่อทำแล้ว): ปิดทั้งหมดด้วย `animation: none; transition: none` ห้ามใช้ duration 0.01ms เพราะทำให้ทุก property ค้างค่าเก่าหนึ่งเฟรม
+- `prefers-reduced-motion` และสวิตช์ "ลดการเคลื่อนไหว" ในตั้งค่า (class `reduce-motion` บน html, เก็บใน localStorage `cn203-reduce-motion`): ปิดทั้งหมดด้วย `animation: none; transition: none` ห้ามใช้ duration 0.01ms เพราะทำให้ทุก property ค้างค่าเก่าหนึ่งเฟรม
 
 ## โหมดมืด
 - class `dark` บน `<html>` จำค่าใน localStorage ครั้งแรกตามเครื่อง ดู `src/lib/theme.ts`
