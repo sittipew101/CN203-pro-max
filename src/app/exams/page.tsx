@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ExamItems } from "@/components/ExamItems";
 import { PageTitle } from "@/components/PageTitle";
 import { averageShare, exams, examTopics, pointsByTopic, shareByTopic, type Exam } from "@/lib/exams";
 
@@ -61,6 +62,7 @@ export default function ExamsPage() {
       </PageTitle>
       <ShareTable kind="midterm" title="มิดเทอม" />
       <ShareTable kind="final" title="ไฟนอล" />
+      <ExamItems />
     </>
   );
 }

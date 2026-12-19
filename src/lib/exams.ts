@@ -44,3 +44,42 @@ export function averageShare(kind: Exam["kind"], topic: ExamTopic) {
   const full = exams.filter((e) => e.kind === kind && e.status === "complete");
   return full.reduce((n, e) => n + (shareByTopic(e, topic) ?? 0), 0) / full.length;
 }
+
+// ---------- มุมมองรายข้อ: กรองตามเรื่อง ปี ชนิด และโหมด "เฉพาะเรื่องที่พบในสไลด์" ----------
+export interface FlatItem extends ExamItem {
+  examId: string;
+  kind: Exam["kind"];
+  academicYear: number;
+  term: number | null;
+  /** เสมอ ถ้าข้อสอบชุดนี้มีไม่ครบทุกข้อ */
+  partial: boolean;
+  inSlides: boolean;
+}
+export interface ItemFilter {
+  kind?: Exam["kind"] | "all";
+  topics?: ExamTopic[]; // ว่าง = ทุกเรื่อง
+  years?: number[]; // ว่าง = ทุกปี
+  onlyInSlides?: boolean;
+}
+export type ItemSort = "year-desc" | "year-asc" | "points-desc";
+
+const inSlidesOf = (t: ExamTopic) => examTopics.find((x) => x.id === t)?.inSlides ?? false;
+
+export function flattenItems(list: Exam[] = exams): FlatItem[] {
+  return list.flatMap((e) => e.items.map((i) => ({ ...i, examId: e.id, kind: e.kind, academicYear: e.academicYear, term: e.term, partial: e.status === "partial", inSlides: inSlidesOf(i.topic) })));
+}
+
+export function filterItems(items: FlatItem[], f: ItemFilter, sort: ItemSort = "year-desc"): FlatItem[] {
+  const out = items.filter((i) =>
+    (!f.kind || f.kind === "all" || i.kind === f.kind) &&
+    (!f.topics?.length || f.topics.includes(i.topic) || !!i.alsoCovers?.some((t) => f.topics!.includes(t))) &&
+    (!f.years?.length || f.years.includes(i.academicYear)) &&
+    (!f.onlyInSlides || i.inSlides));
+  const noOrd = (a: FlatItem, b: FlatItem) => a.no.localeCompare(b.no, "th", { numeric: true });
+  const when = (a: FlatItem, b: FlatItem) => a.academicYear - b.academicYear || (a.term ?? 0) - (b.term ?? 0) || a.kind.localeCompare(b.kind);
+  // ภายในชุดเดียวกัน ข้อเรียงจากน้อยไปมากเสมอ
+  return out.sort((a, b) => (sort === "year-asc" ? when(a, b) : sort === "year-desc" ? when(b, a) : b.points - a.points || when(b, a)) || noOrd(a, b));
+}
+
+export const yearsOf = (items: FlatItem[]) => [...new Set(items.map((i) => i.academicYear))].sort((a, b) => b - a);
+export const totalPoints = (items: FlatItem[]) => items.reduce((n, i) => n + i.points, 0);
