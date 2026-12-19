@@ -34,7 +34,7 @@
 | exam-dijkstra | ปลายภาค 2/2558 ข้อ 6 | source A |
 | exam-topo | ปลายภาค 2/2559 ข้อ 6 | ข้อสอบให้หา topological sort ทั้งหมด ควิซถามจำนวน |
 
-ข้อสอบ 2/2559 ข้อ 5 (อ่าน log ของ DFS แล้วหา source, adjacency และ d/f) และ 2/2560 ข้อ 6-8 (DFS table, Prim table, Bellman-Ford กับ edge ติดลบใน undirected graph) มีอยู่ในไฟล์ แต่ยังไม่ได้ทำเป็นข้อควิซ ตัวเล่นกับบทเรียนครอบคลุมเนื้อหาของข้อเหล่านั้นแล้ว
+ข้อสอบ 2/2559 ข้อ 5 (อ่าน log ของ DFS แล้วหา source, adjacency และ d/f), 2/2559 ข้อ 7-8 (Dijkstra ตารางรอบ i, Bellman-Ford), 2/2561 ข้อ 1 และ 6 (ชุดข้อ Graph และ Prim พร้อม priority queue) และ 2/2560 ข้อ 6-8 (DFS table, Prim table, Bellman-Ford กับ edge ติดลบใน undirected graph) มีอยู่ในไฟล์ แต่ยังไม่ได้ทำเป็นข้อควิซ ตัวเล่นกับบทเรียนครอบคลุมเนื้อหาของข้อเหล่านั้นแล้ว
 
 ## convention ที่ยึด และจุดที่สไลด์ไม่ได้บอก
 

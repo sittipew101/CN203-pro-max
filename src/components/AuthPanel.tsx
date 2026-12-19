@@ -25,6 +25,12 @@ export function AuthPanel() {
   const { progress } = useProgress();
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [share, setShare] = useState<boolean | null>(null);
+  const uid = session?.user.id;
+  useEffect(() => {
+    if (!db || !uid) return;
+    db.from("profiles").select("share_progress").eq("id", uid).single().then(({ data }) => setShare(data ? data.share_progress : null));
+  }, [db, uid]);
 
   if (!supabaseEnabled || !db)
     return (
@@ -38,7 +44,7 @@ export function AuthPanel() {
     return (
       <div className="card p-5">
         <button type="button" className={btn} onClick={() => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/login` } })}>เข้าสู่ระบบด้วย Google</button>
-        <p className="mt-3 text-ink-soft">เข้าแล้วความคืบหน้าในเครื่องนี้จะย้ายขึ้นบัญชีให้ ผู้ดูแลเว็บเห็นผลควิซของคุณ เพื่อนเห็นแค่จำนวนหัวข้อที่เรียนจบ ซึ่งซ่อนได้</p>
+        <p className="mt-3 text-ink-soft">เข้าแล้วกด "ซิงก์ความคืบหน้า" เพื่อย้ายความคืบหน้าในเครื่องนี้ขึ้นบัญชี ผู้ดูแลเว็บเห็นผลควิซของคุณ เพื่อนเห็นแค่จำนวนหัวข้อที่เรียนจบ ซึ่งซ่อนได้หลังเข้าสู่ระบบ</p>
       </div>
     );
   const sync = async () => {
@@ -57,6 +63,16 @@ export function AuthPanel() {
         <button type="button" disabled={busy} className={btn} onClick={sync}>ซิงก์ความคืบหน้า</button>
         <button type="button" className={btn} onClick={() => db.auth.signOut()}>ออกจากระบบ</button>
       </div>
+      {share !== null && (
+        <label className="flex min-h-11 items-center gap-2">
+          <input type="checkbox" className="size-5 accent-[var(--accent)]" checked={share} onChange={async (e) => {
+            const v = e.target.checked;
+            const r = await db.from("profiles").update({ share_progress: v }).eq("id", session.user.id);
+            if (r.error) setMsg("เปลี่ยนไม่สำเร็จ ลองใหม่อีกครั้ง"); else { setShare(v); setMsg(v ? "เพื่อนเห็นจำนวนหัวข้อที่คุณเรียนจบ" : "ซ่อนจากเพื่อนแล้ว"); }
+          }} />
+          ให้เพื่อนเห็นจำนวนหัวข้อที่ฉันเรียนจบ
+        </label>
+      )}
       {msg && <p role="status" className="text-ink-soft">{msg}</p>}
     </div>
   );
