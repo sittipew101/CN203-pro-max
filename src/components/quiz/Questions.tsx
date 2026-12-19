@@ -281,7 +281,9 @@ export function QuestionView({ q, onAnswered, onResult }: { q: Question; onAnswe
   const report: Report = (ok, finished = true) => {
     progressActions.record(q.id, q.skill, ok);
     if (!ok) failed.current = true;
-    if (finished) { onAnswered?.(); onResult?.(!failed.current); }
+    if (finished) onAnswered?.();
+    // พลาดแล้วบอกด่านทันที ข้อหลายขั้นอย่าง do-it จะได้ขึ้นปุ่มไปด่านต่อไปโดยไม่ต้องทำให้จบก่อน
+    if (finished || !ok) onResult?.(!failed.current);
   };
   switch (q.kind) {
     case "predict-next": return <PredictNextQ key={q.id} q={q} report={report} />;
