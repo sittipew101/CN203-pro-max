@@ -1,0 +1,1633 @@
+{
+ "note": "year = ปีการศึกษา, complete=false คือชุดที่มีไม่ครบ ไม่นับในจำนวนและค่าเฉลี่ย การจัดแนวเป็นการแบ่งของเราเอง ไม่ใช่ของอาจารย์",
+ "patterns": {
+  "H1": {
+   "topic": "heap",
+   "name": "ไล่ build, insert, remove",
+   "style": "trace"
+  },
+  "H2": {
+   "topic": "heap",
+   "name": "ตำแหน่ง ขนาด และค่าที่เป็นไปได้",
+   "style": "calc"
+  },
+  "H3": {
+   "topic": "heap",
+   "name": "นับการเปรียบเทียบและการเรียก",
+   "style": "calc"
+  },
+  "H4": {
+   "topic": "heap",
+   "name": "เขียน algorithm บน heap",
+   "style": "code"
+  },
+  "S1": {
+   "topic": "sorting",
+   "name": "เขียน algorithm จาก partition หรือ merge",
+   "style": "code"
+  },
+  "S2": {
+   "topic": "sorting",
+   "name": "Quicksort: worst case และจำนวน swap",
+   "style": "why"
+  },
+  "S3": {
+   "topic": "sorting",
+   "name": "Counting / Radix ให้ได้ O(n)",
+   "style": "calc"
+  },
+  "S4": {
+   "topic": "sorting",
+   "name": "นับครั้งของ merge และ decision tree",
+   "style": "calc"
+  },
+  "S5": {
+   "topic": "sorting",
+   "name": "Running time, stable, in-place",
+   "style": "calc"
+  },
+  "A1": {
+   "topic": "avl",
+   "name": "วาด AVL จาก traversal หรือเติม key",
+   "style": "trace"
+  },
+  "A2": {
+   "topic": "avl",
+   "name": "Insert / Remove แล้วหมุน",
+   "style": "trace"
+  },
+  "A3": {
+   "topic": "avl",
+   "name": "node น้อยสุดกับ height",
+   "style": "calc"
+  },
+  "A4": {
+   "topic": "avl",
+   "name": "ใช้ AVL เรียงข้อมูล",
+   "style": "why"
+  },
+  "T1": {
+   "topic": "tree-234",
+   "name": "height ที่เป็นไปได้จากจำนวน item",
+   "style": "calc"
+  },
+  "T2": {
+   "topic": "tree-234",
+   "name": "Insert / Delete",
+   "style": "trace"
+  },
+  "B1": {
+   "topic": "btree",
+   "name": "Minimum degree และจำนวน key",
+   "style": "calc"
+  },
+  "B2": {
+   "topic": "btree",
+   "name": "Delete ทีละขั้น",
+   "style": "trace"
+  },
+  "B3": {
+   "topic": "btree",
+   "name": "Insert ทีละขั้น",
+   "style": "trace"
+  },
+  "B4": {
+   "topic": "btree",
+   "name": "นับการเทียบและ Disk-Read",
+   "style": "calc"
+  },
+  "B5": {
+   "topic": "btree",
+   "name": "เขียน algorithm บน B-Tree",
+   "style": "code"
+  },
+  "X1": {
+   "topic": "hash",
+   "name": "ไล่ probing + average probe length",
+   "style": "trace"
+  },
+  "X2": {
+   "topic": "hash",
+   "name": "ออกแบบและให้เหตุผล",
+   "style": "why"
+  },
+  "X3": {
+   "topic": "hash",
+   "name": "ย้อนจาก table ที่ให้มา",
+   "style": "calc"
+  },
+  "G1": {
+   "topic": "graph",
+   "name": "BFS / DFS เติมตาราง",
+   "style": "trace"
+  },
+  "G2": {
+   "topic": "graph",
+   "name": "Degree และ connected",
+   "style": "calc"
+  },
+  "G3": {
+   "topic": "graph",
+   "name": "Topological sort",
+   "style": "trace"
+  },
+  "G4": {
+   "topic": "graph",
+   "name": "SCC และ reduced graph",
+   "style": "trace"
+  },
+  "G5": {
+   "topic": "graph",
+   "name": "Dijkstra",
+   "style": "trace"
+  },
+  "G6": {
+   "topic": "graph",
+   "name": "Prim / MST",
+   "style": "trace"
+  },
+  "G7": {
+   "topic": "graph",
+   "name": "Bellman-Ford",
+   "style": "trace"
+  },
+  "R1": {
+   "topic": "red-black",
+   "name": "Red-Black Tree",
+   "style": "trace"
+  }
+ },
+ "styles": {
+  "trace": "ไล่ขั้นตอน วาดรูป เติมตาราง",
+  "calc": "คำนวณและนับ",
+  "why": "ให้เหตุผล ยกตัวอย่าง",
+  "code": "เขียน algorithm"
+ },
+ "midterm": {
+  "exams": [
+   {
+    "year": 2548,
+    "totalPoints": 350,
+    "complete": true
+   },
+   {
+    "year": 2552,
+    "totalPoints": 350,
+    "complete": true
+   },
+   {
+    "year": 2553,
+    "totalPoints": 350,
+    "complete": true
+   },
+   {
+    "year": 2558,
+    "totalPoints": null,
+    "complete": false
+   },
+   {
+    "year": 2559,
+    "totalPoints": null,
+    "complete": false
+   },
+   {
+    "year": 2560,
+    "totalPoints": 350,
+    "complete": true
+   },
+   {
+    "year": 2561,
+    "totalPoints": 350,
+    "complete": true
+   },
+   {
+    "year": 2562,
+    "totalPoints": null,
+    "complete": false
+   },
+   {
+    "year": 2565,
+    "totalPoints": 350,
+    "complete": true
+   }
+  ],
+  "items": [
+   {
+    "pattern": "S2",
+    "year": 2548,
+    "no": "1",
+    "points": 80
+   },
+   {
+    "pattern": "S2",
+    "year": 2560,
+    "no": "3ก",
+    "points": 45
+   },
+   {
+    "pattern": "S2",
+    "year": 2560,
+    "no": "3ข",
+    "points": 50
+   },
+   {
+    "pattern": "S1",
+    "year": 2548,
+    "no": "2",
+    "points": 120
+   },
+   {
+    "pattern": "S1",
+    "year": 2552,
+    "no": "2",
+    "points": 120
+   },
+   {
+    "pattern": "S1",
+    "year": 2553,
+    "no": "2",
+    "points": 120
+   },
+   {
+    "pattern": "S3",
+    "year": 2548,
+    "no": "3",
+    "points": 90
+   },
+   {
+    "pattern": "S3",
+    "year": 2552,
+    "no": "3ก",
+    "points": 25
+   },
+   {
+    "pattern": "S3",
+    "year": 2552,
+    "no": "3ข",
+    "points": 25
+   },
+   {
+    "pattern": "S3",
+    "year": 2552,
+    "no": "3ค",
+    "points": 10
+   },
+   {
+    "pattern": "S3",
+    "year": 2558,
+    "no": "4",
+    "points": 50
+   },
+   {
+    "pattern": "S3",
+    "year": 2559,
+    "no": "4ก",
+    "points": 30
+   },
+   {
+    "pattern": "S3",
+    "year": 2559,
+    "no": "4ข",
+    "points": 80
+   },
+   {
+    "pattern": "S3",
+    "year": 2560,
+    "no": "4",
+    "points": 50
+   },
+   {
+    "pattern": "S3",
+    "year": 2561,
+    "no": "4ก",
+    "points": 10
+   },
+   {
+    "pattern": "S3",
+    "year": 2561,
+    "no": "4ข",
+    "points": 20
+   },
+   {
+    "pattern": "S3",
+    "year": 2562,
+    "no": "5",
+    "points": 30
+   },
+   {
+    "pattern": "S3",
+    "year": 2562,
+    "no": "6",
+    "points": 30
+   },
+   {
+    "pattern": "A2",
+    "year": 2548,
+    "no": "4ก",
+    "points": 30
+   },
+   {
+    "pattern": "A2",
+    "year": 2548,
+    "no": "4ข",
+    "points": 30
+   },
+   {
+    "pattern": "A2",
+    "year": 2552,
+    "no": "5ก",
+    "points": 20
+   },
+   {
+    "pattern": "A2",
+    "year": 2552,
+    "no": "5ข",
+    "points": 30
+   },
+   {
+    "pattern": "A2",
+    "year": 2553,
+    "no": "5",
+    "points": 50
+   },
+   {
+    "pattern": "A2",
+    "year": 2560,
+    "no": "5ข",
+    "points": 20
+   },
+   {
+    "pattern": "A2",
+    "year": 2560,
+    "no": "5ค",
+    "points": 20
+   },
+   {
+    "pattern": "A2",
+    "year": 2561,
+    "no": "5ข",
+    "points": 20
+   },
+   {
+    "pattern": "A2",
+    "year": 2561,
+    "no": "5ค",
+    "points": 20
+   },
+   {
+    "pattern": "A2",
+    "year": 2565,
+    "no": "3ข",
+    "points": 30
+   },
+   {
+    "pattern": "H4",
+    "year": 2552,
+    "no": "1",
+    "points": 60
+   },
+   {
+    "pattern": "A3",
+    "year": 2552,
+    "no": "4",
+    "points": 60
+   },
+   {
+    "pattern": "A3",
+    "year": 2565,
+    "no": "4ก",
+    "points": 30
+   },
+   {
+    "pattern": "A3",
+    "year": 2565,
+    "no": "4ข",
+    "points": 20
+   },
+   {
+    "pattern": "H2",
+    "year": 2553,
+    "no": "1",
+    "points": 30
+   },
+   {
+    "pattern": "H2",
+    "year": 2560,
+    "no": "2ก",
+    "points": 15
+   },
+   {
+    "pattern": "H2",
+    "year": 2560,
+    "no": "2ข",
+    "points": 30
+   },
+   {
+    "pattern": "H2",
+    "year": 2561,
+    "no": "1ก",
+    "points": 10
+   },
+   {
+    "pattern": "H2",
+    "year": 2561,
+    "no": "2ก",
+    "points": 60
+   },
+   {
+    "pattern": "H2",
+    "year": 2561,
+    "no": "2ข",
+    "points": 25
+   },
+   {
+    "pattern": "H2",
+    "year": 2565,
+    "no": "1ก",
+    "points": 30
+   },
+   {
+    "pattern": "S5",
+    "year": 2553,
+    "no": "3",
+    "points": 100
+   },
+   {
+    "pattern": "S5",
+    "year": 2558,
+    "no": "2ก",
+    "points": 20
+   },
+   {
+    "pattern": "S5",
+    "year": 2558,
+    "no": "2ข",
+    "points": 50
+   },
+   {
+    "pattern": "S5",
+    "year": 2558,
+    "no": "2ค",
+    "points": 5
+   },
+   {
+    "pattern": "S4",
+    "year": 2553,
+    "no": "4",
+    "points": 50
+   },
+   {
+    "pattern": "S4",
+    "year": 2559,
+    "no": "3",
+    "points": 50
+   },
+   {
+    "pattern": "S4",
+    "year": 2561,
+    "no": "3ก",
+    "points": 25
+   },
+   {
+    "pattern": "S4",
+    "year": 2561,
+    "no": "3ข",
+    "points": 60
+   },
+   {
+    "pattern": "S4",
+    "year": 2562,
+    "no": "3ก",
+    "points": 35
+   },
+   {
+    "pattern": "S4",
+    "year": 2562,
+    "no": "3ข",
+    "points": 35
+   },
+   {
+    "pattern": "H1",
+    "year": 2560,
+    "no": "1ก",
+    "points": 30
+   },
+   {
+    "pattern": "H1",
+    "year": 2560,
+    "no": "1ข",
+    "points": 10
+   },
+   {
+    "pattern": "H1",
+    "year": 2561,
+    "no": "1ข",
+    "points": 10
+   },
+   {
+    "pattern": "H1",
+    "year": 2565,
+    "no": "2ก",
+    "points": 20
+   },
+   {
+    "pattern": "A1",
+    "year": 2560,
+    "no": "5ก",
+    "points": 20
+   },
+   {
+    "pattern": "A1",
+    "year": 2561,
+    "no": "5ก",
+    "points": 20
+   },
+   {
+    "pattern": "A1",
+    "year": 2565,
+    "no": "3ก",
+    "points": 20
+   },
+   {
+    "pattern": "A4",
+    "year": 2560,
+    "no": "6",
+    "points": 60
+   },
+   {
+    "pattern": "T1",
+    "year": 2561,
+    "no": "6ก",
+    "points": 30
+   },
+   {
+    "pattern": "T1",
+    "year": 2561,
+    "no": "6ข",
+    "points": 30
+   },
+   {
+    "pattern": "T1",
+    "year": 2561,
+    "no": "6ค",
+    "points": 10
+   },
+   {
+    "pattern": "H3",
+    "year": 2565,
+    "no": "1ข",
+    "points": 20
+   },
+   {
+    "pattern": "H3",
+    "year": 2565,
+    "no": "2ข",
+    "points": 30
+   },
+   {
+    "pattern": "H3",
+    "year": 2565,
+    "no": "2ค",
+    "points": 30
+   },
+   {
+    "pattern": "T2",
+    "year": 2565,
+    "no": "5",
+    "points": 20
+   },
+   {
+    "pattern": "B4",
+    "year": 2565,
+    "no": "6ก",
+    "points": 40
+   },
+   {
+    "pattern": "B4",
+    "year": 2565,
+    "no": "6ข",
+    "points": 10
+   },
+   {
+    "pattern": "B3",
+    "year": 2565,
+    "no": "6ค",
+    "points": 30
+   },
+   {
+    "pattern": "B2",
+    "year": 2565,
+    "no": "6ง",
+    "points": 20
+   }
+  ],
+  "headline": "หมุน AVL ออกครบทุกชุด ส่วน Sorting หายไปจากชุดล่าสุด",
+  "lead": "นับจากมิดเทอมที่มีครบ 6 ชุด ปี 2548 ถึง 2565 รวม 2,100 คะแนน กับอีก 3 ชุดที่มีแค่ข้อ Sorting ทุกชุดเต็ม 350 คะแนน ทำ 2 ชั่วโมง เปิดเอกสารกระดาษได้",
+  "figures": [
+   {
+    "value": "6 จาก 6",
+    "label": "ชุดที่ให้ insert หรือ remove ใน AVL แล้ววาดทุกขั้น"
+   },
+   {
+    "value": "0% → 37%",
+    "label": "สัดส่วน Heap โตขึ้นจากปี 2548 ถึง 2565"
+   },
+   {
+    "value": "80 คะแนน",
+    "label": "ในปี 2565 มาจากการ “นับจำนวนครั้ง” ของ Heap ซึ่งชุดก่อนไม่เคยถามแบบนี้"
+   }
+  ],
+  "practice": [
+   {
+    "rank": 1,
+    "title": "Insert / Remove ใน AVL",
+    "patterns": [
+     "A2"
+    ],
+    "asks": [
+     "ให้รูป หรือให้ preorder / postorder มาวาดเอง",
+     "ให้ remove ตัว root ถึง 5 จาก 6 ชุด เว้นแค่ปี 2565"
+    ],
+    "caution": "ต้องวาดทุกขั้น และหลัง remove อาจต้องหมุนต่อขึ้นไปจนถึง root",
+    "practiseFrom": "2565 ข้อ 3, 2561 ข้อ 5"
+   },
+   {
+    "rank": 2,
+    "title": "ค่านี้อยู่ตรงไหนได้บ้างใน heap",
+    "patterns": [
+     "H2"
+    ],
+    "asks": [
+     "ค่าน้อยสุดของ max-heap อยู่ index ใดได้บ้าง",
+     "ให้จำนวน leaf แล้วหา heap size กับ height"
+    ],
+    "caution": "ค่าน้อยสุดเป็น leaf เสมอ ตั้งแต่ index ⌊n/2⌋ ถึง n−1 ตอบไม่ครบได้ 0",
+    "practiseFrom": "2565 ข้อ 1, 2561 ข้อ 2, 2560 ข้อ 2"
+   },
+   {
+    "rank": 3,
+    "title": "นับการเปรียบเทียบ",
+    "patterns": [
+     "H3",
+     "B4"
+    ],
+    "stat": "มาแรงในปี 2565: 130 คะแนน",
+    "asks": [
+     "buildMaxHeap เทียบกี่ครั้ง เรียก maxHeapify กี่ครั้ง",
+     "ค้นใน B-Tree เทียบกี่ครั้ง Disk-Read กี่ครั้ง"
+    ],
+    "caution": "นับตาม pseudocode ในสไลด์ ลูกที่ไม่มีอยู่จริงไม่นับเป็นการเทียบ",
+    "practiseFrom": "2565 ข้อ 1, 2, 6"
+   },
+   {
+    "rank": 4,
+    "title": "AVL: node น้อยสุดกับ height",
+    "patterns": [
+     "A3"
+    ],
+    "asks": [
+     "height = 4 ต้องมีอย่างน้อยกี่ node",
+     "ให้จำนวน node น้อยสุด 54 แล้วย้อนหา height"
+    ],
+    "caution": "ไล่จาก N(0) = 1, N(1) = 2 แล้ว N(h) = N(h−1) + N(h−2) + 1",
+    "practiseFrom": "2565 ข้อ 4, 2552 ข้อ 4"
+   },
+   {
+    "rank": 5,
+    "title": "2-3-4 และ B-Tree",
+    "patterns": [
+     "T1",
+     "T2",
+     "B1",
+     "B2",
+     "B3",
+     "B4",
+     "B5"
+    ],
+    "stat": "เพิ่งเข้ามิดเทอมปี 2561 และ 2565",
+    "asks": [
+     "height น้อยสุด / มากสุดจากจำนวน item",
+     "insert, delete และค้นหาใน B-Tree ที่ t = 2"
+    ],
+    "caution": "ก่อนหน้านี้อยู่ในไฟนอล โจทย์ฝึกจึงอยู่ในชุดไฟนอลเก่า",
+    "practiseFrom": "2565 ข้อ 5, 6 และ 2561 ข้อ 6"
+   },
+   {
+    "rank": 6,
+    "title": "Sorting",
+    "patterns": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "stat": "เคยได้ 33–83% แต่ปี 2565 ไม่มีเลย",
+    "asks": [
+     "เรียงเลข 0 ถึง n³−1 ด้วย Radix ใน O(n)",
+     "merge 3 array เทียบน้อยสุด / มากสุดกี่ครั้ง",
+     "เขียน algorithm จาก partition (มีแค่ปี 2548–2553)"
+    ],
+    "caution": "มีโอกาสย้ายไปไฟนอล ดูกล่องขอบเขตในแท็บภาพรวม",
+    "practiseFrom": "2562 ข้อ 3, 5, 6 และ 2561 ข้อ 3, 4"
+   }
+  ],
+  "repeats": [
+   {
+    "from": "2552 ข้อ 5",
+    "to": "2561 ข้อ 5",
+    "what": "AVL ต้นเดียวกัน insert 14 แล้ว remove 15 แค่เปลี่ยนจากให้รูปเป็นให้ postorder",
+    "kind": "โจทย์เดิม"
+   },
+   {
+    "from": "มิด 50 ใน Hw02 ข้อ 1",
+    "to": "2560 ข้อ 1",
+    "what": "buildMaxHeap กับ removeMax ของ [4, 1, 3, 2, 16, 9, 10, 14, 8, 7]",
+    "kind": "โจทย์เดิม"
+   },
+   {
+    "from": "มิด 55 ใน Hw03 ข้อ 4",
+    "to": "2560 ข้อ 6",
+    "what": "ใช้ AVL เรียงข้อมูลใน O(n log n)",
+    "kind": "โจทย์เดิม"
+   },
+   {
+    "from": "ไฟนอล 2561 ข้อ 3",
+    "to": "2565 ข้อ 6",
+    "what": "B-Tree รูปทรงเดียวกัน ถามครบ 4 อย่างเหมือนกัน เปลี่ยนเลขเป็นตัวอักษร",
+    "kind": "เปลี่ยนตัวเลข"
+   },
+   {
+    "from": "ไฟนอล 2560 ข้อ 1",
+    "to": "2561 ข้อ 6",
+    "what": "2-3-4: ให้จำนวน item แล้วหา height น้อยสุด มากสุด และที่เป็นไปได้",
+    "kind": "เปลี่ยนตัวเลข"
+   },
+   {
+    "from": "2560 ข้อ 2",
+    "to": "2565 ข้อ 1",
+    "what": "index ที่ค่าน้อยสุดของ max-heap อยู่ได้",
+    "kind": "เปลี่ยนตัวเลข"
+   },
+   {
+    "from": "2561 ข้อ 3",
+    "to": "2562 ข้อ 3",
+    "what": "merge 3 array: เทียบน้อยสุดและมากสุด",
+    "kind": "เปลี่ยนตัวเลข"
+   },
+   {
+    "from": "2548 ข้อ 3",
+    "to": "2559 และ 2560 ข้อ 4",
+    "what": "เรียงเลขช่วง 0 ถึง nᵏ−1 ด้วย Radix",
+    "kind": "เปลี่ยนตัวเลข"
+   }
+  ],
+  "styleNote": "ข้อเขียน algorithm เคยได้ราว 34–51% ในปี 2548–2553 แล้วไม่ออกอีกเลยในชุดหลังจากนั้น",
+  "strictNote": "คำตอบที่ต้องครบถึงได้คะแนน: 2553 ข้อ 1, 2561 ข้อ 1ก, 2565 ข้อ 1ก ถ้าขาดไปค่าเดียวอาจได้ 0 ทั้งข้อ",
+  "timePlan": {
+   "title": "ถ้าเป็นแบบปี 2565 แบ่งเวลา 120 นาทีตามคะแนน"
+  },
+  "durationMin": 120
+ },
+ "final": {
+  "exams": [
+   {
+    "year": 2548,
+    "totalPoints": 450,
+    "complete": true
+   },
+   {
+    "year": 2552,
+    "totalPoints": 500,
+    "complete": true
+   },
+   {
+    "year": 2557,
+    "totalPoints": 450,
+    "complete": true
+   },
+   {
+    "year": 2558,
+    "totalPoints": 450,
+    "complete": true
+   },
+   {
+    "year": 2559,
+    "totalPoints": 450,
+    "complete": true
+   },
+   {
+    "year": 2560,
+    "totalPoints": 450,
+    "complete": true
+   },
+   {
+    "year": 2561,
+    "totalPoints": 500,
+    "complete": true
+   }
+  ],
+  "items": [
+   {
+    "pattern": "T2",
+    "year": 2548,
+    "no": "1",
+    "points": 20
+   },
+   {
+    "pattern": "T2",
+    "year": 2560,
+    "no": "2",
+    "points": 60
+   },
+   {
+    "pattern": "R1",
+    "year": 2548,
+    "no": "2",
+    "points": 30
+   },
+   {
+    "pattern": "R1",
+    "year": 2552,
+    "no": "1ก",
+    "points": 25
+   },
+   {
+    "pattern": "R1",
+    "year": 2552,
+    "no": "1ข",
+    "points": 10
+   },
+   {
+    "pattern": "R1",
+    "year": 2552,
+    "no": "1ค",
+    "points": 45
+   },
+   {
+    "pattern": "B2",
+    "year": 2548,
+    "no": "3ก",
+    "points": 40
+   },
+   {
+    "pattern": "B2",
+    "year": 2548,
+    "no": "3ข",
+    "points": 40
+   },
+   {
+    "pattern": "B2",
+    "year": 2552,
+    "no": "2ก",
+    "points": 40
+   },
+   {
+    "pattern": "B2",
+    "year": 2552,
+    "no": "2ข",
+    "points": 40
+   },
+   {
+    "pattern": "B2",
+    "year": 2558,
+    "no": "1ค",
+    "points": 40
+   },
+   {
+    "pattern": "B2",
+    "year": 2559,
+    "no": "3ก",
+    "points": 30
+   },
+   {
+    "pattern": "B2",
+    "year": 2559,
+    "no": "3ข",
+    "points": 20
+   },
+   {
+    "pattern": "B2",
+    "year": 2559,
+    "no": "3ค",
+    "points": 20
+   },
+   {
+    "pattern": "B2",
+    "year": 2560,
+    "no": "3ก",
+    "points": 40
+   },
+   {
+    "pattern": "B2",
+    "year": 2560,
+    "no": "3ข",
+    "points": 40
+   },
+   {
+    "pattern": "B2",
+    "year": 2561,
+    "no": "3ง",
+    "points": 20
+   },
+   {
+    "pattern": "X2",
+    "year": 2548,
+    "no": "4ก",
+    "points": 50
+   },
+   {
+    "pattern": "X2",
+    "year": 2552,
+    "no": "4ง",
+    "points": 15
+   },
+   {
+    "pattern": "X2",
+    "year": 2557,
+    "no": "5",
+    "points": 20
+   },
+   {
+    "pattern": "X2",
+    "year": 2558,
+    "no": "2ก",
+    "points": 20
+   },
+   {
+    "pattern": "X2",
+    "year": 2558,
+    "no": "2ข",
+    "points": 20
+   },
+   {
+    "pattern": "X2",
+    "year": 2558,
+    "no": "2ค",
+    "points": 45
+   },
+   {
+    "pattern": "X2",
+    "year": 2559,
+    "no": "4ข",
+    "points": 10
+   },
+   {
+    "pattern": "X1",
+    "year": 2548,
+    "no": "4ข",
+    "points": 20
+   },
+   {
+    "pattern": "X1",
+    "year": 2552,
+    "no": "4ก",
+    "points": 26
+   },
+   {
+    "pattern": "X1",
+    "year": 2552,
+    "no": "4ข",
+    "points": 26
+   },
+   {
+    "pattern": "X1",
+    "year": 2552,
+    "no": "4ค",
+    "points": 26
+   },
+   {
+    "pattern": "X1",
+    "year": 2557,
+    "no": "4ก",
+    "points": 20
+   },
+   {
+    "pattern": "X1",
+    "year": 2557,
+    "no": "4ข",
+    "points": 20
+   },
+   {
+    "pattern": "X1",
+    "year": 2558,
+    "no": "3",
+    "points": 40
+   },
+   {
+    "pattern": "X1",
+    "year": 2559,
+    "no": "4ก",
+    "points": 11
+   },
+   {
+    "pattern": "X1",
+    "year": 2559,
+    "no": "4ค",
+    "points": 11
+   },
+   {
+    "pattern": "X1",
+    "year": 2559,
+    "no": "4ง",
+    "points": 9
+   },
+   {
+    "pattern": "X1",
+    "year": 2560,
+    "no": "5ก",
+    "points": 15
+   },
+   {
+    "pattern": "X1",
+    "year": 2560,
+    "no": "5ข",
+    "points": 15
+   },
+   {
+    "pattern": "X1",
+    "year": 2560,
+    "no": "5ค",
+    "points": 15
+   },
+   {
+    "pattern": "X1",
+    "year": 2561,
+    "no": "5ก",
+    "points": 25
+   },
+   {
+    "pattern": "X1",
+    "year": 2561,
+    "no": "5ข",
+    "points": 25
+   },
+   {
+    "pattern": "X1",
+    "year": 2561,
+    "no": "5ค",
+    "points": 25
+   },
+   {
+    "pattern": "G2",
+    "year": 2548,
+    "no": "5ก",
+    "points": 36
+   },
+   {
+    "pattern": "G2",
+    "year": 2557,
+    "no": "6ก",
+    "points": 10
+   },
+   {
+    "pattern": "G2",
+    "year": 2557,
+    "no": "6ข",
+    "points": 10
+   },
+   {
+    "pattern": "G2",
+    "year": 2559,
+    "no": "5ค",
+    "points": 10
+   },
+   {
+    "pattern": "G2",
+    "year": 2560,
+    "no": "6ก",
+    "points": 6
+   },
+   {
+    "pattern": "G2",
+    "year": 2560,
+    "no": "6ง",
+    "points": 4
+   },
+   {
+    "pattern": "G2",
+    "year": 2561,
+    "no": "1ก1",
+    "points": 5
+   },
+   {
+    "pattern": "G2",
+    "year": 2561,
+    "no": "1ก2",
+    "points": 5
+   },
+   {
+    "pattern": "G1",
+    "year": 2548,
+    "no": "5ข",
+    "points": 54
+   },
+   {
+    "pattern": "G1",
+    "year": 2552,
+    "no": "5ก",
+    "points": 10
+   },
+   {
+    "pattern": "G1",
+    "year": 2552,
+    "no": "5ข",
+    "points": 15
+   },
+   {
+    "pattern": "G1",
+    "year": 2557,
+    "no": "6ค",
+    "points": 18
+   },
+   {
+    "pattern": "G1",
+    "year": 2557,
+    "no": "6ง",
+    "points": 24
+   },
+   {
+    "pattern": "G1",
+    "year": 2557,
+    "no": "6จ",
+    "points": 15
+   },
+   {
+    "pattern": "G1",
+    "year": 2559,
+    "no": "5ก",
+    "points": 10
+   },
+   {
+    "pattern": "G1",
+    "year": 2559,
+    "no": "5ข",
+    "points": 30
+   },
+   {
+    "pattern": "G1",
+    "year": 2559,
+    "no": "5ง",
+    "points": 36
+   },
+   {
+    "pattern": "G1",
+    "year": 2560,
+    "no": "6ข",
+    "points": 17
+   },
+   {
+    "pattern": "G1",
+    "year": 2560,
+    "no": "6ค",
+    "points": 18
+   },
+   {
+    "pattern": "G1",
+    "year": 2561,
+    "no": "1ข",
+    "points": 15
+   },
+   {
+    "pattern": "G1",
+    "year": 2561,
+    "no": "1ค",
+    "points": 15
+   },
+   {
+    "pattern": "G4",
+    "year": 2548,
+    "no": "5ค",
+    "points": 60
+   },
+   {
+    "pattern": "G4",
+    "year": 2552,
+    "no": "5ง",
+    "points": 30
+   },
+   {
+    "pattern": "G4",
+    "year": 2558,
+    "no": "5ค",
+    "points": 17
+   },
+   {
+    "pattern": "G4",
+    "year": 2561,
+    "no": "1จ",
+    "points": 10
+   },
+   {
+    "pattern": "G4",
+    "year": 2561,
+    "no": "1ฉ",
+    "points": 35
+   },
+   {
+    "pattern": "G5",
+    "year": 2548,
+    "no": "6",
+    "points": 100
+   },
+   {
+    "pattern": "G5",
+    "year": 2552,
+    "no": "6",
+    "points": 117
+   },
+   {
+    "pattern": "G5",
+    "year": 2558,
+    "no": "6",
+    "points": 125
+   },
+   {
+    "pattern": "G5",
+    "year": 2559,
+    "no": "7ก",
+    "points": 25
+   },
+   {
+    "pattern": "G5",
+    "year": 2559,
+    "no": "7ข",
+    "points": 20
+   },
+   {
+    "pattern": "G5",
+    "year": 2559,
+    "no": "7ค",
+    "points": 28
+   },
+   {
+    "pattern": "B1",
+    "year": 2552,
+    "no": "3",
+    "points": 65
+   },
+   {
+    "pattern": "B1",
+    "year": 2557,
+    "no": "1",
+    "points": 60
+   },
+   {
+    "pattern": "B1",
+    "year": 2557,
+    "no": "2",
+    "points": 60
+   },
+   {
+    "pattern": "B1",
+    "year": 2558,
+    "no": "1ก",
+    "points": 20
+   },
+   {
+    "pattern": "B1",
+    "year": 2559,
+    "no": "1",
+    "points": 40
+   },
+   {
+    "pattern": "B1",
+    "year": 2559,
+    "no": "2",
+    "points": 45
+   },
+   {
+    "pattern": "B1",
+    "year": 2561,
+    "no": "2ก",
+    "points": 20
+   },
+   {
+    "pattern": "B1",
+    "year": 2561,
+    "no": "2ข",
+    "points": 20
+   },
+   {
+    "pattern": "G3",
+    "year": 2552,
+    "no": "5ค",
+    "points": 10
+   },
+   {
+    "pattern": "G3",
+    "year": 2557,
+    "no": "6ฉ",
+    "points": 15
+   },
+   {
+    "pattern": "G3",
+    "year": 2558,
+    "no": "5ข",
+    "points": 10
+   },
+   {
+    "pattern": "G3",
+    "year": 2559,
+    "no": "6",
+    "points": 60
+   },
+   {
+    "pattern": "G3",
+    "year": 2561,
+    "no": "1ง",
+    "points": 10
+   },
+   {
+    "pattern": "B5",
+    "year": 2557,
+    "no": "3",
+    "points": 60
+   },
+   {
+    "pattern": "G6",
+    "year": 2557,
+    "no": "7",
+    "points": 75
+   },
+   {
+    "pattern": "G6",
+    "year": 2558,
+    "no": "4ก",
+    "points": 30
+   },
+   {
+    "pattern": "G6",
+    "year": 2558,
+    "no": "4ข",
+    "points": 10
+   },
+   {
+    "pattern": "G6",
+    "year": 2560,
+    "no": "7ก",
+    "points": 76
+   },
+   {
+    "pattern": "G6",
+    "year": 2560,
+    "no": "7ข",
+    "points": 14
+   },
+   {
+    "pattern": "G6",
+    "year": 2561,
+    "no": "6ก",
+    "points": 116
+   },
+   {
+    "pattern": "G6",
+    "year": 2561,
+    "no": "6ข",
+    "points": 14
+   },
+   {
+    "pattern": "G7",
+    "year": 2557,
+    "no": "8",
+    "points": 43
+   },
+   {
+    "pattern": "G7",
+    "year": 2558,
+    "no": "5ก",
+    "points": 43
+   },
+   {
+    "pattern": "G7",
+    "year": 2559,
+    "no": "8",
+    "points": 35
+   },
+   {
+    "pattern": "G7",
+    "year": 2560,
+    "no": "8",
+    "points": 35
+   },
+   {
+    "pattern": "G7",
+    "year": 2561,
+    "no": "1ช",
+    "points": 25
+   },
+   {
+    "pattern": "B3",
+    "year": 2558,
+    "no": "1ข",
+    "points": 30
+   },
+   {
+    "pattern": "B3",
+    "year": 2561,
+    "no": "3ค",
+    "points": 30
+   },
+   {
+    "pattern": "T1",
+    "year": 2560,
+    "no": "1ก",
+    "points": 30
+   },
+   {
+    "pattern": "T1",
+    "year": 2560,
+    "no": "1ข",
+    "points": 30
+   },
+   {
+    "pattern": "T1",
+    "year": 2560,
+    "no": "1ค",
+    "points": 10
+   },
+   {
+    "pattern": "X3",
+    "year": 2560,
+    "no": "4",
+    "points": 25
+   },
+   {
+    "pattern": "X3",
+    "year": 2561,
+    "no": "4ก",
+    "points": 30
+   },
+   {
+    "pattern": "X3",
+    "year": 2561,
+    "no": "4ข",
+    "points": 5
+   },
+   {
+    "pattern": "B4",
+    "year": 2561,
+    "no": "3ก",
+    "points": 30
+   },
+   {
+    "pattern": "B4",
+    "year": 2561,
+    "no": "3ข",
+    "points": 20
+   }
+  ],
+  "headline": "Dijkstra หรือ Prim ออกทุกชุด เฉลี่ย 23% ของคะแนน",
+  "lead": "นับจากไฟนอลที่มีครบ 7 ชุด ปี 2548 ถึง 2561 รวม 3,250 คะแนน แต่ละชุดเต็ม 450 หรือ 500 คะแนน ทำ 3 ชั่วโมง เปิดเอกสารและใช้เครื่องคำนวณได้",
+  "figures": [
+   {
+    "value": "≈ 48%",
+    "label": "ของคะแนนเป็น Graph และไม่มีการบ้าน Graph ให้ฝึกเลย"
+   },
+   {
+    "value": "7 จาก 7",
+    "label": "ชุดที่ให้ไล่ probing แล้วหา average probe length"
+   },
+   {
+    "value": "5 ปีติด",
+    "label": "ที่ Bellman-Ford ออก ตั้งแต่ 2557 ถึง 2561"
+   }
+  ],
+  "practice": [
+   {
+    "rank": 1,
+    "title": "Dijkstra / Prim เติมตาราง",
+    "patterns": [
+     "G5",
+     "G6"
+    ],
+    "asks": [
+     "เติม S, d, pred และ priority queue ทุกรอบ",
+     "ปี 2557 พลิกเป็นหาช่วง x, y, z จาก MST ที่ให้มา"
+    ],
+    "caution": "Q เก็บเป็น heap ใน array ลำดับในช่อง Q จึงต้องตรงกับ heap จริง ข้อวาด MST ตรวจเมื่อตารางถูก",
+    "practiseFrom": "2561 ข้อ 6, 2560 ข้อ 7, 2558 ข้อ 6"
+   },
+   {
+    "rank": 2,
+    "title": "ไล่ probing + average probe length",
+    "patterns": [
+     "X1"
+    ],
+    "asks": [
+     "linear, quadratic, double hashing ชุด key เดียวกัน",
+     "step size ส่วนใหญ่เป็นแบบ q − (k mod q)"
+    ],
+    "caution": "probe แรกนับเป็น 1 และ step size ต้องไม่เป็น 0",
+    "practiseFrom": "2561 ข้อ 5, 2560 ข้อ 5, 2559 ข้อ 4"
+   },
+   {
+    "rank": 3,
+    "title": "Hash แบบให้เหตุผลหรือย้อนกลับ",
+    "patterns": [
+     "X2",
+     "X3"
+    ],
+    "asks": [
+     "ให้ table มาแล้วหาลำดับ insert",
+     "หา probe length ในเทอมของ m",
+     "ออกแบบ table ตามเงื่อนไข"
+    ],
+    "caution": "ปี 2561 ข้อ 4 ได้เต็มหรือ 0 เท่านั้น",
+    "practiseFrom": "2561 ข้อ 4, 2560 ข้อ 4, 2558 ข้อ 2"
+   },
+   {
+    "rank": 4,
+    "title": "Bellman-Ford",
+    "patterns": [
+     "G7"
+    ],
+    "stat": "ออก 5 ชุดล่าสุดติดกัน เฉลี่ย 8% ใน 5 ชุดนั้น",
+    "asks": [
+     "เติมตาราง d, pred ทีละรอบ แล้ววาด shortest path",
+     "ปี 2560 ถามว่าใช้กับกราฟนี้ได้หรือไม่"
+    ],
+    "caution": "undirected ที่มี edge ติดลบเท่ากับมี negative cycle",
+    "practiseFrom": "2561 ข้อ 1ช, 2560 ข้อ 8"
+   },
+   {
+    "rank": 5,
+    "title": "BFS / DFS และ connected",
+    "patterns": [
+     "G1",
+     "G2"
+    ],
+    "asks": [
+     "เติม pred, d, f ตามลำดับใน adjacency list",
+     "ปี 2559 ให้ log ของ DFS มาแล้วย้อนหากราฟ"
+    ],
+    "caution": "visit ทั้งหมดของ G แปลว่าต้องเริ่มใหม่จาก vertex ที่ยังไม่ถึงด้วย",
+    "practiseFrom": "2561 ข้อ 1, 2560 ข้อ 6, 2559 ข้อ 5"
+   },
+   {
+    "rank": 6,
+    "title": "Topological sort และ SCC",
+    "patterns": [
+     "G3",
+     "G4"
+    ],
+    "asks": [
+     "หา topological sort ที่เป็นไปได้ทั้งหมด",
+     "reduced graph เหมือนกราฟเดิมหรือไม่"
+    ],
+    "caution": "ถ้ากราฟมี cycle ให้ตอบว่าทำไม่ได้พร้อมเหตุผล",
+    "practiseFrom": "2561 ข้อ 1, 2559 ข้อ 6, 2558 ข้อ 5"
+   }
+  ],
+  "repeats": [
+   {
+    "from": "2552 ข้อ 2",
+    "to": "2560 ข้อ 3",
+    "what": "B-Tree ต้นเดียวกัน delete L แล้ว delete U คะแนนเท่าเดิม 40 + 40",
+    "kind": "โจทย์เดิม"
+   },
+   {
+    "from": "2552 ข้อ 3",
+    "to": "2559 ข้อ 1",
+    "what": "จำนวน key สูงสุดของ B-Tree ในเทอมของ h และ t (อยู่ใน Hw05 ข้อ 1 ด้วย)",
+    "kind": "โจทย์เดิม"
+   },
+   {
+    "from": "2548 ข้อ 1",
+    "to": "2560 ข้อ 2",
+    "what": "2-3-4 รูปทรงเดียวกัน delete ตำแหน่งเดิม เปลี่ยนเลขเป็นตัวอักษร",
+    "kind": "เปลี่ยนตัวเลข"
+   },
+   {
+    "from": "2548 ข้อ 6",
+    "to": "2560 ข้อ 8",
+    "what": "กราฟรูปเดิม เปลี่ยน edge C–D จาก 1 เป็น −1 แล้วถาม Bellman-Ford แทน Dijkstra",
+    "kind": "พลิกคำถาม"
+   },
+   {
+    "from": "2557 ข้อ 1",
+    "to": "2558 ข้อ 1ก และ 2559 ข้อ 2",
+    "what": "หา minimum degree จากรูป B-Tree",
+    "kind": "เปลี่ยนตัวเลข"
+   },
+   {
+    "from": "2560 ข้อ 4",
+    "to": "2561 ข้อ 4",
+    "what": "ให้ hash table ที่เต็มแล้ว ย้อนหา probe length หรือลำดับ insert",
+    "kind": "พลิกคำถาม"
+   },
+   {
+    "from": "2560 ข้อ 7",
+    "to": "2561 ข้อ 6",
+    "what": "Prim 6 vertex เติมตารางพร้อม Q แล้ววาด MST",
+    "kind": "เปลี่ยนตัวเลข"
+   }
+  ],
+  "styleNote": "เกินครึ่งของคะแนนทุกชุดเป็นการไล่ขั้นตอน ข้อเขียน algorithm มีแค่ปี 2557",
+  "strictNote": "คำตอบที่ต้องครบถึงได้คะแนน: 2557 ข้อ 1 และ 6จ, 2561 ข้อ 4ก บางข้อตรวจต่อเมื่อข้อก่อนหน้าถูก: 2560 ข้อ 1ค, 7ข และ 2561 ข้อ 4ข, 6ข",
+  "timePlan": {
+   "title": "ถ้าเป็นแบบปี 2561 แบ่งเวลา 180 นาทีตามคะแนน"
+  },
+  "durationMin": 180
+ }
+}
