@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import { progressActions } from "@/components/lesson/useProgress";
 import { TreeViz234 } from "@/components/player/TreeViz234";
 import { build, nodes } from "@/lib/algorithms/tree234";
@@ -135,8 +135,15 @@ function NhQ({ q, report }: { q: ExamNh; report: Report }) {
   );
 }
 
-export function T234QuestionView({ q, onAnswered }: { q: Question; onAnswered?: () => void }) {
-  const report: Report = (ok, finished = true) => { progressActions.record(q.id, q.skill, ok); if (finished) onAnswered?.(); };
+/** onResult ได้ ok = ไม่เคยตอบผิดในข้อนี้ ส่งทันทีที่พลาดครั้งแรก ด่านจะได้ขึ้นปุ่มไปต่อ */
+export function T234QuestionView({ q, onAnswered, onResult }: { q: Question; onAnswered?: () => void; onResult?: (ok: boolean) => void }) {
+  const failed = useRef(false);
+  const report: Report = (ok, finished = true) => {
+    progressActions.record(q.id, q.skill, ok);
+    if (!ok) failed.current = true;
+    if (finished) onAnswered?.();
+    if (finished || !ok) onResult?.(!failed.current);
+  };
   switch (q.kind) {
     case "is-valid": case "split-key": case "which-op": case "spot-error": case "exam-count": return <ChoiceQ key={q.id} q={q} report={report} />;
     case "do-it": return <DoItQ key={q.id} q={q} report={report} />;

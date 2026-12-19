@@ -25,6 +25,10 @@ export interface Topic {
 const s = (prefix: string, rows: [string, string][]): Section[] =>
   rows.map(([no, title]) => ({ id: `${prefix}-${no.replaceAll(".", "-")}`, no, title }));
 
+/** บทที่ออกมิดเทอม ที่เหลือออกไฟนอล แบ่งตามข้อสอบปีล่าสุด (มิดเทอม 2/2565 ออก Heap, AVL, 2-3-4, B-Tree และ Sorting ออกมิดเทอมทุกปี)
+ * เจ้าของโปรเจกต์ให้ยึดปีล่าสุด 20 ธ.ค. 2569 ถ้าอาจารย์ประกาศขอบเขตต่างไปให้แก้ตรงนี้ */
+export const MIDTERM_TOPICS: TopicId[] = ["heap", "sorting", "avl", "tree-234", "btree"];
+
 export const topics: Topic[] = [
   {
     id: "heap", order: 1, title: "Heaps & Priority Queues", titleTh: "ฮีป",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import { AvlViz } from "@/components/player/AvlViz";
 import { progressActions } from "@/components/lesson/useProgress";
 import { check, checkPart, type BfOf, type BuildTable, type DoIt, type ExamFill, type ExamMin, type ExamResult, type FindCase, type OrderLines, type Question, type Result, type SpotError } from "@/lib/quiz/avlQuiz";
@@ -182,8 +182,15 @@ function MinQ({ q, report }: { q: ExamMin; report: Report }) {
   );
 }
 
-export function AvlQuestionView({ q, onAnswered }: { q: Question; onAnswered?: () => void }) {
-  const report: Report = (ok, finished = true) => { progressActions.record(q.id, q.skill, ok); if (finished) onAnswered?.(); };
+/** onResult ได้ ok = ไม่เคยตอบผิดในข้อนี้ ส่งทันทีที่พลาดครั้งแรก ด่านจะได้ขึ้นปุ่มไปต่อ */
+export function AvlQuestionView({ q, onAnswered, onResult }: { q: Question; onAnswered?: () => void; onResult?: (ok: boolean) => void }) {
+  const failed = useRef(false);
+  const report: Report = (ok, finished = true) => {
+    progressActions.record(q.id, q.skill, ok);
+    if (!ok) failed.current = true;
+    if (finished) onAnswered?.();
+    if (finished || !ok) onResult?.(!failed.current);
+  };
   switch (q.kind) {
     case "bf-of": return <BfOfQ key={q.id} q={q} report={report} />;
     case "find-case": return <FindCaseQ key={q.id} q={q} report={report} />;

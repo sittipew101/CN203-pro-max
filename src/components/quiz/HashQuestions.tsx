@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { progressActions } from "@/components/lesson/useProgress";
 import { HashOpenViz } from "@/components/player/HashViz";
 import { check, checkPart, METHOD_LABEL, type BuildTable, type Choice, type DoIt, type ExamNum, type OrderLines, type Question, type Result, type Shown } from "@/lib/quiz/hashQuiz";
@@ -115,8 +115,15 @@ function NumQ({ q, report }: { q: ExamNum; report: Report }) {
   );
 }
 
-export function HashQuestionView({ q, onAnswered }: { q: Question; onAnswered?: () => void }) {
-  const report: Report = (ok, finished = true) => { progressActions.record(q.id, q.skill, ok); if (finished) onAnswered?.(); };
+/** onResult ได้ ok = ไม่เคยตอบผิดในข้อนี้ ส่งทันทีที่พลาดครั้งแรก ด่านจะได้ขึ้นปุ่มไปต่อ */
+export function HashQuestionView({ q, onAnswered, onResult }: { q: Question; onAnswered?: () => void; onResult?: (ok: boolean) => void }) {
+  const failed = useRef(false);
+  const report: Report = (ok, finished = true) => {
+    progressActions.record(q.id, q.skill, ok);
+    if (!ok) failed.current = true;
+    if (finished) onAnswered?.();
+    if (finished || !ok) onResult?.(!failed.current);
+  };
   switch (q.kind) {
     case "index": case "next-cell": case "cluster": case "exam-formula": return <ChoiceQ key={q.id} q={q} report={report} />;
     case "do-it": return <DoItQ key={q.id} q={q} report={report} />;

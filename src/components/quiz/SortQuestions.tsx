@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { progressActions } from "@/components/lesson/useProgress";
 import { SortRow } from "@/components/player/SortViz";
 import { check, checkPart, type Choice, type DoIt, type OrderLines, type Question, type Result, type Shown } from "@/lib/quiz/sortQuiz";
@@ -71,8 +71,15 @@ function OrderQ({ q, report }: { q: OrderLines; report: Report }) {
   );
 }
 
-export function SortQuestionView({ q, onAnswered }: { q: Question; onAnswered?: () => void }) {
-  const report: Report = (ok, finished = true) => { progressActions.record(q.id, q.skill, ok); if (finished) onAnswered?.(); };
+/** onResult ได้ ok = ไม่เคยตอบผิดในข้อนี้ ส่งทันทีที่พลาดครั้งแรก ด่านจะได้ขึ้นปุ่มไปต่อ */
+export function SortQuestionView({ q, onAnswered, onResult }: { q: Question; onAnswered?: () => void; onResult?: (ok: boolean) => void }) {
+  const failed = useRef(false);
+  const report: Report = (ok, finished = true) => {
+    progressActions.record(q.id, q.skill, ok);
+    if (!ok) failed.current = true;
+    if (finished) onAnswered?.();
+    if (finished || !ok) onResult?.(!failed.current);
+  };
   if (q.kind === "order-lines") return <OrderQ key={q.id} q={q} report={report} />;
   if ("parts" in q) return <DoItQ key={q.id} q={q} report={report} />;
   return <ChoiceQ key={q.id} q={q} report={report} />;

@@ -8,7 +8,7 @@ import type { StageSpec } from "@/lib/quiz/session";
 import { loadSession, saveSession, type Session } from "@/lib/quiz/stored";
 import { FlashDeck } from "./FlashDeck";
 
-/** ค่าตั้งของควิซแบบด่านแต่ละบท (ตอนนี้ใช้กับ Heap บทเดียว) */
+/** ค่าตั้งของควิซแบบด่านแต่ละบท (Heap ใน HeapStageQuiz บทอื่นใน TopicStageQuiz) */
 export interface StageConfig {
   storageKey: string;
   exitHref: string;
