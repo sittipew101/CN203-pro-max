@@ -236,8 +236,10 @@ export function bucketSort(items: Item[], k: number): SortStep[] {
   A.forEach((a) => queue[a.k].push(a));
   for (let j = 0; j < k; j++) {
     if (!queue[j].length) continue;
+    const from = out.length;
     while (queue[j].length) { out.push(queue[j].shift()!); B[j].shift(); }
-    R.push("bucketSort", 5, 0, show({}, j), { j, n, k }, [j], `ดึงทุกตัวจาก B[${j}] ใส่ A ต่อจากเดิม`);
+    // focus = ช่องของ A ที่เพิ่งได้ค่า ไม่ใช่เลข bucket
+    R.push("bucketSort", 5, 0, show({}, j), { j, n, k }, out.slice(from).map((_, d) => from + d), `ดึงทุกตัวจาก B[${j}] ใส่ A ต่อจากเดิม`);
   }
   return R.steps;
 }

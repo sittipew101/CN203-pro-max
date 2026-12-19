@@ -159,3 +159,13 @@ describe("ความสม่ำเสมอของ step และขอบ�
     }
   });
 });
+
+describe("bucket sort: ไฮไลต์ตอนดึงออกจาก bucket", () => {
+  it("focus ของบรรทัด 5 คือช่องของ A ที่เพิ่งได้ค่า และเรียงต่อกันจาก 0", () => {
+    const steps = bucketSort([{ k: 3, t: "a" }, { k: 0, t: "b" }, { k: 3, t: "c" }, { k: 1, t: "d" }] satisfies Item[], 4);
+    const drains = steps.filter((s) => s.line === 5);
+    const all = drains.flatMap((s) => s.focus as number[]);
+    expect(all).toEqual([0, 1, 2, 3]);
+    expect(drains.map((s) => (s.focus as number[]).length)).toEqual([1, 1, 2]);
+  });
+});
