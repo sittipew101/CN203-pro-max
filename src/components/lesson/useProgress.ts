@@ -14,6 +14,8 @@ const get = () => (store ??= createProgress(window.localStorage, sectionIds));
 const bump = () => { version++; subs.forEach((f) => f()); };
 
 export const progressActions = {
+  /** เรียกหลัง progress.merge จากฐานข้อมูล ให้ UI อ่านใหม่ */
+  refresh() { bump(); },
   markDone(id: string) { get().markDone(id); bump(); },
   /** id ของโจทย์ซ้ำข้ามบทได้ (card:c-def, do-it:123) จึงใส่ชื่อบทนำหน้า ยกเว้น heap ที่ใช้ id เดิมอยู่แล้ว */
   record(qid: string, skill: string, ok: boolean) { get().record(skill.startsWith("heap-") ? qid : `${skill.split("-")[0]}/${qid}`, skill, ok); bump(); },

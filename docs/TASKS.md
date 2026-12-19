@@ -24,9 +24,9 @@
 
 ## เฟส 2 บัญชีและขึ้นเว็บจริง
 - [ ] เจ้าของโปรเจกต์สร้างบัญชี Supabase, Vercel และ Google OAuth เอง
-- [ ] รัน migration แล้วล็อกอินด้วย Google
-- [ ] ย้ายความคืบหน้าจาก localStorage ขึ้นฐานข้อมูล
-- [ ] หน้า admin และหน้าเห็นความคืบหน้าเพื่อน
+- [ ] รัน migration แล้วล็อกอินด้วย Google (ขั้นตอนใน `docs/DEPLOY.md`)
+- [x] โค้ดฝั่งเว็บ: Supabase client, ปุ่ม Google login (ขึ้น "ยังไม่เปิดใช้งาน" ถ้าไม่มีค่า env), รวมความคืบหน้าจาก localStorage (`src/lib/sync.ts`) ยังไม่ทดสอบกับ Supabase จริง
+- [x] หน้า `/admin` และ `/friends` (ตรรกะมีเทสต์, หน้าจอยังไม่ทดสอบกับ Supabase จริง)
 - [ ] ไฟล์ดาวน์โหลดแบบ private
 - [ ] ให้เพื่อน 2-3 คนลอง
 

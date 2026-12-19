@@ -7,7 +7,7 @@ export interface StorageLike {
 
 const KEY = "cn203-progress-v1";
 
-interface Data {
+export interface Data {
   done: string[];
   answers: Record<string, { skill: string; ok: boolean }>;
 }
@@ -20,6 +20,9 @@ export interface Progress {
   /** prefix = คำนำหน้าชื่อทักษะของบทนั้น (เช่น "avl") ถ้าไม่ใส่คือทุกบท */
   accuracy(prefix?: string): Record<string, { right: number; total: number }>;
   weakest(n: number, prefix?: string): string[];
+  snapshot(): Data;
+  /** รวมข้อมูลจากฐานข้อมูล: เอาทั้งสองฝั่ง ถ้า questionId ซ้ำใช้ของในเครื่อง */
+  merge(remote: Data): void;
 }
 
 export function createProgress(storage: StorageLike | undefined, validIds: string[]): Progress {
@@ -49,6 +52,12 @@ export function createProgress(storage: StorageLike | undefined, validIds: strin
     record(qid, skill, ok) {
       if (qid in memory.answers) return;
       memory = { ...memory, answers: { ...memory.answers, [qid]: { skill, ok } } };
+      save();
+    },
+    snapshot: () => ({ done: [...memory.done], answers: { ...memory.answers } }),
+    merge(r) {
+      const done = [...new Set([...memory.done, ...r.done.filter((x) => valid.has(x))])];
+      memory = { done, answers: { ...r.answers, ...memory.answers } };
       save();
     },
     accuracy(prefix) {

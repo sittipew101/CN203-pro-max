@@ -62,4 +62,19 @@ describe("สิทธิ์การเข้าถึงข้อมูล", (
     await expect(as(null, "select * from profiles")).rejects.toThrow(/permission denied/);
     await expect(as(null, "select * from friend_progress()")).rejects.toThrow(/permission denied/);
   });
+  it("แก้หรือลบผลควิซของตัวเองไม่ได้ (กันแก้คะแนนย้อนหลัง)", async () => {
+    await expect(as(A, "update quiz_attempts set is_correct = true")).rejects.toThrow(/permission denied/);
+    await expect(as(A, "delete from quiz_attempts")).rejects.toThrow(/permission denied/);
+  });
+  it("นักเรียนเห็นแถว profile ของตัวเองแถวเดียว (หน้า admin ใช้เช็ค role จากแถวนี้)", async () => {
+    expect(await as(B, "select role from profiles")).toEqual([{ role: "student" }]);
+    expect(await as(ADMIN, "select role from profiles where id = auth.uid()")).toEqual([{ role: "admin" }]);
+  });
+  it("friend_progress ไม่มีคอลัมน์อีเมลหรือคะแนน", async () => {
+    const [row] = await as(B, "select * from friend_progress() limit 1");
+    expect(Object.keys(row).sort()).toEqual(["completed_sections", "display_name", "user_id"]);
+  });
+  it("ส่ง section ซ้ำไม่ได้ (migrate ซ้ำต้องไม่พัง ฝั่งโค้ดส่งเฉพาะที่ยังไม่มี)", async () => {
+    await expect(as(A, `insert into section_progress (section_id) values ('heap-1-1')`)).rejects.toThrow(/duplicate key/);
+  });
 });

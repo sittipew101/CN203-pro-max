@@ -15,6 +15,7 @@
     "@fontsource-variable/anuphan": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/kanit": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1",
     "katex": "^0.19.1",
     "next": "16.5.3",
     "react": "19.3.1",

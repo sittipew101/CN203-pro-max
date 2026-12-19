@@ -1,0 +1,63 @@
+# ขึ้นเว็บจริง (ขั้นตอนที่เจ้าของโปรเจกต์ต้องทำเอง)
+
+เขียนสำหรับคนที่ไม่เคยทำมาก่อน ทำตามลำดับ แต่ละข้อใช้เวลาไม่เกินสิบนาที ก่อนเริ่มเว็บใช้งานได้ปกติอยู่แล้วด้วย localStorage ขั้นตอนนี้แค่เพิ่มบัญชี Google และเก็บความคืบหน้าบนเซิร์ฟเวอร์
+
+## สถานะของโค้ด
+| ส่วน | ทดสอบแล้วอย่างไร |
+|---|---|
+| ตารางและสิทธิ์ (`supabase/migrations/0001_init.sql`) | ทดสอบกับ PGlite ใน `tests/rls.test.ts` ยังไม่เคยรันบน Supabase จริง |
+| ตรรกะรวมความคืบหน้า และสรุปให้ admin (`src/lib/sync.ts`) | มีเทสต์ใน `tests/sync.test.ts` |
+| ปุ่ม Google login, ซิงก์, หน้า `/friends`, หน้า `/admin` | **ยังไม่เคยทดสอบกับ Supabase จริง** เขียนตามเอกสารของ `@supabase/supabase-js` ถ้ามีอะไรพัง ให้เปิด console ของเบราว์เซอร์แล้วส่งข้อความ error มา |
+
+ถ้าไม่มีค่าใน `.env.local` ปุ่มเข้าสู่ระบบจะเทา และขึ้นว่า "ยังไม่เปิดใช้งาน"
+
+## 1. สร้างโปรเจกต์ Supabase
+1. เข้า supabase.com สมัครแล้วกด New project ตั้งชื่ออะไรก็ได้ เลือก region ใกล้ไทย (Singapore)
+2. จดรหัสผ่านฐานข้อมูลไว้ที่ที่ปลอดภัย (เว็บนี้ไม่ได้ใช้ แต่ Supabase บังคับให้ตั้ง)
+3. รอจนโปรเจกต์พร้อม แล้วไปที่ Project Settings > API Keys คัดลอก Project URL กับ publishable key
+
+## 2. ใส่ค่าในเครื่อง
+1. คัดลอก `.env.example` เป็น `.env.local`
+2. ใส่ `NEXT_PUBLIC_SUPABASE_URL` และ `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+3. ใช้เฉพาะ publishable key ห้ามเอา secret key หรือ service role key มาใส่ในไฟล์นี้ เพราะค่าที่ขึ้นต้น `NEXT_PUBLIC_` จะไปอยู่ในเบราว์เซอร์ของทุกคน
+4. รีสตาร์ท `npm run dev`
+
+## 3. รัน migration
+1. ใน Supabase ไปที่ SQL Editor > New query
+2. เปิดไฟล์ `supabase/migrations/0001_init.sql` คัดลอกทั้งไฟล์ไปวาง กด Run
+3. ไปที่ Table Editor ต้องเห็นตาราง `profiles`, `section_progress`, `quiz_attempts` และขึ้นว่ามี RLS เปิดอยู่ทั้งสามตาราง
+4. รันไฟล์นี้ครั้งเดียว ถ้ารันซ้ำจะ error ว่ามีตารางอยู่แล้ว ซึ่งไม่เป็นอันตราย
+
+## 4. เปิด Google login
+1. ไป console.cloud.google.com สร้างโปรเจกต์ใหม่ แล้วไป APIs & Services > OAuth consent screen ตั้งเป็น External ใส่ชื่อแอปกับอีเมลของคุณ
+2. ไป Credentials > Create credentials > OAuth client ID ชนิด Web application
+3. ช่อง Authorized redirect URIs ใส่ `https://<project-ref>.supabase.co/auth/v1/callback` (ดู project-ref จาก Project URL ของ Supabase)
+4. กด Create จะได้ Client ID กับ Client secret
+5. กลับ Supabase ไปที่ Authentication > Sign In / Providers > Google เปิดสวิตช์ แล้ววางสองค่านั้น กด Save
+6. ไปที่ Authentication > URL Configuration ใส่ Site URL เป็น `http://localhost:3000` ตอนทดสอบ และเพิ่ม `http://localhost:3000/login` ใน Redirect URLs
+7. ระหว่างที่แอปยังเป็นโหมด Testing ของ Google ให้เพิ่มอีเมลของคุณกับเพื่อนในรายการ Test users ไม่งั้นล็อกอินไม่ได้
+
+## 5. ตั้งตัวเองเป็น admin
+1. เปิดเว็บ ไปหน้า `/login` กดเข้าสู่ระบบด้วย Google หนึ่งครั้ง
+2. ใน Supabase ไปที่ Authentication > Users คัดลอก User UID ของคุณ
+3. ใน SQL Editor รัน
+   ```sql
+   update public.profiles set role = 'admin' where id = '<วาง User UID ตรงนี้>';
+   ```
+4. เปิด `/admin` ต้องเห็นตารางทุกคน ถ้าขึ้น "ไม่ใช่ admin" แปลว่า UID ผิด
+
+## 6. ลองให้ครบก่อนชวนเพื่อน
+- กด "ซิงก์ความคืบหน้า" ที่หน้า `/login` แล้วเช็คใน Table Editor ว่า `section_progress` มีแถวของคุณ
+- ล็อกอินด้วยบัญชีที่สอง (เพื่อน) เปิด `/friends` ต้องเห็นแค่ชื่อกับจำนวนหัวข้อ
+- เปิด `/admin` ด้วยบัญชีเพื่อน ต้องขึ้น "ไม่ใช่ admin"
+
+## 7. ขึ้น Vercel
+1. สมัคร vercel.com ด้วยบัญชี GitHub แล้ว Import repo นี้ (repo ชื่อ `CN230-pro-max` ตามที่สร้างไว้)
+2. ใน Environment Variables ใส่สองค่าเดิมจากข้อ 2
+3. หลัง deploy ได้โดเมนแล้ว กลับไปแก้ Supabase Authentication > URL Configuration: Site URL เป็นโดเมนจริง และเพิ่ม `https://<โดเมน>/login` ใน Redirect URLs
+4. ที่ Google Cloud ไม่ต้องแก้ เพราะ redirect URI ชี้ไป Supabase ไม่ใช่โดเมนเว็บ
+
+## ที่ยังไม่ได้ทำ
+- ไฟล์ดาวน์โหลดแบบ private (ปุ่มดาวน์โหลดการบ้านและข้อสอบยังปิดอยู่)
+- ปุ่มซ่อนความคืบหน้าจากเพื่อน (`share_progress` มีในฐานข้อมูลและกรองใน `friend_progress()` แล้ว แต่ยังไม่มีปุ่มในหน้าเว็บ)
+- ปุ่มตั้งชื่อที่แสดง (`display_name` ใช้ชื่อจาก Google)
