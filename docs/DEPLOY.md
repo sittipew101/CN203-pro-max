@@ -33,6 +33,8 @@
 ## 3.1 รูปโปรไฟล์
 รัน `supabase/migrations/0002_avatars.sql` ใน SQL Editor ด้วย (สร้าง bucket `avatars` ขนาดไม่เกิน 256 KB ต่อรูป ใครก็ดูรูปได้ แต่เขียนได้เฉพาะโฟลเดอร์ของตัวเอง) ปุ่มเปลี่ยนรูปที่ `/profile` ยังไม่เคยทดสอบกับ Supabase จริง
 
+แล้วรัน `supabase/migrations/0003_names_delete.sql` ต่อ (ชื่อในเว็บให้ผู้ใช้ตั้งเอง 1-20 ตัวอักษร ไม่ใช้ชื่อ Google, ฟังก์ชันลบบัญชีตัวเอง, สิทธิ์ลบรูปของตัวเอง) ถ้ามีคนเคยเข้าแล้ว ทุกคนจะถูกถามชื่อใหม่หนึ่งครั้ง การลบแถวใน `auth.users` ผ่านฟังก์ชันนี้ยังไม่เคยทดสอบกับ Supabase จริง
+
 ## 4. เปิด Google login
 1. ไป console.cloud.google.com สร้างโปรเจกต์ใหม่ แล้วไป APIs & Services > OAuth consent screen ตั้งเป็น External ใส่ชื่อแอปกับอีเมลของคุณ
 2. ไป Credentials > Create credentials > OAuth client ID ชนิด Web application

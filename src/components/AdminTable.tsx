@@ -2,52 +2,50 @@
 
 import { useEffect, useState } from "react";
 import { topics } from "@/content/topics";
-import { useSession } from "@/components/AuthPanel";
-import { supabaseEnabled } from "@/lib/supabase";
+import { useAccount } from "@/components/account/useAccount";
+import { skillName } from "@/lib/quiz/skillLabels";
 import { summarizeStudents, type StudentRow } from "@/lib/sync";
 
 const total = topics.reduce((n, t) => n + t.sections.length, 0);
 
+/** ตารางผู้ดูแล (ภาพ 11) RLS ให้ admin เห็นทุกแถว คนอื่นไม่ได้โหลดอะไรเลย */
 export function AdminTable() {
-  const { db, session } = useSession();
+  const { db, profile } = useAccount();
+  const admin = profile?.role === "admin";
   const [rows, setRows] = useState<StudentRow[] | null>(null);
-  const [state, setState] = useState<"loading" | "denied" | "error" | "ok">("loading");
+  const [error, setError] = useState(false);
   useEffect(() => {
-    if (!db || !session) return;
-    (async () => {
-      // RLS ให้ admin เท่านั้นที่เห็นของคนอื่น คนทั่วไปจะได้แถวของตัวเองแถวเดียว จึงเช็ค role ตรง ๆ
-      const me = await db.from("profiles").select("role").eq("id", session.user.id).single();
-      if (me.error) return setState("error");
-      if (me.data.role !== "admin") return setState("denied");
-      const [p, s, a] = await Promise.all([db.from("profiles").select("id, display_name, role"), db.from("section_progress").select("user_id, section_id"), db.from("quiz_attempts").select("user_id, skill, is_correct")]);
-      if (p.error || s.error || a.error) return setState("error");
-      setRows(summarizeStudents(p.data, s.data, a.data, total));
-      setState("ok");
-    })();
-  }, [db, session]);
+    if (!db || !admin) return;
+    Promise.all([db.from("profiles").select("id, display_name, role"), db.from("section_progress").select("user_id, section_id"), db.from("quiz_attempts").select("user_id, skill, is_correct")])
+      .then(([p, s, a]) => (p.error || s.error || a.error ? setError(true) : setRows(summarizeStudents(p.data, s.data, a.data, total))));
+  }, [db, admin]);
 
-  if (!supabaseEnabled) return <p className="card p-5 text-ink-soft">ยังไม่เปิดใช้งาน หน้านี้ใช้ได้หลังตั้งค่าระบบบัญชีและตั้งตัวเองเป็น admin (ดู docs/DEPLOY.md)</p>;
-  if (session === undefined) return <p className="text-ink-soft" role="status">กำลังโหลด</p>;
-  if (!session) return <p className="card p-5">ต้องเข้าสู่ระบบก่อน <a href="/login" className="font-semibold underline">ไปหน้าเข้าสู่ระบบ</a></p>;
-  if (state === "denied") return <p className="card p-5">บัญชีนี้ไม่ใช่ admin</p>;
-  if (state === "error") return <p className="card p-5" role="alert">โหลดไม่ได้ ลองรีเฟรชหน้า</p>;
-  if (!rows) return <p className="text-ink-soft" role="status">กำลังโหลด</p>;
+  if (profile === undefined) return <p className="mt-10 text-ink-soft" role="status">กำลังโหลด</p>;
+  if (!admin) return <p className="mt-10 text-ink-soft">หน้านี้สำหรับผู้ดูแลเท่านั้น</p>;
   return (
-    <div className="card overflow-x-auto" tabIndex={0} role="region" aria-label="ความคืบหน้าของทุกคน">
-      <table className="w-full min-w-[40rem] tabular-nums">
-        <thead><tr className="border-b border-hair text-left"><th scope="col" className="px-4 py-3">ชื่อ</th><th scope="col" className="px-2 py-3">เรียนจบ</th><th scope="col" className="px-2 py-3">ตอบแล้ว</th><th scope="col" className="px-2 py-3">แม่น</th><th scope="col" className="px-4 py-3">พลาดบ่อยสุด</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.id} className="border-b border-hair">
-              <td className="px-4 py-2">{r.name}{r.isAdmin && <span className="ml-2 text-xs text-ink-soft">admin</span>}</td>
-              <td className="px-2 py-2">{r.done}/{total} ({r.percent}%)</td>
-              <td className="px-2 py-2">{r.answered}</td>
-              <td className="px-2 py-2">{r.accuracy === null ? "-" : `${r.accuracy}%`}</td>
-              <td className="px-4 py-2 font-mono text-sm">{r.weakest ?? "-"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <h1 className="mt-10 text-6xl">ผู้ดูแล</h1>
+      <p className="mt-3 text-lg text-ink-soft">ความคืบหน้าและความแม่นของทุกคน แท็บนี้เห็นเฉพาะบัญชีผู้ดูแล</p>
+      {error ? <p className="mt-8" role="alert">โหลดไม่ได้ ลองรีเฟรชหน้า</p>
+        : !rows ? <p className="mt-8 text-ink-soft" role="status">กำลังโหลด</p>
+        : (
+          <table className="mt-8 w-full tabular-nums">
+            <thead><tr className="border-b border-ink text-left font-display text-sm text-ink-soft">
+              {["ชื่อ", "เรียนจบ", "ตอบแล้ว", "แม่น", "พลาดบ่อยสุด"].map((h) => <th key={h} scope="col" className="px-3 pb-3 font-semibold">{h}</th>)}
+            </tr></thead>
+            <tbody className="divide-y divide-hair border-b border-hair">
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <th scope="row" className={`px-3 py-4 text-left font-display font-semibold ${r.name ? "" : "font-normal text-ink-soft"}`}>{r.name ?? "ยังไม่ตั้งชื่อ"}{r.isAdmin && <span className="ml-2 text-xs font-normal text-ink-soft">ผู้ดูแล</span>}</th>
+                  <td className="px-3 py-4">{r.done} ({r.percent}%)</td>
+                  <td className="px-3 py-4">{r.answered}</td>
+                  <td className="px-3 py-4">{r.accuracy === null ? "-" : `${r.accuracy}%`}</td>
+                  <td className="px-3 py-4">{r.weakest ? skillName(r.weakest, true) : "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+    </>
   );
 }

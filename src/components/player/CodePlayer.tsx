@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ProgressLine } from "@/components/ProgressLine";
+import { motionReduced } from "@/lib/theme";
 
 // เปลือกของตัวเล่นทุกบท: โค้ด, คำอธิบาย, ปุ่ม, คีย์บอร์ด, ตัวนับ ส่วนภาพของแต่ละโครงสร้างส่งมาเป็น children
 
@@ -93,7 +94,7 @@ export function CodePlayer({ id, label, code, codeName, line, explain, total, k,
     const cur = box?.querySelector<HTMLElement>("[aria-current]");
     if (!box || !cur || box.scrollHeight <= box.clientHeight) return;
     const top = cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2;
-    box.scrollTo({ top, behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+    box.scrollTo({ top, behavior: smooth && !motionReduced() ? "smooth" : "auto" });
   }, []);
 
   // ความสูงกล่องโค้ด = ที่ว่างที่เหลือในจอ เมื่อขอบบนกล่องอยู่บนสุดของจอ ต้องเห็นภาพ บรรทัดปัจจุบัน คำอธิบาย และปุ่มพร้อมกัน

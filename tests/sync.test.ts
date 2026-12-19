@@ -53,4 +53,8 @@ describe("สรุปให้ admin", () => {
     expect(rows.find((r) => r.id === "u2")!.isAdmin).toBe(true);
     expect(summarizeStudents([{ id: "x", display_name: "x", role: "student" }], [], [], 0)[0].percent).toBe(0);
   });
+  it("summarizeStudents รับคนที่ยังไม่ตั้งชื่อ (null) ได้", () => {
+    const rows = summarizeStudents([{ id: "a", display_name: null, role: "student" }, { id: "b", display_name: "ข", role: "student" }, { id: "c", display_name: null, role: "student" }], [], [], 4);
+    expect(rows.map((r) => r.name)).toEqual(["ข", null, null]);
+  });
 });

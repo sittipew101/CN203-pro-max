@@ -5,7 +5,8 @@ export interface StorageLike {
   setItem(key: string, value: string): void;
 }
 
-const KEY = "cn203-progress-v1";
+export const PROGRESS_KEY = "cn203-progress-v1";
+const KEY = PROGRESS_KEY;
 
 export interface Data {
   done: string[];
