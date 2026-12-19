@@ -44,7 +44,7 @@ export function AuthPanel() {
     return (
       <div className="card p-5">
         <button type="button" className={btn} onClick={() => db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/login` } })}>เข้าสู่ระบบด้วย Google</button>
-        <p className="mt-3 text-ink-soft">เข้าแล้วกด "ซิงก์ความคืบหน้า" เพื่อย้ายความคืบหน้าในเครื่องนี้ขึ้นบัญชี ผู้ดูแลเว็บเห็นผลควิซของคุณ เพื่อนเห็นแค่จำนวนหัวข้อที่เรียนจบ ซึ่งซ่อนได้หลังเข้าสู่ระบบ</p>
+        <p className="mt-3 text-ink-soft">เข้าแล้วกด &quot;ซิงก์ความคืบหน้า&quot; เพื่อย้ายความคืบหน้าในเครื่องนี้ขึ้นบัญชี ผู้ดูแลเว็บเห็นผลควิซของคุณ เพื่อนเห็นแค่จำนวนหัวข้อที่เรียนจบ ซึ่งซ่อนได้หลังเข้าสู่ระบบ</p>
       </div>
     );
   const sync = async () => {
