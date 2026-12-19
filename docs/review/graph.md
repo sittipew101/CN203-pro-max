@@ -13,12 +13,12 @@
 | หัวข้อ | URL | สไลด์หน้า | จากสไลด์ | เสริมเอง |
 |---|---|---|---|---|
 | 5.1 Definitions | `/learn/graph/5-1` | 3-5 | directed/undirected, self-loop | ตัวสำรวจ vertex กับตัวตรวจ path |
-| 5.2 Graph terminology | `/learn/graph/5-2` | 6-9 | incident, degree, adjacent, path, simple path, cycle | ตัวตรวจ path (พิมพ์แล้วเช็ค) |
+| 5.2 Graph terminology | `/learn/graph/5-2` | 6-8 | incident, degree, adjacent, path, simple path, cycle | ตัวตรวจ path (พิมพ์แล้วเช็ค) |
 | 5.3 Representations | `/learn/graph/5-3` | 9-13 | adjacency lists, matrix, O(V+E), O(V²), ผลรวมความยาว list | ตัวสลับ list/matrix และตัวนับหน่วยความจำ |
 | 5.4 BFS and DFS | `/learn/graph/5-4` | 14-55 | BFS (15-34), DFS (35-55) พร้อมตัวอย่างและ pseudocode หน้า 33 และ 38 | ตัวเล่น BFS และ DFS ทีละบรรทัด, ใส่กราฟเอง |
 | 5.5 Connected components | `/learn/graph/5-5` | 56-58 | นิยาม, isConnected (57) | ตัวเล่น |
 | 5.6 Topological sorts | `/learn/graph/5-6` | 59-65 | นิยาม, ตัวอย่าง 5 ลำดับ, อัลกอริทึม (61), ตัวอย่าง DFS | ตัวเล่น, ตัวอย่างที่เริ่ม DFS จาก C2 |
-| 5.7 Strongly connected components | `/learn/graph/5-7` | 66-77 | นิยาม, transpose (69), อัลกอริทึม (71), ตัวอย่าง a-h (72-76), component graph | ตัวเล่น (สลับไปแสดง G^T ตอนรอบสอง) |
+| 5.7 Strongly connected components | `/learn/graph/5-7` | 66-77 | นิยาม, transpose (68-69), อัลกอริทึม (71), ตัวอย่าง a-h (72-76), component graph | ตัวเล่น (สลับไปแสดง G^T ตอนรอบสอง) |
 | 5.8 Minimum spanning trees | `/learn/graph/5-8` | 78-98 | นิยาม MST, ไม่ unique (82), generic (83-84), cut และ light edge (85), Prim (86-98) | ตัวเล่น Prim, ตาราง key/pred ตามหน้า 93-96 |
 | 5.9 Single-source shortest paths | `/learn/graph/5-9` | 99-113 | นิยาม, Dijkstra (100-106), negative cycle (107), Bellman-Ford (108-112), summary (113) | ตัวเล่น Dijkstra และ Bellman-Ford |
 | ควิซ | `/learn/graph/quiz` | ทั้งบท | แฟลชการ์ด 21 ใบ | โจทย์สุ่ม 15 แบบ เฉลยคำนวณจากเอนจิน |
@@ -29,7 +29,7 @@
 
 | ข้อควิซ | ที่มา | หมายเหตุ |
 |---|---|---|
-| exam-prim | ปลายภาค 2/2558 ข้อ 4 | กราฟ A-G, source A ตรงข้อสอบ source อื่นเป็นข้อที่เปลี่ยนเอง น้ำหนักทุก edge ไม่ซ้ำ |
+| exam-prim | ปลายภาค 2/2558 ข้อ 4 | กราฟ A-G, source A ตรงข้อสอบ source อื่นเป็นข้อที่เปลี่ยนเอง มี edge น้ำหนัก 6 สองเส้น (B,E) กับ (D,G) แต่ไม่เคยเสมอกันตอนเลือก edge (มีเทสต์ล็อก) |
 | exam-bf | ปลายภาค 2/2558 ข้อ 5 | ข้อสอบไม่ระบุลำดับ edge ในแต่ละรอบ ข้อนี้กำหนดให้ไล่ตาม adjacency list |
 | exam-dijkstra | ปลายภาค 2/2558 ข้อ 6 | source A |
 | exam-topo | ปลายภาค 2/2559 ข้อ 6 | ข้อสอบให้หา topological sort ทั้งหมด ควิซถามจำนวน |
@@ -46,4 +46,6 @@
 - **Bellman-Ford ลำดับ edge ต่อรอบ** สไลด์หน้า 110-111 ไม่บอกลำดับ เราเลือกลำดับที่ทำให้ d หลังรอบ 1-4 ตรงกับภาพทั้งสี่ (t=6,y=7 → x=4,z=2 → t=2 → z=−2) และเก็บไว้กับ preset มีเทสต์ล็อกทุกรอบ
 - **pseudocode ใช้เลขบรรทัดตามสไลด์** สำหรับ Prim (หน้า 92), Dijkstra (101) และ Bellman-Ford (109) ส่วน BFS, DFS, isConnected, Topological-Sort และ SCC สไลด์ไม่มีเลขบรรทัด (หรือเป็นขั้นตอนแบบข้อความ) เราใส่เลขเอง
 - isConnected (หน้า 57) สไลด์เขียน `=` ส่วน DFS-Visit ในตัวเล่นใช้ `←` เหมือนหน้า 38 ความหมายเดียวกัน
+- **ตารางแบบ heap array กับ index array ในข้อสอบ (ปลายภาค 2/2558 ข้อ 6, 2/2560 ข้อ 7, ตามสไลด์หน้า 98 และ 105) ยังไม่ได้จำลอง** ควิซถามผลของ Dijkstra และ Prim ตามลำดับ extractMin แต่ไม่ได้ให้เติมตำแหน่งใน heap array ซึ่งเป็นคะแนนส่วนใหญ่ของข้อเหล่านั้น
+- ตัวเล่น Topological sort ปฏิเสธกราฟที่มี cycle และ Prim ปฏิเสธกราฟที่ไม่ connected
 - ตำแหน่ง vertex ในตัวเล่นวาดตามรูปสไลด์ กราฟที่ผู้ใช้ใส่เองวางเป็นวงกลม

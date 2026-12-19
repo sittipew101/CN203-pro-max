@@ -21,7 +21,7 @@ const primA = graphOf(["a", "b", "c", "d", "e", "f", "g", "h", "i"], [["a", "b",
 // หน้า 93-96 (Prim ตัวอย่างที่สอง)
 const prim6 = graphOf(["1", "2", "3", "4", "5", "6"], [["1", "2", 5], ["1", "3", 21], ["1", "4", 20], ["2", "4", 18], ["2", "6", 21], ["3", "4", 15], ["3", "5", 3], ["4", "5", 17], ["4", "6", 9]], false);
 // หน้า 102-103 (Dijkstra)
-const dijG = graphOf(["s", "t", "x", "y", "z"], [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["x", "z", 4], ["y", "t", 3], ["y", "x", 9], ["y", "z", 2], ["z", "s", 7], ["z", "x", 6]], true);
+const dijG = graphOf(["s", "t", "x", "y", "z"], [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["x", "z", 4], ["y", "t", 3], ["y", "x", 9], ["y", "z", 2], ["z", "x", 6]], true);
 // หน้า 110-111 (Bellman-Ford) ลำดับ edge ที่ทำให้ผลแต่ละรอบตรงกับภาพ
 const bfEdges: [string, string, number][] = [["t", "x", 5], ["t", "y", 8], ["t", "z", -4], ["x", "t", -2], ["y", "x", -3], ["y", "z", 9], ["z", "x", 7], ["z", "s", 2], ["s", "t", 6], ["s", "y", 7]];
 const bfG = graphOf(["s", "t", "x", "y", "z"], bfEdges, true);
@@ -357,5 +357,18 @@ describe("preset ของตัวเล่น", () => {
     expect(parseGraph("A B 1, B A 2", true, true, false).ok).toBe(true);
     expect(parseGraph("A B 1, B A 2", false, true, false).ok).toBe(false);
     expect(parseGraph(Array.from({ length: 10 }, (_, i) => `v${i} w${i}`).join(","), false, false, false).ok).toBe(false);
+  });
+});
+
+import { isDag, reachesAll } from "@/lib/algorithms/graph";
+describe("ตรวจกราฟที่ผู้ใช้ใส่เอง", () => {
+  it("isDag แยก dag กับกราฟมี cycle ได้", () => {
+    expect(isDag(topoG)).toBe(true);
+    expect(isDag(sccG)).toBe(false);
+    expect(isDag(graphOf(["a", "b"], [["a", "b", 1], ["b", "a", 1]], true))).toBe(false);
+  });
+  it("reachesAll แยกกราฟ connected กับไม่ connected", () => {
+    expect(reachesAll(primA, "a")).toBe(true);
+    expect(reachesAll(graphOf(["a", "b", "c"], [["a", "b", 1]], false), "a")).toBe(false);
   });
 });

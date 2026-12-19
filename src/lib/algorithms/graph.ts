@@ -342,3 +342,20 @@ export function bellmanFord(g: Graph, s: string, edges: [string, string, number]
   P(13, [], "คืน true: ไม่มี negative cycle d คือ shortest path", { result: "true" });
   return steps;
 }
+
+/** กราฟไม่มี cycle หรือไม่ (Kahn) ใช้ตรวจก่อนทำ topological sort กับกราฟที่ผู้ใช้ใส่เอง */
+export function isDag(g: Graph): boolean {
+  const indeg = Object.fromEntries(g.V.map((v) => [v, 0]));
+  for (const u of g.V) for (const [v] of g.adj[u]) indeg[v]++;
+  const q = g.V.filter((v) => indeg[v] === 0);
+  let n = 0;
+  while (q.length) { const u = q.pop()!; n++; for (const [v] of g.adj[u]) if (--indeg[v] === 0) q.push(v); }
+  return n === g.V.length;
+}
+/** undirected: ทุก vertex ไปถึงจาก s หรือไม่ */
+export function reachesAll(g: Graph, s: string): boolean {
+  const seen = new Set([s]);
+  const q = [s];
+  while (q.length) { const u = q.pop()!; for (const [v] of g.adj[u]) if (!seen.has(v)) { seen.add(v); q.push(v); } }
+  return seen.size === g.V.length;
+}

@@ -83,7 +83,7 @@ export type Col = "color" | "d" | "df" | "pred" | "key" | "comp";
 const head: Record<Col, string> = { color: "color", d: "d", df: "d/f", pred: "pred", key: "key", comp: "SCC" };
 const sho = (x: number | null) => (x === null ? "∞" : String(x));
 
-export function GraphTable({ g, state, cols, focus = [], dash }: { g: Graph; state: GState; cols: Col[]; focus?: (string | number)[]; dash?: boolean }) {
+export function GraphTable({ g, state, cols, focus = [], dash, compHead = "comp" }: { g: Graph; state: GState; cols: Col[]; focus?: (string | number)[]; dash?: boolean; compHead?: string }) {
   const cell = (v: string, c: Col) => {
     const i = state.info[v];
     switch (c) {
@@ -99,7 +99,7 @@ export function GraphTable({ g, state, cols, focus = [], dash }: { g: Graph; sta
     <div className="overflow-x-auto">
       <table className="w-full border-collapse" lang="en">
         <caption className="sr-only">ตารางค่าของแต่ละ vertex</caption>
-        <thead><tr><th scope="col" className={th}>v</th>{cols.map((c) => <th scope="col" key={c} className={th}>{head[c]}</th>)}</tr></thead>
+        <thead><tr><th scope="col" className={th}>v</th>{cols.map((c) => <th scope="col" key={c} className={th}>{c === "comp" ? compHead : head[c]}</th>)}</tr></thead>
         <tbody>
           {g.V.map((v) => (
             <tr key={v} className={focus.includes(v) || state.cur === v ? "bg-accent-soft" : ""}>

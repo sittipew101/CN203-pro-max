@@ -14,7 +14,7 @@ function Pic({ shown }: { shown?: Shown }) {
   const g = graphOf(shown.V, shown.edges, shown.directed);
   return (
     <div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-      <GraphViz g={g} pos={circleLayout(g.V)} weighted={shown.weighted} label={`กราฟ ${shown.V.join(" ")}`} />
+      <GraphViz g={g} pos={circleLayout(g.V)} weighted={shown.weighted && shown.edges.length <= 9} label={`กราฟ ${shown.V.join(" ")}`} />
       <div>
         <p className="text-sm font-semibold">adjacency list (ลำดับตามที่เขียน)</p>
         <pre lang="en" className="mt-1 font-mono text-sm leading-6">{shown.adj.join("\n")}</pre>

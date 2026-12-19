@@ -230,7 +230,13 @@ export function makeQuestion(kind: GKind, seed: number): Question {
     }
     case "do-dijkstra": {
       const directed = r() < 0.5;
-      const { g } = rgraph(r, int(r, 5, 6), { directed, connected: true, w: "pos", extra: int(r, 3, 5) });
+      let g: Graph;
+      for (let t = 0; ; t++) {
+        g = rgraph(r, int(r, 5, 6), { directed, connected: true, w: "pos", extra: int(r, 3, 5) }).g;
+        const wh = dijkstra(g, "A").filter((x) => x.code === "Dijkstra-Algorithm" && x.line === 7);
+        // extractMin ลำดับที่ 2 และ 3 ต้องมีตัวที่ d น้อยสุดเพียงตัวเดียว ไม่งั้นข้อนี้กำกวม
+        if ([1, 2].every((i) => { const st = wh[i].state; return st.queue.length < 2 || st.info[st.queue[0]].d! < st.info[st.queue[1]].d!; }) || t > 200) break;
+      }
       const fin = last(dijkstra(g, "A")).state.info;
       const target = g.V.filter((v) => v !== "A").sort((a, b) => fin[b].d! - fin[a].d!)[0];
       const dT = fin[target].d!;

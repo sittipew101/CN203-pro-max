@@ -12,7 +12,7 @@ const bodies: React.ReactNode[] = [
   // 5.1 Definitions
   <>
     <p>กราฟมี 2 แบบ (หน้า 3): <b lang="en">directed graph</b> หรือ digraph ที่ edge มีทิศทาง กับ <b lang="en">undirected graph</b> ที่ edge ไม่มีทิศทาง ทั้งคู่เขียนเป็นคู่ <M tex="G = (V, E)" /> โดย <i>V</i> คือเซตของ vertex และ <i>E</i> คือเซตของ edge</p>
-    <p><b>Directed (หน้า 4):</b> edge เป็นคู่<i>เรียงลำดับ</i> (u, v) คือเส้นจาก u ไป v ตัวอย่างบนสไลด์ใช้ <M tex="V = \{1,\dots,6\}" /> และ <M tex="E = \{(1,2),(2,2),(2,4),(2,5),(4,1),(4,5),(5,4),(6,3)\}" /> สังเกต (2,2) เป็น <b lang="en">self-loop</b> ซึ่ง digraph มีได้</p>
+    <p><b>Directed (หน้า 4):</b> edge เป็นคู่<i>เรียงลำดับ</i> (u, v) คือเส้นจาก <i>u</i> ไป <i>v</i> ตัวอย่างบนสไลด์ใช้ <M tex="V = \{1,\dots,6\}" /> และ <M tex="E = \{(1,2),(2,2),(2,4),(2,5),(4,1),(4,5),(5,4),(6,3)\}" /> สังเกต (2,2) เป็น <b lang="en">self-loop</b> ซึ่ง digraph มีได้</p>
     <p><b>Undirected (หน้า 5):</b> edge เป็นคู่<i>ไม่เรียงลำดับ</i> ดังนั้น (u, v) กับ (v, u) คือเส้นเดียวกัน และ <b>ห้ามมี self-loop</b> ตัวอย่างบนสไลด์: <M tex="E = \{(1,2),(1,5),(2,5),(3,6)\}" /> บน vertex 1 ถึง 6</p>
     <Wide><div className="col-wide"><TermDemo /></div></Wide>
     <InlineCheck id="5-1-loop" skill={SK} q="edge (2,2) อยู่ในกราฟแบบไหนได้บ้าง" options={[
@@ -65,7 +65,7 @@ const bodies: React.ReactNode[] = [
     <Wide><div className="col-wide"><GraphPlayer id="p-graph-dfs" algo="dfs" /></div></Wide>
     <p>ตัวอย่างหน้า 41-54 เริ่มที่ A ได้ A 1/8, B 2/7, C 3/4, D 5/6 แล้วสไลด์เลือก F เป็น source ถัดไป (หน้า 49) ได้ F 9/12, E 10/11 ถ้าให้ main loop วน A ถึง F ตามลำดับตัวอักษร E จะถูกเลือกก่อน F ได้ E 9/10, F 11/12 แทน ลองเลือกตัวอย่างที่สองในตัวเล่น <b>ผลของ DFS ขึ้นกับลำดับใน adjacency list และลำดับ main loop</b> (หน้า 40) การนับ d/f ในข้อสอบจึงต้องดูให้ชัดว่าโจทย์ระบุ source กับลำดับไว้อย่างไร</p>
     <p><b>วิเคราะห์ (หน้า 55):</b> <Code>DFS-Visit</Code> ถูกเรียกครั้งเดียวต่อ vertex และสแกน list ครบครั้งเดียว รวม <M tex="O(V+E)" /></p>
-    <InlineCheck id="5-4-bfs-d" skill={SK} q="ใน BFS ตัวอย่างหน้า 19-32 (source s) ค่า d[t] เป็นเท่าไร" options={[
+    <InlineCheck id="5-4-bfs-d" skill={SK} q="ใน BFS ตัวอย่างหน้า 20-32 (source s) ค่า d[t] เป็นเท่าไร" options={[
       { text: "2", ok: true, why: "s → w → t ต้องผ่าน 2 edge (w ถูกค้นพบจาก s ที่ระยะ 1 แล้ว t ถูกค้นพบจาก w)" },
       { text: "1", ok: false, why: "s ไม่มี edge ตรงไป t (Adj[s] มีแค่ w กับ r)" },
       { text: "3", ok: false, why: "BFS ได้ระยะสั้นสุดเป็นจำนวน edge และ t อยู่ห่าง s 2 edge" },
@@ -81,7 +81,7 @@ const bodies: React.ReactNode[] = [
     <p><b lang="en">Connected components</b> ใช้กับ undirected graph เท่านั้น (หน้า 56) เปรียบเป็น &quot;ชิ้น&quot; ของกราฟ: สอง vertex อยู่ component เดียวกันก็ต่อเมื่อมี path ระหว่างกัน กราฟเป็น <b lang="en">connected</b> ถ้าทุกคู่ของ vertex มี path ถึงกัน นั่นคือมี component เดียว ตัวอย่างหน้า 56 มี 3 component: {"{1, 2, 5}"} {"{3, 6}"} {"{4}"}</p>
     <p>วิธีนับ (หน้า 57) คือใช้ DFS: ทุกครั้งที่ main loop เจอ vertex ที่ยัง white แปลว่าเจอ component ใหม่ จึงเพิ่ม <Code>numCC</Code> ก่อนเรียก <Code>DFS-Visit</Code> ฟังก์ชัน <Code>isConnected</Code> คืน true เมื่อ <Code>numCC == 1</Code></p>
     <Wide><div className="col-wide"><GraphPlayer id="p-graph-cc" algo="cc" /></div></Wide>
-    <p>ในตารางคอลัมน์ SCC ของตัวเล่นนี้ใช้แสดงเลข component ของแต่ละ vertex (เลขตามลำดับที่เจอ) เวลา <M tex="O(V+E)" /> เพราะเป็น DFS หนึ่งรอบ</p>
+    <p>ในตารางคอลัมน์ comp แสดงเลข component ของแต่ละ vertex (เลขตามลำดับที่เจอ) เวลา <M tex="O(V+E)" /> เพราะเป็น DFS หนึ่งรอบ</p>
     <InlineCheck id="5-5-num" skill={SK} q="กราฟ undirected 6 vertex มี edge (1,2) (1,5) (2,5) (3,6) มีกี่ component" options={[
       { text: "3", ok: true, why: "{1,2,5}, {3,6} และ {4} ที่ไม่มี edge ใดเลย แต่ vertex โดดเดี่ยวก็นับเป็น component ของตัวเอง" },
       { text: "2", ok: false, why: "{4} ไม่มี edge แต่ยังเป็น component ของตัวเอง" },
@@ -92,7 +92,7 @@ const bodies: React.ReactNode[] = [
   <>
     <p>Topological sort ของ <b lang="en">dag</b> (directed acyclic graph คือ digraph ที่ไม่มี cycle) คือการเรียง vertex ทั้งหมดเป็นแถวตรงเส้นเดียว โดยถ้ามี edge (u, v) แล้ว u ต้องอยู่<b>ก่อน</b> v (หน้า 60) ใช้บอกลำดับของเหตุการณ์ว่าอะไรต้องเกิดก่อน</p>
     <p>ตัวอย่างหน้า 60 มี edge C1→C3, C2→C3, C2→C4, C3→C5, C4→C5 และสไลด์ลิสต์ลำดับที่ใช้ได้ 5 แบบ เช่น C1 C2 C3 C4 C5 กับ C2 C4 C1 C3 C5 เราจะเห็นว่าลำดับที่ถูกมีได้หลายแบบ ไม่ได้มีแบบเดียว</p>
-    <p>อัลกอริทึม (หน้า 61): 1) เรียก DFS(G) เพื่อหา finishing time f[v] 2) พอ vertex ใด finish ก็ใส่มันไว้<b>หน้าสุด</b>ของ linked list 3) คืน list ทำไมถึงถูก: vertex ที่ finish ทีหลังคือตัวที่ออกไปไกลที่สุดไม่ได้แล้ว ตัวที่มี edge มาหามันจึง finish ก่อนและถูกดันไปอยู่ท้าย list ตัวหลังเสมอ</p>
+    <p>อัลกอริทึม (หน้า 61): 1) เรียก DFS(G) เพื่อหา finishing time f[v] 2) พอ vertex ใด finish ก็ใส่มันไว้<b>หน้าสุด</b>ของ linked list 3) คืน list ทำไมถึงถูก (ข้อสรุปของเรา): ถ้ามี edge (u, v) ใน dag แล้ว v จะ finish ก่อน u เสมอ เพราะ DFS ที่ลงไปถึง v จะจบ v ก่อนกลับมาปิด u ตัวที่ finish ทีหลังถูกใส่หน้า list จึงอยู่หน้าตัวที่ finish ก่อน นั่นคือ u อยู่หน้า v</p>
     <Wide><div className="col-wide"><GraphPlayer id="p-graph-topo" algo="topo" /></div></Wide>
     <p>ตัวอย่างหน้า 62-65 เริ่ม DFS ที่ C1 ได้ C1 1/6, C3 2/5, C5 3/4 แล้ว C2 7/10, C4 8/9 list สุดท้ายคือ C2 C4 C1 C3 C5 ลองเลือกตัวอย่างที่สองที่เริ่ม DFS จาก C2 จะได้ลำดับอื่นที่ใช้ได้เหมือนกัน เวลา <M tex="O(V+E)" /></p>
     <InlineCheck id="5-6-valid" skill={SK} q="ลำดับใดไม่ใช่ topological order ของกราฟหน้า 60" options={[
@@ -104,7 +104,7 @@ const bodies: React.ReactNode[] = [
   // 5.7 SCC
   <>
     <p><b lang="en">Strongly connected component (SCC)</b> ใช้กับ digraph (หน้า 66) คือเซตย่อยใหญ่สุดของ vertex ที่ทุกตัวไปถึงกันได้ทั้งสองทิศทาง digraph เป็น <b lang="en">strongly connected</b> ถ้าทุกคู่ไปถึงกันและกัน นั่นคือมี SCC เดียว ตัวอย่างหน้า 66 มี 3 SCC: {"{1, 2, 4, 5}"} {"{3}"} {"{6}"}</p>
-    <p><b>Transpose (หน้า 69):</b> <M tex="G^T" /> คือกราฟเดิมที่กลับทิศทุก edge สร้างจาก adjacency lists ได้ใน <M tex="O(V+E)" /> สไลด์วาดรายการของ <M tex="G^T" /> โดยใส่ u ที่<i>หัวรายการ</i>ของ v เมื่อเดิน u ตามลำดับ ซึ่งเอนจินเราทำเหมือนกัน (มีเทสต์เทียบทุกแถวของหน้า 69) ข้อสำคัญคือ G กับ G<sup>T</sup> มี SCC ชุดเดียวกัน</p>
+    <p><b>Transpose (หน้า 68-69):</b> <M tex="G^T" /> คือกราฟเดิมที่กลับทิศทุก edge สร้างจาก adjacency lists ได้ใน <M tex="O(V+E)" /> สไลด์วาดรายการของ <M tex="G^T" /> โดยใส่ u ที่<i>หัวรายการ</i>ของ v เมื่อเดิน u ตามลำดับ ซึ่งเอนจินเราทำเหมือนกัน (มีเทสต์เทียบทุกแถวของหน้า 69) ข้อสำคัญคือ G กับ G<sup>T</sup> มี SCC ชุดเดียวกัน</p>
     <p>อัลกอริทึม (หน้า 71): 1) DFS(G) เพื่อหา f[u] 2) คำนวณ G<sup>T</sup> 3) DFS(G<sup>T</sup>) โดย main loop เลือก vertex ตาม f[u] <b>จากมากไปน้อย</b> 4) แต่ละต้นไม้ที่ได้ในข้อ 3 คือ SCC หนึ่งชุด</p>
     <Wide><div className="col-wide"><GraphPlayer id="p-graph-scc" algo="scc" /></div></Wide>
     <p>ตัวอย่างหน้า 72-76: DFS(G) ให้ c 1/10, g 2/7, f 3/4, h 5/6, d 8/9, b 11/16, e 12/15, a 13/14 จากนั้น DFS(G<sup>T</sup>) เริ่มที่ b (f มากสุด) ได้ต้นไม้ {"{a, b, e}"} แล้ว c ได้ {"{c, d}"} แล้ว g ได้ {"{f, g}"} และ h ได้ {"{h}"} รวม 4 SCC (หน้า 74) <b>หมายเหตุ:</b> สไลด์ไม่ได้พิมพ์ adjacency list ของกราฟนี้ เราเรียงรายการเพื่อนบ้านเองให้ได้เวลา d/f ตรงกับภาพหน้า 72 ถ้าสลับลำดับในรายการ เวลา d/f ที่ได้อาจต่างจากภาพ แต่ SCC ที่ได้ยังเป็น 4 ชุดเดิม</p>
@@ -142,13 +142,13 @@ const bodies: React.ReactNode[] = [
     <h2 className="font-display text-2xl font-bold">Dijkstra (หน้า 100-106)</h2>
     <p>ใช้ได้เมื่อ<b>น้ำหนักทุก edge ไม่ติดลบ</b> (หน้า 106) เก็บ <Code>d[u]</Code> คือน้ำหนักของ path ที่ดีที่สุดที่เจอตอนนี้จาก s ถึง u และ <Code>pred[u]</Code> คือตัวก่อนหน้า ใช้ min-priority queue Q ตาม d แต่ละรอบเอา u ที่ d น้อยสุดออกจาก Q ใส่ในเซต S (ตัวที่ได้ค่าสุดท้ายแล้ว) แล้ว<b>ผ่อนคลาย (relax)</b> edge ของ u: ถ้า d[v] &gt; d[u] + w(u, v) ก็ลด d[v] ลงและตั้ง pred[v] = u</p>
     <Wide><div className="col-wide"><GraphPlayer id="p-graph-dijkstra" algo="dijkstra" /></div></Wide>
-    <p>ตัวอย่างหน้า 102-103 ตัวเล่นเอา s ก่อน (d = 0) แล้ว y (5) จากนั้น z (7), t (8) และ x (9) สังเกตว่าหลัง y ออก d[x] ลดจาก ∞ เหลือ 14 แล้วตอนเอา t ออกจึงลดเหลือ 9 เป็นการเจอทางที่ดีกว่า <b>เวลา (หน้า 104):</b> สร้าง Q <M tex="O(V)" /> extractMin |V| ครั้งรวม <M tex="O(V \log V)" /> relax รวม <M tex="O(E)" /> ครั้ง แต่ละครั้งที่ลด d ต้องแก้ตำแหน่งใน heap <M tex="O(\log V)" /> ได้ <M tex="O(E \log V)" /></p>
+    <p>ตัวอย่างหน้า 102-103 ตัวเล่นเอา s ก่อน (d = 0) แล้ว y (5) จากนั้น z (7), t (8) และ x (9) สังเกตว่า d[x] ลดจาก ∞ เหลือ 14 ตอนเอา y ออก เหลือ 13 ตอนเอา z ออก (7 + 6) และเหลือ 9 ตอนเอา t ออก เป็นการเจอทางที่ดีกว่าไปเรื่อย ๆ <b>เวลา (หน้า 104):</b> สร้าง Q <M tex="O(V)" /> extractMin |V| ครั้งรวม <M tex="O(V \log V)" /> relax รวม <M tex="O(E)" /> ครั้ง แต่ละครั้งที่ลด d ต้องแก้ตำแหน่งใน heap <M tex="O(\log V)" /> ได้ <M tex="O(E \log V)" /></p>
     <h2 className="font-display text-2xl font-bold">Negative-weight cycle และ Bellman-Ford (หน้า 107-112)</h2>
     <p>ถ้า edge มีน้ำหนักติดลบ Dijkstra ใช้ไม่ได้ และถ้าจาก s ไปถึง <b>cycle ที่น้ำหนักรวมติดลบ</b> ได้ shortest path จะ<i>ไม่มีความหมาย</i> เพราะวนรอบได้เรื่อย ๆ ให้ค่าเล็กลงไม่สิ้นสุด (หน้า 107) <b lang="en">Bellman-Ford</b> ใช้กับกราฟที่มี edge ติดลบได้ และ<b>คืนค่า boolean</b>: false ถ้ามี negative cycle ที่ไปถึงได้จาก s และ true พร้อมตารางผลลัพธ์ถ้าไม่มี</p>
     <p>วิธีทำ (หน้า 109): ตั้ง d เหมือน Dijkstra แล้วทำ <b>|V| − 1 รอบ</b> แต่ละรอบ relax ทุก edge หนึ่งครั้ง จากนั้นผ่านทุก edge อีกครั้ง ถ้ายังมี edge ที่ลดได้อีกแปลว่ามี negative cycle คืน false ไม่งั้นคืน true</p>
     <Wide><div className="col-wide"><GraphPlayer id="p-graph-bf" algo="bf" /></div></Wide>
     <p>ตัวอย่างหน้า 110-111: หลังรอบ 1 เหลือแค่ t = 6 กับ y = 7 รอบ 2 ได้ x = 4, z = 2 รอบ 3 ได้ t = 2 และรอบ 4 ได้ z = −2 ลำดับ edge ในแต่ละรอบมีผลต่อค่าที่เห็นในระหว่างทาง (ผลสุดท้ายเท่ากัน) สไลด์ไม่ได้บอกลำดับ เราเลือกลำดับที่ให้ผลแต่ละรอบตรงกับภาพ <b>เวลา (หน้า 112):</b> ตั้งค่า <M tex="O(V)" /> รอบ |V| − 1 รอบ รอบละ <M tex="O(E)" /> รวม <M tex="O(VE)" /> ตรวจรอบสุดท้าย <M tex="O(E)" /></p>
-    <p><b>สรุป (หน้า 113):</b> Dijkstra เวลาน้อยกว่า (<M tex="O(E \log V)" />) แต่ต้องการน้ำหนักไม่ติดลบ ส่วน Bellman-Ford (<M tex="O(VE)" />) ใช้เมื่อมีน้ำหนักติดลบเท่านั้น</p>
+    <p><b>สรุป (หน้า 113):</b> Dijkstra เวลาน้อยกว่า (<M tex="O(E \log V)" />) แต่ต้องการน้ำหนักไม่ติดลบ ส่วน Bellman-Ford (<M tex="O(VE)" />) ใช้มักใช้เฉพาะเมื่อมีน้ำหนักติดลบ</p>
     <InlineCheck id="5-9-passes" skill={SK} q="กราฟมี 5 vertex Bellman-Ford ทำรอบ relax ทุก edge ทั้งหมดกี่รอบ (ไม่นับการตรวจ negative cycle ท้ายสุด)" options={[
       { text: "4 รอบ", ok: true, why: "|V| − 1 = 4 รอบ (บรรทัด 5 ของหน้า 109)" },
       { text: "5 รอบ", ok: false, why: "ลูปวิ่ง i จาก 1 ถึง |V| − 1 ไม่ใช่ถึง |V|" },

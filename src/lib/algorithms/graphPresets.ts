@@ -37,7 +37,7 @@ const primAPos = pos({ a: [6, 26], b: [24, 8], c: [46, 8], d: [70, 8], h: [94, 2
 const prim6 = graphOf(["1", "2", "3", "4", "5", "6"], [["1", "2", 5], ["1", "3", 21], ["1", "4", 20], ["2", "4", 18], ["2", "6", 21], ["3", "4", 15], ["3", "5", 3], ["4", "5", 17], ["4", "6", 9]], false);
 const prim6Pos = pos({ 1: [40, 8], 2: [88, 8], 3: [10, 28], 4: [64, 28], 5: [40, 44], 6: [88, 44] });
 
-const dijG = graphOf(["s", "t", "x", "y", "z"], [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["x", "z", 4], ["y", "t", 3], ["y", "x", 9], ["y", "z", 2], ["z", "s", 7], ["z", "x", 6]], true);
+const dijG = graphOf(["s", "t", "x", "y", "z"], [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["x", "z", 4], ["y", "t", 3], ["y", "x", 9], ["y", "z", 2], ["z", "x", 6]], true);
 const dijPos = pos({ s: [8, 26], t: [38, 8], x: [88, 8], y: [38, 44], z: [88, 44] });
 // ลำดับ edge ที่ทำให้ d หลังแต่ละรอบตรงกับภาพหน้า 110-111 (สไลด์ไม่ได้บอกลำดับ edge)
 const bfEdges: [string, string, number][] = [["t", "x", 5], ["t", "y", 8], ["t", "z", -4], ["x", "t", -2], ["y", "x", -3], ["y", "z", 9], ["z", "x", 7], ["z", "s", 2], ["s", "t", 6], ["s", "y", 7]];
@@ -45,7 +45,7 @@ const bfG = graphOf(["s", "t", "x", "y", "z"], bfEdges, true);
 
 const U = (g: Graph) => g;
 export const presets: Record<Algo, GraphPreset[]> = {
-  bfs: [{ label: "สไลด์หน้า 19-32: source = s", g: U(bfsG), pos: bfsPos, order: ["s", "r", "t", "w", "x", "v"], weighted: false }],
+  bfs: [{ label: "สไลด์หน้า 20-32: source = s", g: U(bfsG), pos: bfsPos, order: ["s", "r", "t", "w", "x", "v"], weighted: false }],
   dfs: [
     { label: "สไลด์หน้า 39-54: เริ่มที่ A แล้วต่อที่ F", g: dfsG, pos: dfsPos, order: ["A", "F", "B", "C", "D", "E"], weighted: false },
     { label: "ของเรา: main loop เรียง A ถึง F (ได้ E ก่อน F)", g: dfsG, pos: dfsPos, order: ["A", "B", "C", "D", "E", "F"], weighted: false },

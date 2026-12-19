@@ -109,3 +109,24 @@ describe("เฉลยตรงกับวิธีที่เขียนแ�
   });
 });
 export type { Question };
+
+describe("ไม่มีกรณีเสมอที่ทำให้เฉลยกำกวม", () => {
+  it("do-dijkstra: ตัวที่ถูก extractMin ลำดับ 2 และ 3 มี d น้อยกว่าตัวอื่นใน Q อย่างเคร่งครัด", async () => {
+    const { dijkstra } = await import("@/lib/algorithms/graph");
+    for (const seed of seeds) {
+      const q = makeQuestion("do-dijkstra", seed) as DoIt;
+      const g = rebuild(q.shown);
+      const wh = dijkstra(g, "A").filter((x) => x.code === "Dijkstra-Algorithm" && x.line === 7);
+      for (const i of [1, 2]) { const st = wh[i].state; if (st.queue.length > 1) expect(st.info[st.queue[0]].d!, `seed ${seed}`).toBeLessThan(st.info[st.queue[1]].d!); }
+    }
+  });
+  it("exam-prim: edge ผิดที่ข้าม cut ได้มีน้ำหนักมากกว่า light edge เสมอ", () => {
+    for (const seed of seeds) {
+      const q = makeQuestion("exam-prim", seed) as DoIt;
+      q.parts.slice(0, -1).forEach((p) => {
+        const w = (t: string) => Number(/น้ำหนัก (\d+)/.exec(t)![1]);
+        p.options.forEach((o, i) => { if (i !== p.answer && p.whys[i].includes("ข้าม cut ได้")) expect(w(o), `seed ${seed} ${o}`).toBeGreaterThan(w(p.options[p.answer])); });
+      });
+    }
+  });
+});

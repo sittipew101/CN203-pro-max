@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { bellmanFord, bfs, components, dfs, dijkstra, graphOf, prim, scc, topoSort, transpose, type Graph, type GStep } from "@/lib/algorithms/graph";
+import { bellmanFord, bfs, components, dfs, dijkstra, graphOf, isDag, prim, reachesAll, scc, topoSort, transpose, type Graph, type GStep } from "@/lib/algorithms/graph";
 import { graphCode, type GraphCodeName } from "@/lib/algorithms/graphCode";
 import { presets, type Algo, type GraphPreset } from "@/lib/algorithms/graphPresets";
 import { CodePlayer, type Chip } from "./CodePlayer";
@@ -98,6 +98,8 @@ export function GraphPlayer({ id, algo, defaultPreset = 0 }: { id: string; algo:
     if (!a.ok) { setError(a.error); setOpen(true); return; }
     const s = src.trim();
     if (s && !a.g.V.includes(s)) { setError(`ไม่มี vertex ${s} ในกราฟ`); setOpen(true); return; }
+    if (algo === "topo" && !isDag(a.g)) { setError("กราฟนี้มี cycle topological sort ทำได้เฉพาะ dag ลองดู SCC แทนเพื่อหา cycle"); setOpen(true); return; }
+    if (algo === "prim" && !reachesAll(a.g, s || a.g.V[0])) { setError("Prim ต้องใช้กับกราฟที่ connected กราฟนี้มี vertex ที่ไปไม่ถึงจากจุดเริ่ม"); setOpen(true); return; }
     const order = s ? [s, ...a.g.V.filter((v) => v !== s)] : a.g.V;
     start({ name: `กราฟของคุณ (${ALGO_LABEL[algo]})`, label: "", g: a.g, pos: circleLayout(a.g.V), order, weighted: NEEDS_W.includes(algo) });
   }
@@ -138,7 +140,7 @@ export function GraphPlayer({ id, algo, defaultPreset = 0 }: { id: string; algo:
           <details className="text-sm"><summary className="min-h-9 cursor-pointer font-semibold">adjacency list</summary><pre lang="en" className="mt-1 font-mono text-xs leading-6">{adjText.join("\n")}</pre></details>
         </div>
         <div className="min-w-0 space-y-3">
-          <GraphTable g={g} state={step.state} cols={cols[algo]} focus={step.focus} />
+          <GraphTable g={g} state={step.state} cols={cols[algo]} focus={step.focus} compHead={algo === "scc" ? "SCC" : "comp"} />
           {algo === "bfs" && <Chips label="Q" items={step.state.queue} />}
           {(algo === "prim" || algo === "dijkstra") && <Chips label="Q" items={step.state.queue} empty="ว่าง" />}
           {(algo === "dijkstra") && <Chips label="S" items={step.state.S} />}
