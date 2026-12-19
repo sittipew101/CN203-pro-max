@@ -27,3 +27,24 @@ describe("themeScript", () => {
     expect(run({}, false).has("reduce-motion")).toBe(false);
   });
 });
+
+describe("setThemeMode แจ้งทุกที่ที่ฟังอยู่", () => {
+  it("ปุ่มบน header กับหน้าตั้งค่าเห็นค่าเดียวกันทันที", async () => {
+    const stored = new Map<string, string>();
+    const cls = new Set<string>();
+    Object.assign(globalThis, {
+      localStorage: { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => void stored.set(k, v), removeItem: (k: string) => void stored.delete(k) },
+      document: { documentElement: { classList: { toggle: (c: string, on: boolean) => (on ? cls.add(c) : cls.delete(c)), contains: (c: string) => cls.has(c) } } },
+      matchMedia: () => ({ matches: false }),
+    });
+    const { setThemeMode, getThemeMode, subscribeTheme } = await import("@/lib/theme");
+    const seen: string[] = [];
+    const off = subscribeTheme(() => seen.push(getThemeMode()));
+    setThemeMode("dark");
+    setThemeMode("system");
+    off();
+    setThemeMode("light");
+    expect(seen).toEqual(["dark", "system"]);
+    expect(cls.has("dark")).toBe(false);
+  });
+});

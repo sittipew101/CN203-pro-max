@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ProgressLine } from "@/components/ProgressLine";
@@ -10,7 +10,7 @@ import { cleanName, NAME_MAX, nameLength } from "@/lib/account";
 import { quizHref } from "@/lib/chapter";
 import { accuracyPercent, learnedPercent } from "@/lib/progress";
 import { skillName } from "@/lib/quiz/skillLabels";
-import { getReduceMotion, getThemeMode, setReduceMotion, setThemeMode, type ThemeMode } from "@/lib/theme";
+import { getReduceMotion, getThemeMode, setReduceMotion, setThemeMode, subscribeTheme, type ThemeMode } from "@/lib/theme";
 import { Avatar } from "./Avatar";
 import { DeleteAccount } from "./DeleteAccount";
 import { Switch } from "./Switch";
@@ -158,7 +158,7 @@ function AccountPanel() {
 function SettingsPanel() {
   const { db, session, profile } = useAccount();
   // ส่วนนี้ render ฝั่ง browser เท่านั้น (อยู่ใต้ Suspense ของ useSearchParams) จึงอ่าน localStorage ตอนเริ่มได้
-  const [theme, setTheme] = useState<ThemeMode | null>(() => (typeof window === "undefined" ? null : getThemeMode()));
+  const theme = useSyncExternalStore<ThemeMode | null>(subscribeTheme, getThemeMode, () => null);
   const [motion, setMotion] = useState(() => typeof window !== "undefined" && getReduceMotion());
   const [shareErr, setShareErr] = useState("");
 
@@ -176,7 +176,7 @@ function SettingsPanel() {
         <div><h3 id="theme-h" className="font-display text-lg font-semibold">ธีม</h3><p className="text-ink-soft">โหมดสว่างหรือมืด</p></div>
         <div role="radiogroup" aria-labelledby="theme-h" className="flex rounded-full border border-hair bg-card p-1">
           {([["light", "สว่าง"], ["dark", "มืด"], ["system", "ตามเครื่อง"]] as const).map(([m, l]) => (
-            <button key={m} type="button" role="radio" aria-checked={theme === m} onClick={() => { setThemeMode(m); setTheme(m); }}
+            <button key={m} type="button" role="radio" aria-checked={theme === m} onClick={() => setThemeMode(m)}
               className={`min-h-10 cursor-pointer rounded-full px-5 font-display ${theme === m ? "bg-green-text font-semibold text-on-green-text" : "hover:bg-green-soft"}`}>{l}</button>
           ))}
         </div>

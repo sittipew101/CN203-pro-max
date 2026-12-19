@@ -16,9 +16,13 @@ export function getThemeMode(): ThemeMode {
   const t = read(THEME_KEY);
   return t === "light" || t === "dark" ? t : "system";
 }
+// ปุ่มบน header กับหน้าตั้งค่าใช้ค่าเดียวกัน เปลี่ยนที่หนึ่งอีกที่เห็นทันที (ใช้กับ useSyncExternalStore)
+const themeSubs = new Set<() => void>();
+export const subscribeTheme = (f: () => void) => { themeSubs.add(f); return () => void themeSubs.delete(f); };
 export function setThemeMode(mode: ThemeMode) {
   store(THEME_KEY, mode === "system" ? null : mode);
   document.documentElement.classList.toggle("dark", mode === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : mode === "dark");
+  themeSubs.forEach((f) => f());
 }
 export const getReduceMotion = () => read(MOTION_KEY) === "1";
 export function setReduceMotion(on: boolean) {

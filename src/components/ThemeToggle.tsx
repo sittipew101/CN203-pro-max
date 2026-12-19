@@ -1,17 +1,10 @@
 "use client";
 
-import { THEME_KEY } from "@/lib/theme";
+import { setThemeMode } from "@/lib/theme";
 
 /** ไอคอนสลับด้วย CSS จึงไม่ต้องเก็บ state และไม่เกิด hydration mismatch */
 export function ThemeToggle() {
-  function toggle() {
-    const dark = document.documentElement.classList.toggle("dark");
-    try {
-      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
-    } catch {
-      // เบราว์เซอร์บล็อก storage: ยังสลับได้ แค่ไม่จำค่า
-    }
-  }
+  const toggle = () => setThemeMode(document.documentElement.classList.contains("dark") ? "light" : "dark");
   return (
     <button
       type="button"
