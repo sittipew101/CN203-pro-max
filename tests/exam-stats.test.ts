@@ -55,7 +55,12 @@ describe("สถิติ", () => {
     expect(practiceStat("midterm", ["A2"])).toBe("ออก 6/6 ชุด เฉลี่ย 12.9%");
     expect(practiceStat("midterm", ["H2"])).toBe("ออก 4/6 ชุด เฉลี่ย 9.5%");
     expect(practiceStat("final", ["G5", "G6"])).toBe("ออก 7/7 ชุด เฉลี่ย 23%");
-    for (const k of kinds) for (const p of analysis[k].practice) if (!("stat" in p)) expect(practiceStat(k, p.patterns)).toMatch(/^ออก \d\/\d ชุด เฉลี่ย [\d.]+%$/);
+    // ข้อความเดิมจาก exam-analysis.json ของ mockup ทุกการ์ดที่คำนวณได้ต้องออกมาตรงกัน
+    const original: Record<Kind, Record<number, string>> = {
+      midterm: { 1: "ออก 6/6 ชุด เฉลี่ย 12.9%", 2: "ออก 4/6 ชุด เฉลี่ย 9.5%", 4: "ออก 2/6 ชุด เฉลี่ย 5.2%" },
+      final: { 1: "ออก 7/7 ชุด เฉลี่ย 23%", 2: "ออก 7/7 ชุด เฉลี่ย 10%", 3: "ออก 7/7 ชุด เฉลี่ย 7.5%", 5: "ออก 6/7 ชุด เฉลี่ย 8.6%", 6: "ออก 6/7 ชุด เฉลี่ย 7.9%" },
+    };
+    for (const k of kinds) for (const p of analysis[k].practice) if (!("stat" in p)) expect(practiceStat(k, p.patterns), `${k} ${p.rank}`).toBe(original[k][p.rank]);
   });
   it("แบ่งเวลาตามคะแนนของชุดล่าสุด", () => {
     expect(timePlan("midterm").rows).toEqual([{ label: "Heap", minutes: 45 }, { label: "AVL", minutes: 34 }, { label: "B-Tree", minutes: 34 }, { label: "2-3-4", minutes: 7 }]);
