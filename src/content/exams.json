@@ -1,0 +1,1373 @@
+[
+ {
+  "id": "mid-2548-1",
+  "kind": "midterm",
+  "academicYear": 2548,
+  "term": 1,
+  "courseCode": "วพ.310",
+  "examDate": "2548-07-26",
+  "totalPoints": 350,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/mid/203 mid48.pdf",
+   "pages": "1-4"
+  },
+  "items": [
+   {
+    "no": "1",
+    "points": 80,
+    "topic": "sorting",
+    "title": "Quicksort: ตัวอย่าง array ที่เกิด worst case เสมอไม่ว่าจะเลือก pivot ใด"
+   },
+   {
+    "no": "2",
+    "points": 120,
+    "topic": "sorting",
+    "title": "เขียน threeWayPartition"
+   },
+   {
+    "no": "3",
+    "points": 90,
+    "topic": "sorting",
+    "title": "เรียงเลข 0 ถึง n^3-1 ใน O(n)"
+   },
+   {
+    "no": "4ก",
+    "points": 30,
+    "topic": "avl",
+    "title": "Insert 52"
+   },
+   {
+    "no": "4ข",
+    "points": 30,
+    "topic": "avl",
+    "title": "Remove 62 (root)"
+   }
+  ]
+ },
+ {
+  "id": "mid-2550",
+  "kind": "midterm",
+  "academicYear": 2550,
+  "term": null,
+  "courseCode": null,
+  "examDate": null,
+  "totalPoints": null,
+  "status": "partial",
+  "source": {
+   "file": "docs/source/mid/203 50.pdf",
+   "pages": "1"
+  },
+  "items": [
+   {
+    "no": "6",
+    "points": 40,
+    "topic": "heap",
+    "title": "เทียบ buildMaxHeap สองแบบ ได้ heap เหมือนกันเสมอหรือไม่"
+   }
+  ],
+  "note": "มีหน้าเดียว ปีมาจากลายมือบนกระดาษ"
+ },
+ {
+  "id": "mid-2552-1",
+  "kind": "midterm",
+  "academicYear": 2552,
+  "term": 1,
+  "courseCode": "วพ.313",
+  "examDate": "2552-07-28",
+  "totalPoints": 350,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/mid/203 mid52.pdf",
+   "pages": "1-4"
+  },
+  "items": [
+   {
+    "no": "1",
+    "points": 60,
+    "topic": "heap",
+    "title": "เขียน Heap-Decrease-Key"
+   },
+   {
+    "no": "2",
+    "points": 120,
+    "topic": "sorting",
+    "title": "เขียน FindLargestElements โดยใช้ Partition"
+   },
+   {
+    "no": "3ก",
+    "points": 25,
+    "topic": "sorting",
+    "title": "Running time ของ Counting Sort"
+   },
+   {
+    "no": "3ข",
+    "points": 25,
+    "topic": "sorting",
+    "title": "Running time ของ Radix Sort"
+   },
+   {
+    "no": "3ค",
+    "points": 10,
+    "topic": "sorting",
+    "title": "เทียบข้อ 3ก กับ 3ข"
+   },
+   {
+    "no": "4",
+    "points": 60,
+    "topic": "avl",
+    "title": "จำนวน node น้อยสุดของ BST / Heap / AVL ที่ height = 4",
+    "alsoCovers": [
+     "heap"
+    ]
+   },
+   {
+    "no": "5ก",
+    "points": 20,
+    "topic": "avl",
+    "title": "Insert 14"
+   },
+   {
+    "no": "5ข",
+    "points": 30,
+    "topic": "avl",
+    "title": "Remove 15"
+   }
+  ]
+ },
+ {
+  "id": "mid-2553",
+  "kind": "midterm",
+  "academicYear": 2553,
+  "term": null,
+  "courseCode": null,
+  "examDate": null,
+  "totalPoints": 350,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/mid/203 53.pdf",
+   "pages": "1-2"
+  },
+  "items": [
+   {
+    "no": "1",
+    "points": 30,
+    "topic": "heap",
+    "title": "ค่ามากสุดอันดับ 3 อยู่ index ใดได้บ้าง"
+   },
+   {
+    "no": "2",
+    "points": 120,
+    "topic": "sorting",
+    "title": "เขียน findSumSmallest จาก sorted array สองตัว"
+   },
+   {
+    "no": "3",
+    "points": 100,
+    "topic": "sorting",
+    "title": "Running time ของ sorting algorithm ในกรณีต่าง ๆ",
+    "alsoCovers": [
+     "heap"
+    ]
+   },
+   {
+    "no": "4",
+    "points": 50,
+    "topic": "sorting",
+    "title": "จำนวนการเปรียบเทียบน้อยสุดใน worst case ของ 6 ตัว (decision tree)"
+   },
+   {
+    "no": "5",
+    "points": 50,
+    "topic": "avl",
+    "title": "Remove root ออกจาก AVL 2 ต้น"
+   }
+  ],
+  "note": "ไม่มีหน้าปก ปีมาจากชื่อไฟล์ คะแนนรวมได้จากการบวกข้อ 1-5"
+ },
+ {
+  "id": "mid-2558-2",
+  "kind": "midterm",
+  "academicYear": 2558,
+  "term": 2,
+  "courseCode": null,
+  "examDate": null,
+  "totalPoints": null,
+  "status": "partial",
+  "source": {
+   "file": "docs/source/final/Final (1).pdf",
+   "pages": "6"
+  },
+  "items": [
+   {
+    "no": "2ก",
+    "points": 20,
+    "topic": "sorting",
+    "title": "ไล่ค่า Count ของ mySort"
+   },
+   {
+    "no": "2ข",
+    "points": 50,
+    "topic": "sorting",
+    "title": "mySort stable หรือไม่"
+   },
+   {
+    "no": "2ค",
+    "points": 5,
+    "topic": "sorting",
+    "title": "mySort in-place หรือไม่"
+   },
+   {
+    "no": "4",
+    "points": 50,
+    "topic": "sorting",
+    "title": "เลือก algorithm เรียงเลขบัตรประชาชนใน O(n)"
+   }
+  ],
+  "note": "มีเฉพาะข้อ Sorting ที่ตัดมา ปีมาจากลายมือ '58' มีลายมือเฉลยปน"
+ },
+ {
+  "id": "mid-2559-2",
+  "kind": "midterm",
+  "academicYear": 2559,
+  "term": 2,
+  "courseCode": null,
+  "examDate": null,
+  "totalPoints": null,
+  "status": "partial",
+  "source": {
+   "file": "docs/source/final/Final (1).pdf",
+   "pages": "5"
+  },
+  "items": [
+   {
+    "no": "3",
+    "points": 50,
+    "topic": "sorting",
+    "title": "จำนวนครั้งที่ mergeSort ถูกเรียกเมื่อ n = 64"
+   },
+   {
+    "no": "4ก",
+    "points": 30,
+    "topic": "sorting",
+    "title": "Counting Sort กับเลข 0 ถึง n^3-1"
+   },
+   {
+    "no": "4ข",
+    "points": 80,
+    "topic": "sorting",
+    "title": "Radix Sort เลขฐาน r 3 หลัก"
+   }
+  ],
+  "note": "มีเฉพาะข้อ Sorting ที่ตัดมา ปีมาจากลายมือ '59'"
+ },
+ {
+  "id": "mid-2560-2",
+  "kind": "midterm",
+  "academicYear": 2560,
+  "term": 2,
+  "courseCode": "วพ.301",
+  "examDate": "2561-03-15",
+  "totalPoints": 350,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/mid/203 mid61.pdf",
+   "pages": "1-2"
+  },
+  "items": [
+   {
+    "no": "1ก",
+    "points": 30,
+    "topic": "heap",
+    "title": "buildMaxHeap"
+   },
+   {
+    "no": "1ข",
+    "points": 10,
+    "topic": "heap",
+    "title": "removeMax"
+   },
+   {
+    "no": "2ก",
+    "points": 15,
+    "topic": "heap",
+    "title": "index ที่ค่าน้อยสุดอยู่ได้ n = 11,705,125"
+   },
+   {
+    "no": "2ข",
+    "points": 30,
+    "topic": "heap",
+    "title": "index ที่ค่าน้อยสุดอยู่ได้ ในเทอมของ n"
+   },
+   {
+    "no": "3ก",
+    "points": 45,
+    "topic": "sorting",
+    "title": "Quicksort: ค่ามากสุดถูก swap มากสุดกี่ครั้ง"
+   },
+   {
+    "no": "3ข",
+    "points": 50,
+    "topic": "sorting",
+    "title": "ยกตัวอย่าง array สนับสนุนข้อ 3ก"
+   },
+   {
+    "no": "4",
+    "points": 50,
+    "topic": "sorting",
+    "title": "Radix Sort เลขฐาน r 4 หลัก"
+   },
+   {
+    "no": "5ก",
+    "points": 20,
+    "topic": "avl",
+    "title": "สร้าง AVL จาก preorder"
+   },
+   {
+    "no": "5ข",
+    "points": 20,
+    "topic": "avl",
+    "title": "Insert 10"
+   },
+   {
+    "no": "5ค",
+    "points": 20,
+    "topic": "avl",
+    "title": "Remove 5"
+   },
+   {
+    "no": "6",
+    "points": 60,
+    "topic": "avl",
+    "title": "ใช้ AVL เรียงข้อมูลใน O(n log n)",
+    "alsoCovers": [
+     "sorting"
+    ]
+   }
+  ],
+  "note": "ชื่อไฟล์ใช้ปีปฏิทินที่สอบ (61) แต่ปีการศึกษาคือ 2560"
+ },
+ {
+  "id": "mid-2561-2",
+  "kind": "midterm",
+  "academicYear": 2561,
+  "term": 2,
+  "courseCode": "วพ.301",
+  "examDate": "2562-03-07",
+  "totalPoints": 350,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/mid/203 mid62.pdf",
+   "pages": "1-3"
+  },
+  "items": [
+   {
+    "no": "1ก",
+    "points": 10,
+    "topic": "heap",
+    "title": "ค่า x ที่เพิ่ง insert เป็นอะไรได้บ้าง"
+   },
+   {
+    "no": "1ข",
+    "points": 10,
+    "topic": "heap",
+    "title": "removeMin"
+   },
+   {
+    "no": "2ก",
+    "points": 60,
+    "topic": "heap",
+    "title": "heap size ที่เป็นไปได้จากจำนวน leaf"
+   },
+   {
+    "no": "2ข",
+    "points": 25,
+    "topic": "heap",
+    "title": "height จากจำนวน leaf"
+   },
+   {
+    "no": "3ก",
+    "points": 25,
+    "topic": "sorting",
+    "title": "Merge 3 array: best case"
+   },
+   {
+    "no": "3ข",
+    "points": 60,
+    "topic": "sorting",
+    "title": "Merge 3 array: worst case"
+   },
+   {
+    "no": "4ก",
+    "points": 10,
+    "topic": "sorting",
+    "title": "Radix Sort ถ้า sort ย่อยไม่ stable"
+   },
+   {
+    "no": "4ข",
+    "points": 20,
+    "topic": "sorting",
+    "title": "ยกตัวอย่างสนับสนุนข้อ 4ก"
+   },
+   {
+    "no": "5ก",
+    "points": 20,
+    "topic": "avl",
+    "title": "สร้าง AVL จาก postorder"
+   },
+   {
+    "no": "5ข",
+    "points": 20,
+    "topic": "avl",
+    "title": "Insert 14"
+   },
+   {
+    "no": "5ค",
+    "points": 20,
+    "topic": "avl",
+    "title": "Remove 15"
+   },
+   {
+    "no": "6ก",
+    "points": 30,
+    "topic": "tree-234",
+    "title": "height น้อยสุด"
+   },
+   {
+    "no": "6ข",
+    "points": 30,
+    "topic": "tree-234",
+    "title": "height มากสุด"
+   },
+   {
+    "no": "6ค",
+    "points": 10,
+    "topic": "tree-234",
+    "title": "height ที่เป็นไปได้"
+   }
+  ],
+  "note": "ชื่อไฟล์ใช้ปีปฏิทินที่สอบ (62) แต่ปีการศึกษาคือ 2561"
+ },
+ {
+  "id": "mid-2562-2",
+  "kind": "midterm",
+  "academicYear": 2562,
+  "term": 2,
+  "courseCode": null,
+  "examDate": null,
+  "totalPoints": null,
+  "status": "partial",
+  "source": {
+   "file": "docs/source/final/Final (1).pdf",
+   "pages": "1-2"
+  },
+  "items": [
+   {
+    "no": "3ก",
+    "points": 35,
+    "topic": "sorting",
+    "title": "Merge 3 array ขนาด 20, 30, 10: best case"
+   },
+   {
+    "no": "3ข",
+    "points": 35,
+    "topic": "sorting",
+    "title": "Merge 3 array: worst case"
+   },
+   {
+    "no": "5",
+    "points": 30,
+    "topic": "sorting",
+    "title": "ไล่ Radix Sort กับคำ 3 ตัวอักษร"
+   },
+   {
+    "no": "6",
+    "points": 30,
+    "topic": "sorting",
+    "title": "คำนวณเวลาของ Radix Sort"
+   }
+  ],
+  "note": "มีเฉพาะข้อ Sorting ที่ตัดมา ปีมาจากลายมือ '62'"
+ },
+ {
+  "id": "mid-2565-2",
+  "kind": "midterm",
+  "academicYear": 2565,
+  "term": 2,
+  "courseCode": "วพ.203",
+  "examDate": null,
+  "totalPoints": 350,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/mid/203 mid65.pdf",
+   "pages": "1-3"
+  },
+  "items": [
+   {
+    "no": "1ก",
+    "points": 30,
+    "topic": "heap",
+    "title": "index ที่ค่าน้อยสุดอยู่ได้ n = 2427"
+   },
+   {
+    "no": "1ข",
+    "points": 20,
+    "topic": "heap",
+    "title": "จำนวนการเปรียบเทียบเพื่อหาค่าน้อยสุด"
+   },
+   {
+    "no": "2ก",
+    "points": 20,
+    "topic": "heap",
+    "title": "buildMaxHeap"
+   },
+   {
+    "no": "2ข",
+    "points": 30,
+    "topic": "heap",
+    "title": "นับการเปรียบเทียบใน buildMaxHeap"
+   },
+   {
+    "no": "2ค",
+    "points": 30,
+    "topic": "heap",
+    "title": "นับจำนวนครั้งที่เรียก maxHeapify"
+   },
+   {
+    "no": "3ก",
+    "points": 20,
+    "topic": "avl",
+    "title": "เติม key ลงโครงสร้าง AVL"
+   },
+   {
+    "no": "3ข",
+    "points": 30,
+    "topic": "avl",
+    "title": "Remove 4"
+   },
+   {
+    "no": "4ก",
+    "points": 30,
+    "topic": "avl",
+    "title": "หา height จากจำนวน node น้อยสุด 54"
+   },
+   {
+    "no": "4ข",
+    "points": 20,
+    "topic": "avl",
+    "title": "จำนวน node ของ subtree ที่เตี้ยกว่า"
+   },
+   {
+    "no": "5",
+    "points": 20,
+    "topic": "tree-234",
+    "title": "หาลำดับ insert ที่ได้ต้นไม้ตามรูป (top-down)"
+   },
+   {
+    "no": "6ก",
+    "points": 40,
+    "topic": "btree",
+    "title": "นับการเปรียบเทียบตอนค้นหา"
+   },
+   {
+    "no": "6ข",
+    "points": 10,
+    "topic": "btree",
+    "title": "นับ Disk-Read"
+   },
+   {
+    "no": "6ค",
+    "points": 30,
+    "topic": "btree",
+    "title": "Insert M"
+   },
+   {
+    "no": "6ง",
+    "points": 20,
+    "topic": "btree",
+    "title": "Delete I"
+   }
+  ],
+  "note": "หน้าปกพิมพ์วันสอบ 2 มีนาคม 2565 ซึ่งไม่เข้ากับภาค 2/2565 (น่าจะเป็น 2566) จึงเว้น examDate ไว้"
+ },
+ {
+  "id": "fin-2548-1",
+  "kind": "final",
+  "academicYear": 2548,
+  "term": 1,
+  "courseCode": "วพ.310",
+  "examDate": "2548-09-30",
+  "totalPoints": 450,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/final/203 fin48.pdf",
+   "pages": "1-8"
+  },
+  "items": [
+   {
+    "no": "1",
+    "points": 20,
+    "topic": "tree-234",
+    "title": "Delete 2"
+   },
+   {
+    "no": "2",
+    "points": 30,
+    "topic": "red-black",
+    "title": "Insert 60"
+   },
+   {
+    "no": "3ก",
+    "points": 40,
+    "topic": "btree",
+    "title": "Delete L"
+   },
+   {
+    "no": "3ข",
+    "points": 40,
+    "topic": "btree",
+    "title": "Delete K"
+   },
+   {
+    "no": "4ก",
+    "points": 50,
+    "topic": "hash",
+    "title": "ออกแบบ hash table ตามเงื่อนไข"
+   },
+   {
+    "no": "4ข",
+    "points": 20,
+    "topic": "hash",
+    "title": "Linear probing + average probe length"
+   },
+   {
+    "no": "5ก",
+    "points": 36,
+    "topic": "graph",
+    "title": "In-degree / out-degree"
+   },
+   {
+    "no": "5ข",
+    "points": 54,
+    "topic": "graph",
+    "title": "DFS"
+   },
+   {
+    "no": "5ค",
+    "points": 60,
+    "topic": "graph",
+    "title": "Strongly connected components"
+   },
+   {
+    "no": "6",
+    "points": 100,
+    "topic": "graph",
+    "title": "Dijkstra"
+   }
+  ]
+ },
+ {
+  "id": "fin-2552-1",
+  "kind": "final",
+  "academicYear": 2552,
+  "term": 1,
+  "courseCode": "วพ.313",
+  "examDate": "2552-09-30",
+  "totalPoints": 500,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/final/203 fin52.pdf",
+   "pages": "1-7"
+  },
+  "items": [
+   {
+    "no": "1ก",
+    "points": 25,
+    "topic": "red-black",
+    "title": "เติม key และสี"
+   },
+   {
+    "no": "1ข",
+    "points": 10,
+    "topic": "red-black",
+    "title": "แปลงเป็น 2-3-4 Tree",
+    "alsoCovers": [
+     "tree-234"
+    ]
+   },
+   {
+    "no": "1ค",
+    "points": 45,
+    "topic": "red-black",
+    "title": "Delete 11"
+   },
+   {
+    "no": "2ก",
+    "points": 40,
+    "topic": "btree",
+    "title": "Delete L"
+   },
+   {
+    "no": "2ข",
+    "points": 40,
+    "topic": "btree",
+    "title": "Delete U"
+   },
+   {
+    "no": "3",
+    "points": 65,
+    "topic": "btree",
+    "title": "จำนวน item สูงสุดในเทอม h, t"
+   },
+   {
+    "no": "4ก",
+    "points": 26,
+    "topic": "hash",
+    "title": "Linear probing"
+   },
+   {
+    "no": "4ข",
+    "points": 26,
+    "topic": "hash",
+    "title": "Quadratic probing"
+   },
+   {
+    "no": "4ค",
+    "points": 26,
+    "topic": "hash",
+    "title": "Double hashing"
+   },
+   {
+    "no": "4ง",
+    "points": 15,
+    "topic": "hash",
+    "title": "Step size k mod 3 ใช้ได้หรือไม่"
+   },
+   {
+    "no": "5ก",
+    "points": 10,
+    "topic": "graph",
+    "title": "BFS"
+   },
+   {
+    "no": "5ข",
+    "points": 15,
+    "topic": "graph",
+    "title": "DFS"
+   },
+   {
+    "no": "5ค",
+    "points": 10,
+    "topic": "graph",
+    "title": "Topological sort"
+   },
+   {
+    "no": "5ง",
+    "points": 30,
+    "topic": "graph",
+    "title": "Strongly connected components"
+   },
+   {
+    "no": "6",
+    "points": 117,
+    "topic": "graph",
+    "title": "Dijkstra (พร้อม priority queue)",
+    "alsoCovers": [
+     "heap"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fin-2557-1",
+  "kind": "final",
+  "academicYear": 2557,
+  "term": 1,
+  "courseCode": "วพ.310",
+  "examDate": "2557-12-12",
+  "totalPoints": 450,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/final/203 fin57.pdf",
+   "pages": "1-4"
+  },
+  "items": [
+   {
+    "no": "1",
+    "points": 60,
+    "topic": "btree",
+    "title": "Minimum degree ที่เป็นไปได้"
+   },
+   {
+    "no": "2",
+    "points": 60,
+    "topic": "btree",
+    "title": "วาด B-Tree ที่เป็นไปได้ทั้งหมดจาก 5 key"
+   },
+   {
+    "no": "3",
+    "points": 60,
+    "topic": "btree",
+    "title": "เขียน B-Tree-Find-Min"
+   },
+   {
+    "no": "4ก",
+    "points": 20,
+    "topic": "hash",
+    "title": "Linear probing"
+   },
+   {
+    "no": "4ข",
+    "points": 20,
+    "topic": "hash",
+    "title": "Double hashing"
+   },
+   {
+    "no": "5",
+    "points": 20,
+    "topic": "hash",
+    "title": "Linear probing เมื่อ table ใหญ่ 4 เท่าของข้อมูล"
+   },
+   {
+    "no": "6ก",
+    "points": 10,
+    "topic": "graph",
+    "title": "Out-degree สูงสุด"
+   },
+   {
+    "no": "6ข",
+    "points": 10,
+    "topic": "graph",
+    "title": "In-degree สูงสุด"
+   },
+   {
+    "no": "6ค",
+    "points": 18,
+    "topic": "graph",
+    "title": "BFS"
+   },
+   {
+    "no": "6ง",
+    "points": 24,
+    "topic": "graph",
+    "title": "DFS"
+   },
+   {
+    "no": "6จ",
+    "points": 15,
+    "topic": "graph",
+    "title": "Forward edge"
+   },
+   {
+    "no": "6ฉ",
+    "points": 15,
+    "topic": "graph",
+    "title": "Topological sort"
+   },
+   {
+    "no": "7",
+    "points": 75,
+    "topic": "graph",
+    "title": "หาช่วงน้ำหนัก x, y, z จาก MST ที่กำหนด"
+   },
+   {
+    "no": "8",
+    "points": 43,
+    "topic": "graph",
+    "title": "Bellman-Ford"
+   }
+  ],
+  "note": "'203 fin57 (1).pdf' คือเฉลยลายมือข้อ 3 ของชุดนี้ ไม่ใช่ข้อสอบอีกชุด"
+ },
+ {
+  "id": "fin-2558-2",
+  "kind": "final",
+  "academicYear": 2558,
+  "term": 2,
+  "courseCode": "วพ.301",
+  "examDate": "2559-05-25",
+  "totalPoints": 450,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/final/Final (1).pdf",
+   "pages": "7-13"
+  },
+  "items": [
+   {
+    "no": "1ก",
+    "points": 20,
+    "topic": "btree",
+    "title": "หา minimum degree"
+   },
+   {
+    "no": "1ข",
+    "points": 30,
+    "topic": "btree",
+    "title": "Insert 60"
+   },
+   {
+    "no": "1ค",
+    "points": 40,
+    "topic": "btree",
+    "title": "Delete 40"
+   },
+   {
+    "no": "2ก",
+    "points": 20,
+    "topic": "hash",
+    "title": "Probe length: key ชนกันหมด"
+   },
+   {
+    "no": "2ข",
+    "points": 20,
+    "topic": "hash",
+    "title": "Probe length: key ไม่ชนเลย"
+   },
+   {
+    "no": "2ค",
+    "points": 45,
+    "topic": "hash",
+    "title": "Probe length: key สองช่วงซ้อนกัน"
+   },
+   {
+    "no": "3",
+    "points": 40,
+    "topic": "hash",
+    "title": "Double hashing"
+   },
+   {
+    "no": "4ก",
+    "points": 30,
+    "topic": "graph",
+    "title": "Prim: ลำดับ edge"
+   },
+   {
+    "no": "4ข",
+    "points": 10,
+    "topic": "graph",
+    "title": "น้ำหนักรวมของ MST"
+   },
+   {
+    "no": "5ก",
+    "points": 43,
+    "topic": "graph",
+    "title": "Bellman-Ford"
+   },
+   {
+    "no": "5ข",
+    "points": 10,
+    "topic": "graph",
+    "title": "Topological sort"
+   },
+   {
+    "no": "5ค",
+    "points": 17,
+    "topic": "graph",
+    "title": "Reduced graph"
+   },
+   {
+    "no": "6",
+    "points": 125,
+    "topic": "graph",
+    "title": "Dijkstra (พร้อม priority queue)",
+    "alsoCovers": [
+     "heap"
+    ]
+   }
+  ],
+  "note": "มีลายมือเฉลยแทรก หน้า pseudocode 5-7 ของต้นฉบับไม่อยู่ในไฟล์"
+ },
+ {
+  "id": "fin-2559-2",
+  "kind": "final",
+  "academicYear": 2559,
+  "term": 2,
+  "courseCode": "วพ.301",
+  "examDate": "2560-05-30",
+  "totalPoints": 450,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/final/Final (1).pdf",
+   "pages": "14-21"
+  },
+  "items": [
+   {
+    "no": "1",
+    "points": 40,
+    "topic": "btree",
+    "title": "จำนวน key สูงสุด"
+   },
+   {
+    "no": "2",
+    "points": 45,
+    "topic": "btree",
+    "title": "Minimum degree ที่เป็นไปได้"
+   },
+   {
+    "no": "3ก",
+    "points": 30,
+    "topic": "btree",
+    "title": "Delete A"
+   },
+   {
+    "no": "3ข",
+    "points": 20,
+    "topic": "btree",
+    "title": "Delete V"
+   },
+   {
+    "no": "3ค",
+    "points": 20,
+    "topic": "btree",
+    "title": "Delete P"
+   },
+   {
+    "no": "4ก",
+    "points": 11,
+    "topic": "hash",
+    "title": "Linear probing"
+   },
+   {
+    "no": "4ข",
+    "points": 10,
+    "topic": "hash",
+    "title": "ปัญหาของ quadratic probing"
+   },
+   {
+    "no": "4ค",
+    "points": 11,
+    "topic": "hash",
+    "title": "Double hashing"
+   },
+   {
+    "no": "4ง",
+    "points": 9,
+    "topic": "hash",
+    "title": "Separate chaining"
+   },
+   {
+    "no": "5ก",
+    "points": 10,
+    "topic": "graph",
+    "title": "หา source จาก log ของ DFS"
+   },
+   {
+    "no": "5ข",
+    "points": 30,
+    "topic": "graph",
+    "title": "สร้าง adjacency list จาก log"
+   },
+   {
+    "no": "5ค",
+    "points": 10,
+    "topic": "graph",
+    "title": "Connected หรือไม่"
+   },
+   {
+    "no": "5ง",
+    "points": 36,
+    "topic": "graph",
+    "title": "ค่า pred / d / f"
+   },
+   {
+    "no": "6",
+    "points": 60,
+    "topic": "graph",
+    "title": "Topological sort ทั้งหมด"
+   },
+   {
+    "no": "7ก",
+    "points": 25,
+    "topic": "graph",
+    "title": "Dijkstra: สมาชิกใน S จากตาราง"
+   },
+   {
+    "no": "7ข",
+    "points": 20,
+    "topic": "graph",
+    "title": "Dijkstra: หารอบ i"
+   },
+   {
+    "no": "7ค",
+    "points": 28,
+    "topic": "graph",
+    "title": "Dijkstra: ตารางรอบ i+1"
+   },
+   {
+    "no": "8",
+    "points": 35,
+    "topic": "graph",
+    "title": "Bellman-Ford"
+   }
+  ],
+  "note": "มีลายมือเฉลยแทรก"
+ },
+ {
+  "id": "fin-2560-2",
+  "kind": "final",
+  "academicYear": 2560,
+  "term": 2,
+  "courseCode": "วพ.301",
+  "examDate": "2561-05-26",
+  "totalPoints": 450,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/final/203 fin61.pdf",
+   "pages": "1-8"
+  },
+  "items": [
+   {
+    "no": "1ก",
+    "points": 30,
+    "topic": "tree-234",
+    "title": "height น้อยสุด"
+   },
+   {
+    "no": "1ข",
+    "points": 30,
+    "topic": "tree-234",
+    "title": "height มากสุด"
+   },
+   {
+    "no": "1ค",
+    "points": 10,
+    "topic": "tree-234",
+    "title": "height ที่เป็นไปได้"
+   },
+   {
+    "no": "2",
+    "points": 60,
+    "topic": "tree-234",
+    "title": "Delete B (top-down)"
+   },
+   {
+    "no": "3ก",
+    "points": 40,
+    "topic": "btree",
+    "title": "Delete L"
+   },
+   {
+    "no": "3ข",
+    "points": 40,
+    "topic": "btree",
+    "title": "Delete U"
+   },
+   {
+    "no": "4",
+    "points": 25,
+    "topic": "hash",
+    "title": "Average probe length จาก table ที่กำหนด"
+   },
+   {
+    "no": "5ก",
+    "points": 15,
+    "topic": "hash",
+    "title": "Linear probing"
+   },
+   {
+    "no": "5ข",
+    "points": 15,
+    "topic": "hash",
+    "title": "Quadratic probing"
+   },
+   {
+    "no": "5ค",
+    "points": 15,
+    "topic": "hash",
+    "title": "Double hashing"
+   },
+   {
+    "no": "6ก",
+    "points": 6,
+    "topic": "graph",
+    "title": "Degree"
+   },
+   {
+    "no": "6ข",
+    "points": 17,
+    "topic": "graph",
+    "title": "BFS"
+   },
+   {
+    "no": "6ค",
+    "points": 18,
+    "topic": "graph",
+    "title": "DFS"
+   },
+   {
+    "no": "6ง",
+    "points": 4,
+    "topic": "graph",
+    "title": "Connected หรือไม่"
+   },
+   {
+    "no": "7ก",
+    "points": 76,
+    "topic": "graph",
+    "title": "Prim (พร้อม priority queue)",
+    "alsoCovers": [
+     "heap"
+    ]
+   },
+   {
+    "no": "7ข",
+    "points": 14,
+    "topic": "graph",
+    "title": "วาด MST"
+   },
+   {
+    "no": "8",
+    "points": 35,
+    "topic": "graph",
+    "title": "Bellman-Ford ใช้กับกราฟนี้ได้หรือไม่"
+   }
+  ],
+  "note": "ชุดเดียวกับ Final (1).pdf หน้า 22-29 (หัวกระดาษ '60') ห้ามนับซ้ำ ชื่อไฟล์ใช้ปีปฏิทิน (61)"
+ },
+ {
+  "id": "fin-2561-2",
+  "kind": "final",
+  "academicYear": 2561,
+  "term": 2,
+  "courseCode": "วพ.301",
+  "examDate": "2562-05-25",
+  "totalPoints": 500,
+  "status": "complete",
+  "source": {
+   "file": "docs/source/final/Final (1).pdf",
+   "pages": "30-37"
+  },
+  "items": [
+   {
+    "no": "1ก1",
+    "points": 5,
+    "topic": "graph",
+    "title": "ผลรวม in + out degree"
+   },
+   {
+    "no": "1ก2",
+    "points": 5,
+    "topic": "graph",
+    "title": "ผลรวม in - out degree"
+   },
+   {
+    "no": "1ข",
+    "points": 15,
+    "topic": "graph",
+    "title": "BFS"
+   },
+   {
+    "no": "1ค",
+    "points": 15,
+    "topic": "graph",
+    "title": "DFS"
+   },
+   {
+    "no": "1ง",
+    "points": 10,
+    "topic": "graph",
+    "title": "Topological sort ทำได้หรือไม่"
+   },
+   {
+    "no": "1จ",
+    "points": 10,
+    "topic": "graph",
+    "title": "Strongly connected หรือไม่"
+   },
+   {
+    "no": "1ฉ",
+    "points": 35,
+    "topic": "graph",
+    "title": "Reduced graph"
+   },
+   {
+    "no": "1ช",
+    "points": 25,
+    "topic": "graph",
+    "title": "Bellman-Ford"
+   },
+   {
+    "no": "2ก",
+    "points": 20,
+    "topic": "btree",
+    "title": "จำนวน key ใน leaf น้อยสุด"
+   },
+   {
+    "no": "2ข",
+    "points": 20,
+    "topic": "btree",
+    "title": "จำนวน key ใน leaf มากสุด"
+   },
+   {
+    "no": "3ก",
+    "points": 30,
+    "topic": "btree",
+    "title": "นับการเปรียบเทียบตอนค้นหา"
+   },
+   {
+    "no": "3ข",
+    "points": 20,
+    "topic": "btree",
+    "title": "นับ Disk-Read"
+   },
+   {
+    "no": "3ค",
+    "points": 30,
+    "topic": "btree",
+    "title": "Insert 22"
+   },
+   {
+    "no": "3ง",
+    "points": 20,
+    "topic": "btree",
+    "title": "Delete 15"
+   },
+   {
+    "no": "4ก",
+    "points": 30,
+    "topic": "hash",
+    "title": "หาลำดับ insert จาก table"
+   },
+   {
+    "no": "4ข",
+    "points": 5,
+    "topic": "hash",
+    "title": "Average probe length"
+   },
+   {
+    "no": "5ก",
+    "points": 25,
+    "topic": "hash",
+    "title": "Linear probing"
+   },
+   {
+    "no": "5ข",
+    "points": 25,
+    "topic": "hash",
+    "title": "Quadratic probing"
+   },
+   {
+    "no": "5ค",
+    "points": 25,
+    "topic": "hash",
+    "title": "Double hashing"
+   },
+   {
+    "no": "6ก",
+    "points": 116,
+    "topic": "graph",
+    "title": "Prim (พร้อม priority queue)",
+    "alsoCovers": [
+     "heap"
+    ]
+   },
+   {
+    "no": "6ข",
+    "points": 14,
+    "topic": "graph",
+    "title": "วาด MST"
+   }
+  ],
+  "note": "มีลายมือเฉลยแทรก"
+ }
+]

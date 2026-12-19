@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* โหมดมืดคุมด้วย class="dark" บน <html> (ดู src/lib/theme.ts) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --paper: #f1eeea;        /* พื้นหลังจาก template ห้ามเปลี่ยน */
+  --card: #fffdfb;
+  --ink: #171412;
+  --ink-soft: #5f574e;
+  --line: #171412;
+  --faint: #dbd5ce;        /* ลายตกแต่งจาง */
+  --accent: #ffa85d;       /* สีพีชหลัก ใช้กับรูปทรงและพื้นปุ่ม */
+  --accent-soft: #ffe3cb;
+  --accent-text: #9a4a0c;  /* ใช้แทน accent เมื่อเป็นตัวหนังสือบนพื้นสว่าง */
+  --on-accent: #171412;
+  --title-fill: #ffffff;
+  --ok: #1f7a4d;
+  --bad: #b3261e;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #1b1816;
+  --card: #272320;
+  --ink: #f4efe9;
+  --ink-soft: #b5aba0;
+  --line: #8f857a;
+  --faint: #3a342f;
+  --accent: #ffa85d;
+  --accent-soft: #4a321f;
+  --accent-text: #ffa85d;
+  --on-accent: #171412;
+  --title-fill: #1b1816;
+  --ok: #6fd39b;
+  --bad: #ff9a8f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --font-sans: "Anuphan Variable", system-ui, sans-serif;
+  --font-display: "Kanit", "Anuphan Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+/* ขนาดและระยะกลาง: ทุกหน้าใช้ผ่าน utility ด้านล่าง ห้ามใส่ max-w-* หรือระยะแยกในแต่ละหน้า
+   (ปรับมือถือภายหลังที่นี่ที่เดียว) */
+:root {
+  --w-page: 72rem;     /* กรอบทั้งหน้า ตรงกับ canvas 1440 ของ template หักขอบ */
+  --w-wide: 64rem;     /* ตัวเล่น ภาพอธิบาย ตาราง */
+  --w-read: 48rem;     /* ย่อหน้าเนื้อหา */
+  --gutter: 1.25rem;
+  --gap-section: 4rem;
+  --card-radius: 1rem;
+  --card-border: 1.5px;
+}
+@utility shell { max-width: var(--w-page); margin-inline: auto; width: 100%; padding-inline: var(--gutter); }
+@utility col-wide { max-width: var(--w-wide); margin-inline: auto; width: 100%; }
+@utility col-read { max-width: var(--w-read); margin-inline: auto; width: 100%; }
+@utility card { border-radius: var(--card-radius); border: var(--card-border) solid var(--line); background: var(--card); }
+@utility gap-section { margin-top: var(--gap-section); }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); line-height: 1.7; }
+  h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+  /* ปิด ligature ของ JetBrains Mono ให้ != >= ++ -- แสดงเป็นตัวอักษรตรงกับสไลด์ */
+  code, pre, kbd, samp, .font-mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+}
+
+/* หัวเรื่องตัวขอบดำไส้ขาวแบบใน template ใช้กับหัวเรื่องหลักของหน้าเท่านั้น */
+@utility title-outline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--title-fill);
+  -webkit-text-stroke: 0.07em var(--ink);
+  paint-order: stroke fill;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,79 @@
+"use client";
+
+import { useState } from "react";
+import { progressActions } from "@/components/lesson/useProgress";
+import { SortRow } from "@/components/player/SortViz";
+import { check, checkPart, type Choice, type DoIt, type OrderLines, type Question, type Result, type Shown } from "@/lib/quiz/sortQuiz";
+import { btn, Verdict } from "./Questions";
+
+type Report = (ok: boolean, finished?: boolean) => void;
+
+function Rows({ shown }: { shown: Shown[] }) {
+  if (!shown.length) return null;
+  return <div className="mt-3 space-y-2">{shown.map((s) => <SortRow key={s.label} row={{ label: s.label, cells: s.cells }} />)}</div>;
+}
+
+function Options({ options, onPick, disabled }: { options: string[]; onPick: (i: number) => void; disabled: boolean }) {
+  return <div role="group" className="mt-3 flex flex-wrap gap-2">{options.map((o, i) => <button key={i} disabled={disabled} className={`${btn} font-mono`} onClick={() => onPick(i)}>{o}</button>)}</div>;
+}
+
+function ChoiceQ({ q, report }: { q: Choice; report: Report }) {
+  const [r, setR] = useState<Result | null>(null);
+  return (
+    <div>
+      {q.source && <p className="text-sm text-ink-soft">{q.source}</p>}
+      <p>{q.prompt}</p>
+      <Rows shown={q.shown} />
+      <Options options={q.options} disabled={!!r} onPick={(v) => { const res = check(q, { value: v }); setR(res); report(res.ok); }} />
+      <Verdict r={r} />
+    </div>
+  );
+}
+
+function DoItQ({ q, report }: { q: DoIt; report: Report }) {
+  const [i, setI] = useState(0);
+  const [r, setR] = useState<Result | null>(null);
+  const [mistake, setMistake] = useState(false);
+  const finished = i >= q.parts.length;
+  const answer = (v: number) => {
+    const res = checkPart(q, i, v);
+    setR(res);
+    if (!res.ok) { if (!mistake) { setMistake(true); report(false, false); } return; }
+    if (i + 1 >= q.parts.length) report(!mistake);
+    setI(i + 1);
+  };
+  return (
+    <div>
+      <p>{q.prompt}</p>
+      <Rows shown={q.shown} />
+      {!finished && <p className="mt-2 font-semibold">ข้อย่อย {i + 1} จาก {q.parts.length}: {q.parts[i].prompt}</p>}
+      {!finished && <Options options={q.parts[i].options} disabled={false} onPick={answer} />}
+      <Verdict r={r} />
+      {finished && <p className="mt-2 text-sm text-ink-soft">{mistake ? "จบแล้ว ข้อนี้นับว่าพลาดเพราะมีข้อย่อยที่ผิด" : "ถูกทุกข้อย่อย"}</p>}
+    </div>
+  );
+}
+
+function OrderQ({ q, report }: { q: OrderLines; report: Report }) {
+  const [order, setOrder] = useState<number[]>([]);
+  const [r, setR] = useState<Result | null>(null);
+  const full = order.length === q.shuffled.length;
+  return (
+    <div>
+      <p>เรียงบรรทัดของ <b lang="en" className="font-mono">{q.fn}</b> ให้ถูก (ไม่รวมบรรทัดหัวฟังก์ชัน คัดจาก pseudocode ในสไลด์) กดตามลำดับ กดซ้ำฝั่งขวาเพื่อเอาออก ย่อหน้าไม่ต้องจัด</p>
+      <div className="mt-3 grid gap-4 lg:grid-cols-2">
+        <ul lang="en" className="space-y-1">{q.shuffled.map((t, k) => !order.includes(k) && <li key={k}><button disabled={!!r} onClick={() => setOrder([...order, k])} className={`${btn} w-full break-words text-left font-mono text-sm`}>{t.trim()}</button></li>)}</ul>
+        <ol lang="en" className="min-h-24 space-y-1 rounded-xl border-[1.5px] border-dashed border-line p-2">{order.map((k, x) => <li key={k} className="flex items-center gap-2"><span className="w-5 text-right font-mono text-xs text-ink-soft">{x + 1}</span><button disabled={!!r} onClick={() => setOrder(order.filter((y) => y !== k))} className={`${btn} min-w-0 flex-1 break-words text-left font-mono text-sm`}>{q.shuffled[k].trim()}</button></li>)}</ol>
+      </div>
+      <button disabled={!!r || !full} onClick={() => { const res = check(q, { lines: order.map((k) => q.shuffled[k]) }); setR(res); report(res.ok); }} className={`${btn} mt-3 bg-accent text-on-accent`}>ตรวจ</button>
+      <Verdict r={r} />
+    </div>
+  );
+}
+
+export function SortQuestionView({ q, onAnswered }: { q: Question; onAnswered?: () => void }) {
+  const report: Report = (ok, finished = true) => { progressActions.record(q.id, q.skill, ok); if (finished) onAnswered?.(); };
+  if (q.kind === "order-lines") return <OrderQ key={q.id} q={q} report={report} />;
+  if ("parts" in q) return <DoItQ key={q.id} q={q} report={report} />;
+  return <ChoiceQ key={q.id} q={q} report={report} />;
+}
