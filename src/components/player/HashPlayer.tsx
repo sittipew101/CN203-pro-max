@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { chainRun, hashRun, isPrime, type Cfg, type HS, type Op } from "@/lib/algorithms/hash";
 import { hashCode, type HCode } from "@/lib/algorithms/hashCode";
 import type { Step } from "@/lib/algorithms/step";
-import { CodePlayer, type Chip } from "./CodePlayer";
+import { CodePlayer, Field, PlayerForm, type Chip } from "./CodePlayer";
 import { HashChainViz, HashOpenViz } from "./HashViz";
 
 export type Scheme = "linear" | "quadratic" | "double" | "chaining";
@@ -47,10 +47,10 @@ export function HashPlayer({ id, defaultPreset = 0 }: { id: string; defaultPrese
   const [scheme, setScheme] = useState<Scheme>(first.scheme);
   const [N, setN] = useState(first.N);
   const [c, setC] = useState(first.c ?? 7);
-  const [keysText, setKeysText] = useState("");
-  const [searchText, setSearchText] = useState("");
+  const [keysText, setKeysText] = useState(first.keys.join(" "));
+  const [searchText, setSearchText] = useState(first.search.join(" "));
+  const [preset, setPreset] = useState(presetsH.indexOf(first));
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
   const [k, setK] = useState(0);
 
   const steps: Step<HS>[] = useMemo(() => {
@@ -69,57 +69,41 @@ export function HashPlayer({ id, defaultPreset = 0 }: { id: string; defaultPrese
     ? [["key ที่ใส่แล้ว", upto.filter((s) => s.code === "chainInsert" && s.line === 3).length], ["เทียบกัน", step.vars.compare ?? "-"]]
     : [["probe ครั้งนี้", step.vars.probes ?? "-"], ["insert แล้ว", inserted.length], ["probe เฉลี่ย insert", avg === null ? "-" : Math.round(avg * 1000) / 1000]];
 
-  function start(p: PresetH) {
-    setRun(p); setK(0); setError(null); setOpen(false);
+  function start(p: PresetH, from: number) {
+    setRun(p); setK(0); setError(null); setPreset(from);
     document.getElementById(id)?.scrollIntoView({ block: "start" });
   }
+  function pick(i: number) {
+    const p = presetsH[i];
+    setScheme(p.scheme); setN(p.N); setC(p.c ?? 7); setKeysText(p.keys.join(" ")); setSearchText(p.search.join(" "));
+    start(p, i);
+  }
   function custom() {
+    const cur = presetsH[preset];
+    if (cur && scheme === cur.scheme && N === cur.N && (scheme !== "double" || c === cur.c) && keysText === cur.keys.join(" ") && searchText === cur.search.join(" ")) return pick(preset);
     const a = parseNums(keysText);
     const b = parseNums(searchText);
-    if (!a.ok) { setError(a.error); setOpen(true); return; }
-    if (!b.ok) { setError(b.error); setOpen(true); return; }
-    if (new Set(a.keys).size !== a.keys.length) { setError("ห้ามมี key ซ้ำ"); setOpen(true); return; }
-    if (!a.keys.length) { setError("ใส่ key ที่จะ insert อย่างน้อย 1 ตัว"); setOpen(true); return; }
-    if (scheme !== "chaining" && a.keys.length > N) { setError(`open addressing ใส่ได้ไม่เกิน N = ${N} ตัว`); setOpen(true); return; }
-    if (scheme === "double" && (c < 2 || c >= N)) { setError("ค่าคงที่ของ h2 ต้องมากกว่า 1 และน้อยกว่า N (สไลด์แนะนำจำนวนเฉพาะ)"); setOpen(true); return; }
-    start({ label: `ตารางของคุณ (${SCHEME_LABEL[scheme]}, N = ${N}${scheme === "double" ? `, c = ${c}` : ""})`, scheme, N, c: scheme === "double" ? c : undefined, keys: a.keys, search: b.keys });
+    if (!a.ok) { setError(a.error); return; }
+    if (!b.ok) { setError(b.error); return; }
+    if (new Set(a.keys).size !== a.keys.length) { setError("ห้ามมี key ซ้ำ"); return; }
+    if (!a.keys.length) { setError("ใส่ key ที่จะ insert อย่างน้อย 1 ตัว"); return; }
+    if (scheme !== "chaining" && a.keys.length > N) { setError(`open addressing ใส่ได้ไม่เกิน N = ${N} ตัว`); return; }
+    if (scheme === "double" && (c < 2 || c >= N)) { setError("ค่าคงที่ของ h2 ต้องมากกว่า 1 และน้อยกว่า N (สไลด์แนะนำจำนวนเฉพาะ)"); return; }
+    start({ label: `ตารางของคุณ (${SCHEME_LABEL[scheme]}, N = ${N}${scheme === "double" ? `, c = ${c}` : ""})`, scheme, N, c: scheme === "double" ? c : undefined, keys: a.keys, search: b.keys }, -1);
   }
   const warn = scheme !== "chaining" && !isPrime(N) ? "N ไม่ใช่จำนวนเฉพาะ สไลด์หน้า 6 แนะนำให้ใช้จำนวนเฉพาะ ผลอาจชนมากขึ้น (และ quadratic หาช่องไม่เจอได้แม้ตารางยังไม่เต็ม ไม่ว่า N จะเป็นจำนวนเฉพาะหรือไม่)" : null;
 
   const input = (
-    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 card">
-      <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">ใส่ตารางเอง หรือเลือกตัวอย่าง</summary>
-      <form onSubmit={(e) => { e.preventDefault(); custom(); }} className="border-t border-faint p-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="text-sm font-semibold">วิธีแก้ชน
-            <select value={scheme} onChange={(e) => setScheme(e.target.value as Scheme)} className="mt-1 block min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 text-base">
-              {(Object.keys(SCHEME_LABEL) as Scheme[]).map((s) => <option key={s} value={s}>{SCHEME_LABEL[s]}</option>)}
-            </select>
-          </label>
-          <label className="w-24 text-sm font-semibold">N
-            <input type="number" min={2} max={MAX_N} value={N} onChange={(e) => setN(Math.max(2, Math.min(MAX_N, Number(e.target.value) || 2)))} className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          {scheme === "double" && (
-            <label className="w-24 text-sm font-semibold">c ของ h2
-              <input type="number" min={2} max={MAX_N} value={c} onChange={(e) => setC(Number(e.target.value) || 2)} className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-            </label>
-          )}
-          <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">key ที่ insert ตามลำดับ
-            <input value={keysText} onChange={(e) => setKeysText(e.target.value)} placeholder="เช่น 18 41 22 44 59 32 31 73" autoComplete="off" aria-invalid={!!error} className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          <label className="w-40 text-sm font-semibold">search (ไม่ใส่ก็ได้)
-            <input value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder="เช่น 31 5" autoComplete="off" className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          <button className="min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-5 font-semibold text-on-accent hover:brightness-105">เริ่ม</button>
-        </div>
-        {warn && <p className="mt-2 text-sm text-ink-soft">{warn}</p>}
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-ink-soft">ตัวอย่าง</span>
-          {presetsH.map((p) => <button key={p.label} type="button" onClick={() => start(p)} className="min-h-11 rounded-xl border-[1.5px] border-line px-3 font-medium hover:bg-accent-soft">{p.label}</button>)}
-        </div>
-        {error && <p role="alert" className="mt-3 rounded-xl border-[1.5px] border-bad p-3 text-bad"><span aria-hidden>✗ </span>{error}</p>}
-      </form>
-    </details>
+    <PlayerForm id={id} onSubmit={custom} presets={presetsH} preset={preset} onPick={pick}
+      hint={<>key ที่ insert ตามลำดับ และ key ที่จะ search (ไม่ใส่ก็ได้) จำนวนเต็มไม่ติดลบ ไม่เกิน {MAX_KEYS} ตัว คั่นด้วยเว้นวรรคหรือจุลภาค{warn ? ` · ${warn}` : ""}</>} error={error}>
+      <select aria-label="วิธีแก้ชน" value={scheme} onChange={(e) => setScheme(e.target.value as Scheme)} className="field text-base">
+        {(Object.keys(SCHEME_LABEL) as Scheme[]).map((s) => <option key={s} value={s}>{SCHEME_LABEL[s]}</option>)}
+      </select>
+      <Field label="N" type="number" min={2} max={MAX_N} value={N} onChange={(e) => setN(Math.max(2, Math.min(MAX_N, Number(e.target.value) || 2)))} className="w-20" />
+      {scheme === "double" && <Field label="c" type="number" min={2} max={MAX_N} value={c} onChange={(e) => setC(Number(e.target.value) || 2)} className="w-20" />}
+      <Field label="insert" value={keysText} onChange={(e) => setKeysText(e.target.value)} placeholder="18 41 22" aria-invalid={!!error} className="w-56" />
+      <Field label="search" value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder="31 5" className="w-24" />
+    </PlayerForm>
   );
 
   const stepKey = step.vars.key;

@@ -26,20 +26,20 @@ export function PathDemo() {
     <div className="card p-4">
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm font-semibold">n = <span className="w-7 font-mono">{n}</span>
-          <input type="range" min={1} max={31} value={n} onChange={(e) => setN(Number(e.target.value))} className="w-40 accent-accent" />
+          <input type="range" min={1} max={31} value={n} onChange={(e) => setN(Number(e.target.value))} className="w-40 accent-green" />
         </label>
         <div role="group" aria-label="ทิศทาง" className="flex gap-2">
           {(["up", "down"] as const).map((m) => (
-            <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)} className={`min-h-11 rounded-xl border-[1.5px] px-3 text-sm font-semibold ${mode === m ? "border-on-accent bg-accent text-on-accent" : "border-line"}`}>{m === "up" ? "insert: ขึ้น" : "removeMax: ลง"}</button>
+            <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)} className={`min-h-11 rounded-xl border px-3 text-sm font-semibold ${mode === m ? "border-on-shape bg-green text-on-shape" : "border-hair"}`}>{m === "up" ? "insert: ขึ้น" : "removeMax: ลง"}</button>
           ))}
         </div>
       </div>
       <svg viewBox={`0 0 ${W} ${levels * ROW + 4}`} role="img" aria-label={`ต้นไม้ ${n} node ความสูง ${h} ทางที่ไฮไลต์ยาว ${path.length - 1} ช่วง`} className="mx-auto mt-3 block w-full max-w-md">
         {Array.from({ length: n }, (_, i) => i > 0 && (
-          <line key={i} x1={pos((i - 1) >> 1).x} y1={pos((i - 1) >> 1).y} x2={pos(i).x} y2={pos(i).y} strokeWidth={on.has(i) && on.has((i - 1) >> 1) ? 4 : 1.5} className={on.has(i) && on.has((i - 1) >> 1) ? "stroke-accent" : "stroke-ink-soft"} />
+          <line key={i} x1={pos((i - 1) >> 1).x} y1={pos((i - 1) >> 1).y} x2={pos(i).x} y2={pos(i).y} strokeWidth={on.has(i) && on.has((i - 1) >> 1) ? 4 : 1.5} className={on.has(i) && on.has((i - 1) >> 1) ? "stroke-green" : "stroke-ink-soft"} />
         ))}
         {Array.from({ length: n }, (_, i) => (
-          <circle key={i} cx={pos(i).x} cy={pos(i).y} r={8} strokeWidth={1.5} className={`stroke-ink ${on.has(i) ? "fill-accent" : "fill-card"}`} />
+          <circle key={i} cx={pos(i).x} cy={pos(i).y} r={8} strokeWidth={1.5} className={`stroke-ink ${on.has(i) ? "fill-green" : "fill-card"}`} />
         ))}
       </svg>
       <p className="mt-2 text-base">

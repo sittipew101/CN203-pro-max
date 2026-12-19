@@ -6,7 +6,7 @@ import { TreeViz234 } from "@/components/player/TreeViz234";
 import { mwBuild, mwSearch, type MwSpec } from "@/lib/algorithms/multiway";
 import { build, finalTree, insertBU, insertTD, is234, shape, type Spec } from "@/lib/algorithms/tree234";
 
-const pill = (on: boolean) => `min-h-11 rounded-xl border-[1.5px] px-3 font-mono font-medium ${on ? "border-on-accent bg-accent text-on-accent" : "border-line hover:bg-accent-soft"}`;
+const pill = (on: boolean) => `min-h-11 rounded-xl border px-3 font-mono font-medium ${on ? "border-on-shape bg-green text-on-shape" : "border-hair hover:bg-green-soft"}`;
 
 // สไลด์หน้า 10-11: multi-way search tree ที่มีลิงก์ว่าง (ลิงก์ช่อง 0 ของ 52 54 ว่าง ฯลฯ)
 const MW: MwSpec = { k: [50, 60, 80], c: { 0: { k: [30, 35] }, 1: { k: [58, 59], c: { 0: { k: [52, 54], c: { 2: { k: [57], c: { 0: { k: [55, 56] } } } } } } }, 2: { k: [63, 70, 73], c: { 0: { k: [61, 62] } } }, 3: { k: [96] } } };
@@ -27,9 +27,9 @@ export function MultiWayDemo() {
       <TreeViz234 root={root} hi={s.hi} mark={key} label="multi-way search tree จากสไลด์หน้า 10" />
       <p aria-live="polite" className="mt-2 min-h-12 rounded-xl bg-paper p-3">{s.explain}</p>
       <div className="mt-2 flex gap-2">
-        <button disabled={i === 0} onClick={() => setI(i - 1)} className="min-h-11 rounded-xl border-[1.5px] border-line px-4 font-semibold disabled:opacity-40">ย้อนหลัง</button>
-        <button disabled={done} onClick={() => setI(i + 1)} className="min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-4 font-semibold text-on-accent disabled:opacity-40">เดินหน้า</button>
-        <button onClick={() => setI(0)} className="min-h-11 rounded-xl border-[1.5px] border-line px-4 font-semibold">เริ่มใหม่</button>
+        <button disabled={i === 0} onClick={() => setI(i - 1)} className="btn min-h-11 px-4 font-semibold disabled:opacity-40">ย้อนหลัง</button>
+        <button disabled={done} onClick={() => setI(i + 1)} className="btn-primary min-h-11 px-4 font-semibold disabled:opacity-40">เดินหน้า</button>
+        <button onClick={() => setI(0)} className="btn min-h-11 px-4 font-semibold">เริ่มใหม่</button>
       </div>
     </div>
   );
@@ -73,7 +73,7 @@ export function ValidGallery() {
     <div className="card p-4">
       <div className="mb-2 flex flex-wrap gap-2">{GALLERY.map((x, k) => <button key={x.name} onClick={() => setI(k)} aria-pressed={k === i} className={pill(k === i).replace("font-mono ", "")}>{x.name}</button>)}</div>
       <TreeViz234 root={root} label={g.name} />
-      <p className={`mt-2 rounded-xl border-[1.5px] p-3 ${ok ? "border-ok" : "border-bad"}`}><b>{ok ? "✓ เป็น 2-3-4 tree" : "✗ ไม่ใช่ 2-3-4 tree"}</b> {g.why}</p>
+      <p className={`mt-2 rounded-xl border p-3 ${ok ? "border-ok" : "border-bad"}`}><b>{ok ? "✓ เป็น 2-3-4 tree" : "✗ ไม่ใช่ 2-3-4 tree"}</b> {g.why}</p>
     </div>
   );
 }

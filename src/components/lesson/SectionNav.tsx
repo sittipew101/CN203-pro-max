@@ -2,13 +2,14 @@ import Link from "next/link";
 
 type L = { href: string; label: string } | null;
 
-/** ปุ่มก่อนหน้า/ถัดไปท้ายหัวข้อ */
-export function SectionNav({ prev, next }: { prev: L; next: L }) {
-  const cls = "flex min-h-14 flex-col justify-center card px-4 py-2 hover:bg-accent-soft";
+/** ท้ายหัวข้อ: ลิงก์ก่อนหน้าซ้าย ปุ่มจบหัวข้อกลาง ลิงก์ถัดไปขวา */
+export function SectionNav({ prev, next, done }: { prev: L; next: L; done?: React.ReactNode }) {
+  const cls = "flex min-h-11 items-center font-display font-semibold text-green-text hover:underline";
   return (
-    <nav aria-label="หัวข้อก่อนหน้าและถัดไป" className="col-read mt-12 grid gap-3 sm:grid-cols-2">
-      {prev ? <Link href={prev.href} className={cls}><span className="text-sm text-ink-soft"><span aria-hidden>← </span>ก่อนหน้า</span><span lang="en" className="font-semibold">{prev.label}</span></Link> : <span />}
-      {next && <Link href={next.href} className={`${cls} sm:text-right`}><span className="text-sm text-ink-soft">ถัดไป<span aria-hidden> →</span></span><span lang="en" className="font-semibold">{next.label}</span></Link>}
+    <nav aria-label="หัวข้อก่อนหน้าและถัดไป" className="mt-10 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+      {prev ? <Link href={prev.href} lang="en" className={cls}><span className="sr-only">ก่อนหน้า </span>{prev.label}</Link> : <span />}
+      {done ?? <span />}
+      {next ? <Link href={next.href} lang="en" className={`${cls} justify-end text-right`}><span className="sr-only">ถัดไป </span>{next.label}</Link> : <span />}
     </nav>
   );
 }

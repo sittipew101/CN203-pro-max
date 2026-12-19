@@ -20,15 +20,15 @@ export function Flashcards({ cards, skill }: { cards: Card[]; skill: string }) {
       <p className="text-sm text-ink-soft">การ์ด {(k % cards.length) + 1} จาก {cards.length} · ตอบในใจก่อน แล้วค่อยเปิดดู</p>
       <div className="mt-2 min-h-40 card p-5">
         <p className="text-lg font-semibold">{card.q}</p>
-        {show && <p className="mt-3 border-t border-faint pt-3">{card.a}</p>}
+        {show && <p className="mt-3 border-t border-hair pt-3">{card.a}</p>}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {!show ? (
-          <button onClick={() => setShow(true)} className="min-h-12 rounded-xl border-[1.5px] border-on-accent bg-accent px-6 font-semibold text-on-accent">ดูคำตอบ</button>
+          <button onClick={() => setShow(true)} className="btn-primary min-h-12 px-6 font-semibold">ดูคำตอบ</button>
         ) : (
           <>
-            <button onClick={() => mark(true)} className="min-h-12 rounded-xl border-[1.5px] border-ok px-5 font-semibold text-ok"><span aria-hidden>✓ </span>ตอบได้</button>
-            <button onClick={() => mark(false)} className="min-h-12 rounded-xl border-[1.5px] border-bad px-5 font-semibold text-bad"><span aria-hidden>✗ </span>ยังไม่ได้</button>
+            <button onClick={() => mark(true)} className="min-h-12 rounded-xl border border-ok px-5 font-semibold text-ok"><span aria-hidden>✓ </span>ตอบได้</button>
+            <button onClick={() => mark(false)} className="min-h-12 rounded-xl border border-bad px-5 font-semibold text-bad"><span aria-hidden>✗ </span>ยังไม่ได้</button>
           </>
         )}
       </div>

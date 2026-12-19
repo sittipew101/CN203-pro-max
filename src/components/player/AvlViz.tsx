@@ -71,10 +71,10 @@ export function AvlViz({ root, tags = {}, focus = [], ring = null, ghost, showBf
         return (
           <g key={p.n.id} onClick={pick ? () => pick(p.n.id) : undefined} onKeyDown={pick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p.n.id); } } : undefined} role={pick ? "button" : undefined} tabIndex={pick ? 0 : undefined} aria-pressed={pick ? sel : undefined} aria-label={pick ? `node ${p.n.key}` : undefined} className={pick ? "cursor-pointer outline-none focus-visible:[&>circle:first-of-type]:stroke-[4]" : undefined}>
             {(on && ring) && <circle cx={p.x} cy={p.y} r={R + 4} fill="none" className="stroke-ink" strokeWidth={2} strokeDasharray={ring === "dashed" ? "4 3" : undefined} />}
-            <circle cx={p.x} cy={p.y} r={R} className={`${on || sel ? "fill-accent" : "fill-card"} ${bad ? "stroke-bad" : "stroke-ink"}`} strokeWidth={bad || sel ? 3 : 1.5} />
-            <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" className={`font-mono text-[13px] font-bold ${on || sel ? "fill-on-accent" : "fill-ink"}`}>{names?.[p.n.id] ?? p.n.key}</text>
+            <circle cx={p.x} cy={p.y} r={R} className={`${on || sel ? "fill-green" : "fill-card"} ${bad ? "stroke-bad" : "stroke-ink"}`} strokeWidth={bad || sel ? 3 : 1.5} />
+            <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" className={`font-mono text-[13px] font-bold ${on || sel ? "fill-on-shape" : "fill-ink"}`}>{names?.[p.n.id] ?? p.n.key}</text>
             {showBf && <text x={p.parent && p.x < p.parent.x ? p.x - R - 1 : p.x + R + 1} y={p.y - R + 1} textAnchor={p.parent && p.x < p.parent.x ? "end" : "start"} className={`font-mono text-[10px] font-bold ${bad ? "fill-bad" : "fill-ink-soft"}`}>{b > 0 ? `+${b}` : b}</text>}
-            {tag && <text x={p.x} y={p.y + R + 13} textAnchor="middle" className="fill-accent-text font-mono text-[11px] font-bold">{tag}</text>}
+            {tag && <text x={p.x} y={p.y + R + 13} textAnchor="middle" className="fill-green-text font-mono text-[11px] font-bold">{tag}</text>}
           </g>
         );
       })}

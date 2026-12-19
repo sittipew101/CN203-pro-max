@@ -108,3 +108,11 @@ export function stepKind(steps: Step<HeapState>[], k: number): StepKind {
   if ((code === "maxHeapify" && line === 11 && vars.largest === vars.i) || (code === "insert" && line === 7)) return "stop";
   return "other";
 }
+
+/** ตัวปัจจุบัน (เขียว) คือ i ของ maxHeapify/buildMaxHeap/heapSort และช่องว่าง p ของ insert ที่เหลือใน focus เป็นตัวที่เอามาเทียบหรือสลับด้วย (ชมพู) */
+export function heapPink(fn: HeapFn, focus: number[], vars: Record<string, unknown>): number[] {
+  const cur = fn === "insert" ? vars.p : vars.i;
+  if (typeof cur !== "number") return focus.length > 1 ? focus.slice(1) : [];
+  return focus.filter((f) => f !== cur);
+}
+

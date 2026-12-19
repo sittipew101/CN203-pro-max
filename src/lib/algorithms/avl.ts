@@ -245,3 +245,11 @@ export function remove(root: N | null, key: number, tie: Tie = "single"): Step<A
   rec("avlRemove", steps, 4, { root: t, roles: {} }, vars, [], "ตรวจถึง root แล้ว ต้นไม้เป็น AVL");
   return steps;
 }
+
+/** key เรียงตามชั้น (บนลงล่าง ซ้ายไปขวา) ใส่ตามลำดับนี้ด้วย build แล้วได้ต้นไม้ AVL รูปเดิมเสมอ เพราะทุกช่วงระหว่างทางยังสมดุล ไม่มีการหมุน */
+export function levelOrder(spec: Spec | null): number[] {
+  const out: number[] = [];
+  const q: (Spec | null | undefined)[] = [spec];
+  while (q.length) { const n = q.shift(); if (n) { out.push(n[0]); q.push(n[1], n[2]); } }
+  return out;
+}

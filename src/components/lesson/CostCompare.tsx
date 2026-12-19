@@ -18,7 +18,7 @@ export function CostCompare() {
       <div role="group" aria-label="จำนวน item" className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold">n =</span>
         {SIZES.map((s) => (
-          <button key={s} aria-pressed={s === n} onClick={() => setN(s)} className={`min-h-11 rounded-xl border-[1.5px] px-3 font-mono text-sm ${s === n ? "border-on-accent bg-accent font-bold text-on-accent" : "border-line"}`}>{fmt(s)}</button>
+          <button key={s} aria-pressed={s === n} onClick={() => setN(s)} className={`min-h-11 rounded-xl border px-3 font-mono text-sm ${s === n ? "border-on-shape bg-green font-bold text-on-shape" : "border-hair"}`}>{fmt(s)}</button>
         ))}
       </div>
       <div className="mt-4 space-y-5">
@@ -32,7 +32,7 @@ export function CostCompare() {
                 <div key={name} className="mt-2 grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2 text-sm">
                   <span lang="en">{name}</span>
                   <div>
-                    <div className="flex items-center gap-2"><span className="h-4 rounded-sm border border-line bg-accent" style={{ width: bar(v) }} /><b className="shrink-0 font-mono">{fmt(v)}</b></div>
+                    <div className="flex items-center gap-2"><span className="h-4 rounded-sm border border-hair bg-green" style={{ width: bar(v) }} /><b className="shrink-0 font-mono">{fmt(v)}</b></div>
                     <span className="text-xs text-ink-soft">{note}</span>
                   </div>
                 </div>

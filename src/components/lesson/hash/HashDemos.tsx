@@ -5,8 +5,8 @@ import { M } from "@/components/Math";
 import { HashOpenViz } from "@/components/player/HashViz";
 import { avgProbes, designN, hashOf, h2, loadFor, openBuild, probeIndex, spread, wordBase27, wordSum, type Cfg, type Scheme } from "@/lib/algorithms/hash";
 
-const num = "min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base";
-const pill = (on: boolean) => `min-h-11 rounded-xl border-[1.5px] px-3 font-medium ${on ? "border-on-accent bg-accent text-on-accent" : "border-line hover:bg-accent-soft"}`;
+const num = "min-h-11 rounded-xl border border-hair bg-paper px-3 font-mono text-base";
+const pill = (on: boolean) => `min-h-11 rounded-xl border px-3 font-medium ${on ? "border-on-shape bg-green text-on-shape" : "border-hair hover:bg-green-soft"}`;
 const nums = (s: string) => s.split(/[\s,]+/).filter(Boolean).map(Number).filter((x) => Number.isInteger(x) && x >= 0);
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
@@ -44,7 +44,7 @@ export function SpreadDemo() {
         <label className="text-sm font-semibold">N<input type="number" min={2} max={200} value={N} onChange={(e) => setN(Math.max(2, Math.min(200, Number(e.target.value) || 2)))} className={`${num} ml-2 w-24`} /></label>
       </div>
       <div role="img" aria-label={`จำนวน key ในแต่ละช่องของตารางขนาด ${N}`} className="mt-3 flex h-24 items-end gap-px">
-        {s.buckets.map((c, i) => <span key={i} title={`ช่อง ${i}: ${c} ตัว`} className={`min-w-px flex-1 ${c > 1 ? "bg-accent" : c === 1 ? "bg-line" : "bg-faint"}`} style={{ height: `${Math.max(c / max, 0.04) * 100}%` }} />)}
+        {s.buckets.map((c, i) => <span key={i} title={`ช่อง ${i}: ${c} ตัว`} className={`min-w-px flex-1 ${c > 1 ? "bg-green" : c === 1 ? "bg-ink-soft" : "bg-hair"}`} style={{ height: `${Math.max(c / max, 0.04) * 100}%` }} />)}
       </div>
       <p className="mt-2 text-sm">ใช้ {s.used} ช่องจาก {N} · ช่องที่แน่นสุดมี {s.worst} ตัว · key ที่ชนกับตัวอื่น {s.colliding} จาก 80 · N {prime(N) ? "เป็น" : "ไม่เป็น"}จำนวนเฉพาะ</p>
       <p className="mt-1 text-sm text-ink-soft">N = 100 key ทุกตัวหารด้วย 5 ลงตัว จึงใช้ได้แค่ช่องที่เป็นพหุคูณของ 5 ส่วน N = 101 ไม่ชนเลย (หน้า 6)</p>
@@ -67,8 +67,8 @@ export function WordHash() {
         <p>Scheme 2 (เลขฐาน 27): <b>{clean ? wordBase27(clean).toLocaleString("en-US") : "-"}</b></p>
       </div>
       <table className="mt-3 w-full text-sm">
-        <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-1">คำ</th><th>Scheme 1</th><th>Scheme 2</th></tr></thead>
-        <tbody>{WORDS.map((x) => <tr key={x} className="border-b border-faint"><td className="py-1 font-mono">{x}</td><td className="font-mono">{wordSum(x)}</td><td className="font-mono">{wordBase27(x).toLocaleString("en-US")}</td></tr>)}</tbody>
+        <thead><tr className="border-b border-hair text-left"><th className="py-1">คำ</th><th>Scheme 1</th><th>Scheme 2</th></tr></thead>
+        <tbody>{WORDS.map((x) => <tr key={x} className="border-b border-hair"><td className="py-1 font-mono">{x}</td><td className="font-mono">{wordSum(x)}</td><td className="font-mono">{wordBase27(x).toLocaleString("en-US")}</td></tr>)}</tbody>
       </table>
       <p className="mt-2 text-sm text-ink-soft">Scheme 1 ให้ 43 ทั้งแปดคำ (ชนหมด) ส่วน Scheme 2 ไม่ชนเลย แต่ต้องมีตารางใหญ่ประมาณ <M tex="27^{10}" /> ช่อง เราคำนวณ h(cats) ได้ 60,337 สไลด์หน้า 12 พิมพ์ 60,339</p>
     </div>
@@ -105,9 +105,9 @@ export function SeqCompare() {
       </label>
       <div className="mt-3 overflow-x-auto">
         <table lang="en" className="w-full min-w-[28rem] border-collapse text-sm">
-          <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-1 pr-3">key</th><th className="pr-3">h(k)</th><th className="pr-3">h2(k)</th>{SCH.map((s) => <th key={s.id} className="pr-3">{s.label}: i = 0, 1, 2, 3, 4</th>)}</tr></thead>
+          <thead><tr className="border-b border-hair text-left"><th className="py-1 pr-3">key</th><th className="pr-3">h(k)</th><th className="pr-3">h2(k)</th>{SCH.map((s) => <th key={s.id} className="pr-3">{s.label}: i = 0, 1, 2, 3, 4</th>)}</tr></thead>
           <tbody>{keys.map((k) => (
-            <tr key={k} className="border-b border-faint font-mono"><td className="py-1 pr-3 font-bold">{k}</td><td className="pr-3">{hashOf(k, N)}</td><td className="pr-3">{h2(k, 7)}</td>
+            <tr key={k} className="border-b border-hair font-mono"><td className="py-1 pr-3 font-bold">{k}</td><td className="pr-3">{hashOf(k, N)}</td><td className="pr-3">{h2(k, 7)}</td>
               {cfgs.map((c) => <td key={c.method} className="pr-3">{[0, 1, 2, 3, 4].map((i) => probeIndex(c, k, i)).join(", ")}</td>)}</tr>
           ))}</tbody>
         </table>
@@ -158,8 +158,8 @@ export function AvgTable() {
       </label>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[26rem] border-collapse text-sm">
-          <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-1">วิธี</th><th>ไม่เจอ (Not Found)</th><th>เจอ (Found)</th></tr></thead>
-          <tbody>{SCHEMES.map((s) => <tr key={s.id} className="border-b border-faint"><td className="py-1" lang="en">{s.label}</td><td className="font-mono">{r3(avgProbes(s.id, L, false))}</td><td className="font-mono">{r3(avgProbes(s.id, L, true))}</td></tr>)}</tbody>
+          <thead><tr className="border-b border-hair text-left"><th className="py-1">วิธี</th><th>ไม่เจอ (Not Found)</th><th>เจอ (Found)</th></tr></thead>
+          <tbody>{SCHEMES.map((s) => <tr key={s.id} className="border-b border-hair"><td className="py-1" lang="en">{s.label}</td><td className="font-mono">{r3(avgProbes(s.id, L, false))}</td><td className="font-mono">{r3(avgProbes(s.id, L, true))}</td></tr>)}</tbody>
         </table>
       </div>
       <p className="mt-2 text-sm text-ink-soft">quadratic probing กับ double hashing ใช้สูตรเดียวกัน (หน้า 30) ที่ L = 0.5 ตาม linear ได้ 2.5 และ 1.5 (หน้า 31)</p>
@@ -181,10 +181,10 @@ export function DesignCalc() {
       <div className="mt-2 flex flex-wrap items-end gap-3">
         <label className="text-sm font-semibold">จำนวน item n<input type="number" min={1} value={n} onChange={(e) => setN(Math.max(1, Number(e.target.value) || 1))} className={`${num} mt-1 block w-24`} /></label>
         <label className="text-sm font-semibold">วิธี
-          <select value={s} onChange={(e) => setS(e.target.value as Scheme | "chaining")} className="mt-1 block min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 text-base">{SCHEMES.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
+          <select value={s} onChange={(e) => setS(e.target.value as Scheme | "chaining")} className="mt-1 block min-h-11 rounded-xl border border-hair bg-paper px-3 text-base">{SCHEMES.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
         </label>
         <label className="text-sm font-semibold">ค้นหาแบบ
-          <select value={found ? "f" : "u"} onChange={(e) => setFound(e.target.value === "f")} className="mt-1 block min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 text-base"><option value="u">ไม่เจอ</option><option value="f">เจอ</option></select>
+          <select value={found ? "f" : "u"} onChange={(e) => setFound(e.target.value === "f")} className="mt-1 block min-h-11 rounded-xl border border-hair bg-paper px-3 text-base"><option value="u">ไม่เจอ</option><option value="f">เจอ</option></select>
         </label>
         <label className="text-sm font-semibold">ค่าเฉลี่ยไม่เกิน<input type="number" min={1.01} step={0.5} value={target} onChange={(e) => setTarget(Math.max(1.01, Number(e.target.value) || 1.01))} className={`${num} mt-1 block w-24`} /></label>
       </div>

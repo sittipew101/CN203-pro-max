@@ -1,40 +1,71 @@
 @import "tailwindcss";
 
-/* โหมดมืดคุมด้วย class="dark" บน <html> (ดู src/lib/theme.ts) */
+/* โหมดมืดคุมด้วย class="dark" บน <html> (ดู src/lib/theme.ts) ค่าสีทั้งหมดตาม docs/DESIGN.md */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --paper: #f1eeea;        /* พื้นหลังจาก template ห้ามเปลี่ยน */
-  --card: #fffdfb;
-  --ink: #171412;
-  --ink-soft: #5f574e;
-  --line: #171412;
-  --faint: #dbd5ce;        /* ลายตกแต่งจาง */
-  --accent: #ffa85d;       /* สีพีชหลัก ใช้กับรูปทรงและพื้นปุ่ม */
-  --accent-soft: #ffe3cb;
-  --accent-text: #9a4a0c;  /* ใช้แทน accent เมื่อเป็นตัวหนังสือบนพื้นสว่าง */
-  --on-accent: #171412;
-  --title-fill: #ffffff;
-  --ok: #1f7a4d;
-  --bad: #b3261e;
+  --paper: #fafaf8;
+  --card: #ffffff;
+  --ink: #363636;
+  --ink-soft: #5e6461;
+  --hair: #dce3df;
+  --green: #33a585;        /* รูปทรง แถบ node เท่านั้น ห้ามเป็นตัวหนังสือเล็กในโหมดสว่าง */
+  --green-text: #1c7259;   /* ตัวหนังสือเขียว และพื้นปุ่มหลัก */
+  --on-green-text: #ffffff;
+  --green-soft: #e3f3ed;
+  --pink: #d64f94;
+  --pink-text: #b32f74;
+  --pink-soft: #fbe9f2;
+  --on-shape: #1e2422;     /* ตัวหนังสือบนพื้น green, pink และสีเรื่อง ทั้งสองโหมด */
+  --t-heap: #7cc9b0;
+  --t-sort: #e9a9cb;
+  --t-avl: #b9a9dc;
+  --t-234: #f0db8c;
+  --t-btree: #a9c8ec;
+  --t-rb: #d5dad7;
+  /* พื้นฟุ้งและดอกไม้ (ของตกแต่ง ไม่ใช่สีของเนื้อหา) */
+  --glow-mint: #7cc7a8;
+  --glow-blue: #b9cfe6;
+  --glow-rose: #ebc6d6;
+  --glow-leaf: #97dba0;
+  --glow-lilac: #c4b5e0;
+  /* หยดมิ้นต์มุมขวาบนกับแสงมิ้นต์ม่วงมุมซ้ายล่างของหน้าแรกและล็อกอิน ค่าจาก mockup 01-home-source.html */
+  --drip: #6cc7b3;
+  --drip-soft: #8fd3c2;
+  --drip-sand: #f0e7b8;
+  --glow-teal: #7fd0be;
+  --glow-purple: #b79fcb;
+  --petal-pink: #e0368f;
+  --petal-lilac: #a99bc9;
+  --petal-blue: #bcc9e8;
+  --petal-rose: #f3c9dd;
 }
 
 .dark {
   color-scheme: dark;
-  --paper: #1b1816;
-  --card: #272320;
-  --ink: #f4efe9;
-  --ink-soft: #b5aba0;
-  --line: #8f857a;
-  --faint: #3a342f;
-  --accent: #ffa85d;
-  --accent-soft: #4a321f;
-  --accent-text: #ffa85d;
-  --on-accent: #171412;
-  --title-fill: #1b1816;
-  --ok: #6fd39b;
-  --bad: #ff9a8f;
+  --paper: #151a18;
+  --card: #1e2522;
+  --ink: #eef3f0;
+  --ink-soft: #a9b5af;
+  --hair: #33403a;
+  --green: #4cc3a0;
+  --green-text: #4cc3a0;
+  --on-green-text: #151a18;
+  --green-soft: #1f4236;
+  --pink: #f08abb;
+  --pink-text: #f08abb;
+  --pink-soft: #472538;
+  --glow-mint: #2c5a49;
+  --glow-blue: #33424f;
+  --glow-rose: #4a3a42;
+  --glow-leaf: #2a4a35;
+  --glow-lilac: #3a3550;
+  --drip: #2a5c4f;
+  --drip-soft: #2f5a4e;
+  --drip-sand: #3b3a2c;
+  --glow-teal: #285447;
+  --glow-purple: #3f3352;
 }
 
 @theme inline {
@@ -42,57 +73,84 @@
   --color-card: var(--card);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
-  --color-line: var(--line);
-  --color-faint: var(--faint);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-text: var(--accent-text);
-  --color-on-accent: var(--on-accent);
-  --color-ok: var(--ok);
-  --color-bad: var(--bad);
+  --color-hair: var(--hair);
+  --color-green: var(--green);
+  --color-green-text: var(--green-text);
+  --color-on-green-text: var(--on-green-text);
+  --color-green-soft: var(--green-soft);
+  --color-pink: var(--pink);
+  --color-pink-text: var(--pink-text);
+  --color-pink-soft: var(--pink-soft);
+  --color-on-shape: var(--on-shape);
+  /* ผลควิซ: ถูก/ผิดต้องมีไอคอนหรือข้อความด้วยเสมอ */
+  --color-ok: var(--green-text);
+  --color-bad: var(--pink-text);
+  --color-t-heap: var(--t-heap);
+  --color-t-sort: var(--t-sort);
+  --color-t-avl: var(--t-avl);
+  --color-t-234: var(--t-234);
+  --color-t-btree: var(--t-btree);
+  --color-t-rb: var(--t-rb);
   --font-sans: "Anuphan Variable", system-ui, sans-serif;
-  --font-display: "Kanit", "Anuphan Variable", sans-serif;
+  --font-display: "Prompt", "Anuphan Variable", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
-/* ขนาดและระยะกลาง: ทุกหน้าใช้ผ่าน utility ด้านล่าง ห้ามใส่ max-w-* หรือระยะแยกในแต่ละหน้า
-   (ปรับมือถือภายหลังที่นี่ที่เดียว) */
+/* ขนาดและระยะกลาง: ทุกหน้าใช้ผ่าน utility ด้านล่าง ห้ามใส่ max-w-* หรือระยะแยกในแต่ละหน้า */
 :root {
-  --w-page: 72rem;     /* กรอบทั้งหน้า ตรงกับ canvas 1440 ของ template หักขอบ */
-  --w-wide: 64rem;     /* ตัวเล่น ภาพอธิบาย ตาราง */
-  --w-read: 48rem;     /* ย่อหน้าเนื้อหา */
-  --gutter: 1.25rem;
+  --w-page: 1200px;    /* กรอบเนื้อหาเดียวทั้งเว็บ รวม header */
+  --w-read: 44rem;     /* ความยาวบรรทัดของย่อหน้า ชิดซ้ายเสมอ ขอบซ้ายจึงตรงกับกล่องอื่น */
+  --w-quiz: 880px;
+  --gutter: 24px;
   --gap-section: 4rem;
-  --card-radius: 1rem;
-  --card-border: 1.5px;
+  --card-radius: 20px;
+  --field-radius: 12px;
 }
-@utility shell { max-width: var(--w-page); margin-inline: auto; width: 100%; padding-inline: var(--gutter); }
-@utility col-wide { max-width: var(--w-wide); margin-inline: auto; width: 100%; }
-@utility col-read { max-width: var(--w-read); margin-inline: auto; width: 100%; }
-@utility card { border-radius: var(--card-radius); border: var(--card-border) solid var(--line); background: var(--card); }
+@utility shell { max-width: calc(var(--w-page) + 2 * var(--gutter)); margin-inline: auto; width: 100%; padding-inline: var(--gutter); }
+@utility col-wide { width: 100%; }
+@utility col-read { max-width: var(--w-read); }
+@utility col-quiz { max-width: var(--w-quiz); margin-inline: auto; width: 100%; }
+@utility card { border-radius: var(--card-radius); border: 1px solid var(--hair); background: var(--card); }
+@utility field { border-radius: var(--field-radius); border: 1px solid var(--hair); background: var(--card); min-height: 44px; padding-inline: 12px; }
 @utility gap-section { margin-top: var(--gap-section); }
+/* ปุ่มแคปซูลสูงอย่างน้อย 44px */
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding-inline: 1.25rem; border-radius: 9999px;
+  border: 1px solid var(--hair); background: var(--card); color: var(--ink);
+  font-family: var(--font-display); font-weight: 600; cursor: pointer;
+  &:hover:not(:disabled) { border-color: var(--ink-soft); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+@utility btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding-inline: 1.5rem; border-radius: 9999px;
+  background: var(--green-text); color: var(--on-green-text); border: 1px solid transparent;
+  font-family: var(--font-display); font-weight: 600; cursor: pointer;
+  &:hover:not(:disabled) { filter: brightness(1.1); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+/* สถานะรออนุญาต (ภาพ 08.5) */
+@utility btn-pending {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding-inline: 1.25rem; border-radius: 9999px;
+  border: 1px dashed var(--ink-soft); color: var(--ink-soft);
+  font-family: var(--font-display); font-weight: 600; cursor: not-allowed;
+}
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { background: var(--paper); color: var(--ink); line-height: 1.7; }
-  h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
-  :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+  /* ปิด scroll anchoring: ตัวเล่นเปลี่ยนความสูงทุก step ถ้าเปิดไว้ browser จะเลื่อนหน้าตาม ทำให้หน้ากระตุก */
+  html { scroll-behavior: smooth; overflow-anchor: none; }
+  body { background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.7; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  ::selection { background: var(--green-soft); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--green-text); outline-offset: 3px; }
   /* ปิด ligature ของ JetBrains Mono ให้ != >= ++ -- แสดงเป็นตัวอักษรตรงกับสไลด์ */
   code, pre, kbd, samp, .font-mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 }
 
-/* หัวเรื่องตัวขอบดำไส้ขาวแบบใน template ใช้กับหัวเรื่องหลักของหน้าเท่านั้น */
-@utility title-outline {
-  font-family: var(--font-display);
-  font-weight: 800;
-  color: var(--title-fill);
-  -webkit-text-stroke: 0.07em var(--ink);
-  paint-order: stroke fill;
-  letter-spacing: 0.03em;
-  line-height: 1.45;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  /* ปิดทั้งหมดแทนการตั้ง 0.01ms ซึ่งทำให้ทุก property (transition-property ค่าเริ่มต้นคือ all) ค้างค่าเก่าไปหนึ่งเฟรม */
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

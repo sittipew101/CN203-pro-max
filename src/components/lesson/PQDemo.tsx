@@ -9,7 +9,7 @@ const INPUT: Item[] = [{ name: "B", p: 3 }, { name: "A", p: 1 }, { name: "C", p:
 const byPriority = (q: Item[]) => [...q].sort((x, y) => x.p - y.p);
 const show = (it: Item) => `(${it.name}, "${it.p}")`;
 
-const btn = "min-h-11 rounded-xl border-[1.5px] border-line bg-card px-3 font-semibold enabled:hover:bg-accent-soft disabled:opacity-40";
+const btn = "min-h-11 rounded-xl border border-hair bg-card px-3 font-semibold enabled:hover:bg-green-soft disabled:opacity-40";
 
 export function PQDemo({ full = false }: { full?: boolean }) {
   const [input, setInput] = useState(INPUT);
@@ -36,8 +36,8 @@ export function PQDemo({ full = false }: { full?: boolean }) {
   const col = (title: string, items: Item[], note?: React.ReactNode) => (
     <div className="min-w-0 flex-1">
       <p className="text-sm font-semibold">{title}</p>
-      <ul lang="en" className="mt-1 min-h-[9.5rem] space-y-1 rounded-xl border-[1.5px] border-line bg-paper p-2 font-mono text-sm">
-        {items.map((it, k) => <li key={it.name} className={`rounded-md px-2 py-0.5 ${k === 0 && note ? "bg-accent text-on-accent" : ""}`}>{show(it)}</li>)}
+      <ul lang="en" className="mt-1 min-h-[9.5rem] space-y-1 rounded-xl border border-hair bg-paper p-2 font-mono text-sm">
+        {items.map((it, k) => <li key={it.name} className={`rounded-md px-2 py-0.5 ${k === 0 && note ? "bg-green text-on-shape" : ""}`}>{show(it)}</li>)}
       </ul>
       {note}
     </div>

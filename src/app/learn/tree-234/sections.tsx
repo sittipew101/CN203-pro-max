@@ -36,7 +36,7 @@ const bodies: React.ReactNode[] = [
       <li>ลงไปแล้วเจอ <b>subtree ว่าง</b>: จบ ไม่สำเร็จ</li>
     </ul>
     <p>ภาพนี้คือต้นไม้จากสไลด์หน้า 10-11 กดเลือก key แล้วเดินทีละขั้น 62 ไปจบที่ <Code>61 62</Code> ส่วน 51 ไปตกที่ลิงก์ว่างใต้ <Code>52 54</Code></p>
-    <Wide><div className="col-read"><MultiWayDemo /></div></Wide>
+    <Wide><div><MultiWayDemo /></div></Wide>
     <InlineCheck id="3b-2-51" skill={SK} q="ค้นหา 51 ในต้นไม้ข้างบน การค้นหาจบตรงไหน" options={[
       { text: "ที่ลิงก์ซ้ายสุดของ 52 54 ซึ่งว่าง ไม่สำเร็จ", ok: true, why: "root: 50 < 51 < 60 ไป 58 59, 51 < 58 ไป 52 54, 51 < 52 ลิงก์ซ้ายสุดว่าง" },
       { text: "ที่ node 55 56", ok: false, why: "55 56 อยู่ใต้ 57 ซึ่งอยู่ทางขวาของ 54 ส่วน 51 น้อยกว่า 52 จึงไม่ไปทางนั้น" },
@@ -69,7 +69,7 @@ const bodies: React.ReactNode[] = [
     <p>จึงมี node ได้แค่สามแบบ:</p>
     <Wide><NodeTypes /></Wide>
     <p>ชื่อ 2-3-4 มาจากจำนวนลิงก์ที่ node หนึ่งมีได้ และต้นไม้นี้สมดุลสมบูรณ์ตามนิยาม ลองดูว่าต้นไหนผ่าน ต้นไหนพัง ตัวตัดสินคือฟังก์ชันตรวจนิยามจริง</p>
-    <Wide><div className="col-read"><ValidGallery /></div></Wide>
+    <Wide><div><ValidGallery /></div></Wide>
     <InlineCheck id="3b-4-leaf" skill={SK} q="2-3-4 tree ที่ใบบางใบลึก 2 ชั้นและบางใบลึก 3 ชั้น ผิดกฎข้อไหน" options={[
       { text: "Depth property", ok: true, why: "ใบทุกใบต้องอยู่ชั้นเดียวกัน" },
       { text: "Balance property", ok: false, why: "balance property พูดถึงลิงก์ของ internal node ว่าต้องไม่ว่าง ไม่ได้พูดถึงความลึกของใบ" },
@@ -82,7 +82,7 @@ const bodies: React.ReactNode[] = [
     <p>พิสูจน์: ให้ความสูงเป็น <i>h</i> ที่ชั้น <i>i</i> มี key อย่างน้อย <M tex="2^i" /> ตัว ดังนั้น</p>
     <p className="text-center"><M block tex="n \ge 1 + 2 + 2^2 + \dots + 2^h = 2^{h+1} - 1 \;\Rightarrow\; h \le \log_2(n+1) - 1" /></p>
     <p>ในทางกลับกัน ถ้าทุก node เป็น 4-node (3 key) ก็เก็บได้มากสุด <M tex="4^{h+1} - 1" /> ตัว ซึ่งเฉลย Hw04 ข้อ 1 และ 2 ได้จากสูตรทั่วไป <M tex="N(m,h) = m^{h+1} - 1" /> ของ multi-way search tree order <i>m</i> (ชั้น 0 มี 1 node, ชั้น 1 มี m node, … ชั้น h มี <M tex="m^h" /> node แต่ละ node ใส่ได้ m − 1 key)</p>
-    <Wide><div className="col-read"><HeightDemo /></div></Wide>
+    <Wide><div><HeightDemo /></div></Wide>
     <InlineCheck id="3b-5-n" skill={SK} q="2-3-4 tree สูง 3 เก็บ key ได้มากสุดกี่ตัว (Hw04 ข้อ 2)" options={[
       { text: "255", ok: true, why: "4^(3+1) − 1 = 256 − 1 = 255 (ทุก node เป็น 4-node)" },
       { text: "63", ok: false, why: "63 คือ 4^3 − 1 ซึ่งใช้ h = 2 ความสูง 3 ต้องใช้ h + 1 = 4" },

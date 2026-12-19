@@ -40,7 +40,7 @@ export function GraphViz({ g, pos, state, focus = [], weighted, label, treeEdges
       <defs>
         {(["line", "accent", "ok"] as const).map((c) => (
           <marker key={c} id={`ah-${c}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" className={c === "line" ? "fill-ink-soft" : c === "accent" ? "fill-accent-text" : "fill-ok"} />
+            <path d="M0,0 L10,5 L0,10 z" className={c === "line" ? "fill-ink-soft" : c === "accent" ? "fill-green-text" : "fill-ok"} />
           </marker>
         ))}
       </defs>
@@ -51,8 +51,8 @@ export function GraphViz({ g, pos, state, focus = [], weighted, label, treeEdges
         const tone = cur ? "accent" : tree ? "ok" : "line";
         return (
           <g key={`${u}${v}`}>
-            <path d={p.d} fill="none" strokeWidth={cur || tree ? 0.9 : 0.5} className={cur ? "stroke-accent-text" : tree ? "stroke-ok" : "stroke-ink-soft"} markerEnd={g.directed ? `url(#ah-${tone})` : undefined} />
-            {weighted && <text x={p.lx} y={p.ly} textAnchor="middle" dominantBaseline="middle" fontSize="2.9" className={`font-mono font-bold ${cur ? "fill-accent-text" : "fill-ink"}`} stroke="var(--paper)" strokeWidth="0.9" paintOrder="stroke">{w}</text>}
+            <path d={p.d} fill="none" strokeWidth={cur || tree ? 0.9 : 0.5} className={cur ? "stroke-green-text" : tree ? "stroke-ok" : "stroke-ink-soft"} markerEnd={g.directed ? `url(#ah-${tone})` : undefined} />
+            {weighted && <text x={p.lx} y={p.ly} textAnchor="middle" dominantBaseline="middle" fontSize="2.9" className={`font-mono font-bold ${cur ? "fill-green-text" : "fill-ink"}`} stroke="var(--paper)" strokeWidth="0.9" paintOrder="stroke">{w}</text>}
           </g>
         );
       })}
@@ -62,14 +62,14 @@ export function GraphViz({ g, pos, state, focus = [], weighted, label, treeEdges
         const color = info?.color ?? "white";
         const hot = focus.includes(v) || state?.cur === v;
         const inS = state?.S.includes(v);
-        const fill = color === "black" || inS ? "fill-ink" : color === "gray" || hot ? "fill-accent" : "fill-card";
-        const txt = color === "black" || inS ? "fill-paper" : color === "gray" || hot ? "fill-on-accent" : "fill-ink";
+        const fill = color === "black" || inS ? "fill-ink" : color === "gray" || hot ? "fill-green" : "fill-card";
+        const txt = color === "black" || inS ? "fill-paper" : color === "gray" || hot ? "fill-on-shape" : "fill-ink";
         const sub = info && showInfo ? showInfo(v, info) : "";
         return (
           <g key={v}>
-            <circle cx={x} cy={y} r={R} strokeWidth={hot ? 1.2 : 0.6} className={`${fill} ${hot ? "stroke-accent-text" : "stroke-ink"}`} />
+            <circle cx={x} cy={y} r={R} strokeWidth={hot ? 1.2 : 0.6} className={`${fill} ${hot ? "stroke-green-text" : "stroke-ink"}`} />
             <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="3.6" fontWeight="700" className={`font-mono ${txt}`}>{v}</text>
-            {sub && <g><rect x={x + R * 0.55} y={y + R * 0.35} width={sub.length * 1.9 + 1.6} height="3.6" rx="1.2" className="fill-accent-soft stroke-line" strokeWidth="0.3" /><text x={x + R * 0.55 + (sub.length * 1.9 + 1.6) / 2} y={y + R * 0.35 + 1.85} textAnchor="middle" dominantBaseline="central" fontSize="2.7" className="fill-ink font-mono font-bold">{sub}</text></g>}
+            {sub && <g><rect x={x + R * 0.55} y={y + R * 0.35} width={sub.length * 1.9 + 1.6} height="3.6" rx="1.2" className="fill-green-soft stroke-hair" strokeWidth="0.3" /><text x={x + R * 0.55 + (sub.length * 1.9 + 1.6) / 2} y={y + R * 0.35 + 1.85} textAnchor="middle" dominantBaseline="central" fontSize="2.7" className="fill-ink font-mono font-bold">{sub}</text></g>}
           </g>
         );
       })}
@@ -77,8 +77,8 @@ export function GraphViz({ g, pos, state, focus = [], weighted, label, treeEdges
   );
 }
 
-const th = "border-b-[1.5px] border-line px-2 py-1 text-left font-mono text-xs font-bold text-ink-soft";
-const td = "border-b border-faint px-2 py-1 font-mono text-sm";
+const th = "border-b border-hair px-2 py-1 text-left font-mono text-xs font-bold text-ink-soft";
+const td = "border-b border-hair px-2 py-1 font-mono text-sm";
 export type Col = "color" | "d" | "df" | "pred" | "key" | "comp";
 const head: Record<Col, string> = { color: "color", d: "d", df: "d/f", pred: "pred", key: "key", comp: "SCC" };
 const sho = (x: number | null) => (x === null ? "∞" : String(x));
@@ -102,7 +102,7 @@ export function GraphTable({ g, state, cols, focus = [], dash, compHead = "comp"
         <thead><tr><th scope="col" className={th}>v</th>{cols.map((c) => <th scope="col" key={c} className={th}>{c === "comp" ? compHead : head[c]}</th>)}</tr></thead>
         <tbody>
           {g.V.map((v) => (
-            <tr key={v} className={focus.includes(v) || state.cur === v ? "bg-accent-soft" : ""}>
+            <tr key={v} className={focus.includes(v) || state.cur === v ? "bg-green-soft" : ""}>
               <th scope="row" className={`${td} text-left`}>{v}</th>
               {cols.map((c) => <td key={c} className={td}>{cell(v, c)}</td>)}
             </tr>
@@ -117,7 +117,7 @@ export function Chips({ label, items, empty = "ว่าง" }: { label: string;
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-sm">
       <span className="font-mono text-xs font-bold text-ink-soft" lang="en">{label}</span>
-      {items.length ? items.map((x, i) => <span key={`${x}${i}`} className="grid h-8 min-w-8 place-items-center rounded-lg border-[1.5px] border-line bg-card px-1.5 font-mono text-sm font-bold">{x}</span>) : <span className="text-ink-soft">{empty}</span>}
+      {items.length ? items.map((x, i) => <span key={`${x}${i}`} className="grid h-8 min-w-8 place-items-center rounded-lg border border-hair bg-card px-1.5 font-mono text-sm font-bold">{x}</span>) : <span className="text-ink-soft">{empty}</span>}
     </div>
   );
 }

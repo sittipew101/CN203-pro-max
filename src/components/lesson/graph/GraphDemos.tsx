@@ -4,8 +4,8 @@ import { useState } from "react";
 import { fromAdj, type Graph } from "@/lib/algorithms/graph";
 import { GraphViz, type Pos } from "@/components/player/GraphViz";
 
-const pill = (on: boolean) => `min-h-11 rounded-xl border-[1.5px] px-3 font-medium ${on ? "border-on-accent bg-accent text-on-accent" : "border-line hover:bg-accent-soft"}`;
-const num = "min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base";
+const pill = (on: boolean) => `min-h-11 rounded-xl border px-3 font-medium ${on ? "border-on-shape bg-green text-on-shape" : "border-hair hover:bg-green-soft"}`;
+const num = "min-h-11 rounded-xl border border-hair bg-paper px-3 font-mono text-base";
 
 // สไลด์หน้า 4: E = {(1,2),(2,2),(2,4),(2,5),(4,1),(4,5),(5,4),(6,3)}
 const g4 = fromAdj(["1", "2", "3", "4", "5", "6"], { 1: [["2", 1]], 2: [["2", 1], ["4", 1], ["5", 1]], 3: [], 4: [["1", 1], ["5", 1]], 5: [["4", 1]], 6: [["3", 1]] }, true);
@@ -79,14 +79,14 @@ export function RepDemo() {
           {mode === "list" ? (
             <ul className="space-y-1 font-mono text-sm">{g.V.map((u) => (
               <li key={u} className="flex items-center gap-1" onMouseEnter={() => setHot(u)} onMouseLeave={() => setHot(null)}>
-                <button onClick={() => setHot(hot === u ? null : u)} className={`grid h-8 w-8 place-items-center rounded border-[1.5px] font-bold ${hot === u ? "border-on-accent bg-accent text-on-accent" : "border-line bg-accent-soft"}`}>{u}</button>
-                {g.adj[u].length ? g.adj[u].map(([v]) => <span key={v} className="flex items-center gap-1"><span aria-hidden>→</span><span className="grid h-8 min-w-8 place-items-center rounded border-[1.5px] border-line bg-card px-1">{v}</span></span>) : <span className="ml-1 text-ink-soft">ว่าง</span>}
+                <button onClick={() => setHot(hot === u ? null : u)} className={`grid h-8 w-8 place-items-center rounded border font-bold ${hot === u ? "border-on-shape bg-green text-on-shape" : "border-hair bg-green-soft"}`}>{u}</button>
+                {g.adj[u].length ? g.adj[u].map(([v]) => <span key={v} className="flex items-center gap-1"><span aria-hidden>→</span><span className="grid h-8 min-w-8 place-items-center rounded border border-hair bg-card px-1">{v}</span></span>) : <span className="ml-1 text-ink-soft">ว่าง</span>}
               </li>))}
             </ul>
           ) : (
             <table className="border-collapse font-mono text-sm"><caption className="sr-only">adjacency matrix</caption>
               <thead><tr><td />{g.V.map((v) => <th key={v} scope="col" className="px-2 text-ink-soft">{v}</th>)}</tr></thead>
-              <tbody>{g.V.map((u) => <tr key={u}><th scope="row" className="pr-2 text-ink-soft">{u}</th>{g.V.map((v) => <td key={v} className={`border border-faint px-2 py-1 text-center ${has(g, u, v) ? "bg-accent font-bold text-on-accent" : ""}`}>{has(g, u, v) ? 1 : 0}</td>)}</tr>)}</tbody>
+              <tbody>{g.V.map((u) => <tr key={u}><th scope="row" className="pr-2 text-ink-soft">{u}</th>{g.V.map((v) => <td key={v} className={`border border-hair px-2 py-1 text-center ${has(g, u, v) ? "bg-green font-bold text-on-shape" : ""}`}>{has(g, u, v) ? 1 : 0}</td>)}</tr>)}</tbody>
             </table>
           )}
         </div>

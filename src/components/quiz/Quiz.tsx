@@ -45,26 +45,26 @@ export function Quiz({ config }: { config: QuizConfig }) {
     <div>
       <div role="tablist" aria-label="ระดับควิซ" className="flex flex-wrap gap-2">
         {levels.map((l) => (
-          <button key={l.id} role="tab" aria-selected={l.id === level} onClick={() => pickLevel(l.id)} className={`min-h-11 rounded-xl border-[1.5px] px-4 font-semibold ${l.id === level ? "border-on-accent bg-accent text-on-accent" : "border-line bg-card"}`}>{l.label}</button>
+          <button key={l.id} role="tab" aria-selected={l.id === level} onClick={() => pickLevel(l.id)} className={`min-h-11 rounded-xl border px-4 font-semibold ${l.id === level ? "border-on-shape bg-green text-on-shape" : "border-hair bg-card"}`}>{l.label}</button>
         ))}
       </div>
       <div className="mt-4 card p-4">
         <div className="mb-4 flex flex-wrap gap-2 text-sm">
-          {L.modes.map((m) => <button key={m} onClick={() => go(m)} aria-pressed={m === mode} className={`min-h-11 rounded-lg border-[1.5px] px-3 ${m === mode ? "border-line bg-accent-soft font-bold" : "border-faint"}`}>{MODE_LABEL[m]}</button>)}
+          {L.modes.map((m) => <button key={m} onClick={() => go(m)} aria-pressed={m === mode} className={`min-h-11 rounded-lg border px-3 ${m === mode ? "border-hair bg-green-soft font-bold" : "border-hair"}`}>{MODE_LABEL[m]}</button>)}
         </div>
         {mode === "cards" ? <Cards /> : s === null ? <p className="text-ink-soft">กำลังสุ่มโจทย์</p> : (
           <>
             <Question key={`${mode}:${s}`} kind={mode} seed={s} onAnswered={() => setAnswered(true)} />
-            <button onClick={() => go(mode)} className={`mt-4 min-h-11 rounded-xl border-[1.5px] px-4 font-semibold ${answered ? "border-on-accent bg-accent text-on-accent" : "border-line"}`}>{answered ? "ข้อต่อไป" : "ข้ามไปข้อใหม่"}</button>
+            <button onClick={() => go(mode)} className={`mt-4 min-h-11 rounded-xl border px-4 font-semibold ${answered ? "border-on-shape bg-green text-on-shape" : "border-hair"}`}>{answered ? "ข้อต่อไป" : "ข้ามไปข้อใหม่"}</button>
           </>
         )}
       </div>
-      <div className="mt-4 rounded-2xl border-[1.5px] border-line p-4">
+      <div className="mt-4 rounded-2xl border border-hair p-4">
         <p className="font-semibold">ซ่อมจุดที่พลาด</p>
         {weak.length === 0 ? <p className="mt-1 text-ink-soft">ยังไม่มีจุดที่ต้องซ่อม ตอบผิดข้อไหน ทักษะนั้นจะขึ้นตรงนี้ และหายไปเมื่อตอบถูกติดกันสองข้อ</p> : (
           <>
             <p className="mt-1">พลาดบ่อยที่สุด: {weak.map((x) => SKILL_LABEL[x] ?? x).join(", ")}</p>
-            <button onClick={repair} className="mt-2 min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-4 font-semibold text-on-accent">ทำโจทย์ใหม่ของเรื่องนี้</button>
+            <button onClick={repair} className="btn-primary mt-2 min-h-11 px-4 font-semibold">ทำโจทย์ใหม่ของเรื่องนี้</button>
           </>
         )}
       </div>

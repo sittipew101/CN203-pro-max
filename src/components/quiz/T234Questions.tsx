@@ -8,7 +8,7 @@ import { check, checkPart, FN_LABEL, type BuildTable, type Choice, type DoIt, ty
 import { btn, Verdict } from "./Questions";
 
 type Report = (ok: boolean, finished?: boolean) => void;
-const inputCls = "min-h-11 w-24 rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base";
+const inputCls = "min-h-11 w-24 rounded-xl border border-hair bg-paper px-3 font-mono text-base";
 
 function Trees({ trees, quiet }: { trees: Shown[]; quiet?: boolean }) {
   const built = useMemo(() => trees.map((t) => ({ ...t, root: build(t.spec) })), [trees]);
@@ -75,9 +75,9 @@ function OrderQ({ q, report }: { q: OrderLines; report: Report }) {
       <p>เรียงขั้นตอนของ <b lang="en" className="font-mono">{FN_LABEL[q.fn]}</b> ให้ถูก (listing ของเรา เรียบเรียงจากสไลด์หน้า 17-31 และเอกสาร TopDownDeletion) กดตามลำดับ กดซ้ำฝั่งขวาเพื่อเอาออก</p>
       <div className="mt-3 grid gap-4 lg:grid-cols-2">
         <ul lang="en" className="space-y-1">{q.shuffled.map((t, k) => !order.includes(k) && <li key={k}><button disabled={!!r} onClick={() => setOrder([...order, k])} className={`${btn} w-full break-words text-left font-mono text-sm`}>{t.trim()}</button></li>)}</ul>
-        <ol lang="en" className="min-h-24 space-y-1 rounded-xl border-[1.5px] border-dashed border-line p-2">{order.map((k, x) => <li key={k} className="flex items-center gap-2"><span className="w-5 text-right font-mono text-xs text-ink-soft">{x + 1}</span><button disabled={!!r} onClick={() => setOrder(order.filter((y) => y !== k))} className={`${btn} min-w-0 flex-1 break-words text-left font-mono text-sm`}>{q.shuffled[k].trim()}</button></li>)}</ol>
+        <ol lang="en" className="min-h-24 space-y-1 rounded-xl border border-dashed border-hair p-2">{order.map((k, x) => <li key={k} className="flex items-center gap-2"><span className="w-5 text-right font-mono text-xs text-ink-soft">{x + 1}</span><button disabled={!!r} onClick={() => setOrder(order.filter((y) => y !== k))} className={`${btn} min-w-0 flex-1 break-words text-left font-mono text-sm`}>{q.shuffled[k].trim()}</button></li>)}</ol>
       </div>
-      <button disabled={!!r || !full} onClick={() => { const res = check(q, { lines: order.map((k) => q.shuffled[k]) }); setR(res); report(res.ok); }} className={`${btn} mt-3 bg-accent text-on-accent`}>ตรวจ</button>
+      <button disabled={!!r || !full} onClick={() => { const res = check(q, { lines: order.map((k) => q.shuffled[k]) }); setR(res); report(res.ok); }} className={`${btn} mt-3 bg-green text-on-shape`}>ตรวจ</button>
       <Verdict r={r} />
     </div>
   );
@@ -91,9 +91,9 @@ function TableQ({ q, report }: { q: BuildTable; report: Report }) {
   return (
     <div>
       <p>insert key ตามลำดับลงต้นไม้ว่าง (2-3-4 tree แบบ bottom-up) กรอกจำนวน node ทั้งหมด และความสูง หลัง insert แต่ละตัว (ต้นไม้ node เดียวสูง 0)</p>
-      <div className="mt-3 overflow-x-auto"><table className="min-w-[20rem] border-collapse"><thead><tr className="border-b-[1.5px] border-line text-left"><th className="pr-4">insert</th><th className="pr-4">จำนวน node</th><th>สูง</th></tr></thead>
-        <tbody>{q.keys.map((k, i) => <tr key={i} className="border-b border-faint"><td className="py-1 pr-4 font-mono font-bold">{k}</td>{[0, 1].map((j) => <td key={j} className="py-1 pr-4"><input aria-label={`${j ? "ความสูง" : "จำนวน node"} หลัง insert ${k}`} disabled={!!r} inputMode="numeric" value={cells[i][j]} onChange={(e) => set(i, j, e.target.value)} className={inputCls} /></td>)}</tr>)}</tbody></table></div>
-      <button disabled={!!r || !ready} onClick={() => { const res = check(q, { rows: cells.map((row) => row.map(Number)) }); setR(res); report(res.ok); }} className={`${btn} mt-3 bg-accent text-on-accent`}>ตรวจ</button>
+      <div className="mt-3 overflow-x-auto"><table className="min-w-[20rem] border-collapse"><thead><tr className="border-b border-hair text-left"><th className="pr-4">insert</th><th className="pr-4">จำนวน node</th><th>สูง</th></tr></thead>
+        <tbody>{q.keys.map((k, i) => <tr key={i} className="border-b border-hair"><td className="py-1 pr-4 font-mono font-bold">{k}</td>{[0, 1].map((j) => <td key={j} className="py-1 pr-4"><input aria-label={`${j ? "ความสูง" : "จำนวน node"} หลัง insert ${k}`} disabled={!!r} inputMode="numeric" value={cells[i][j]} onChange={(e) => set(i, j, e.target.value)} className={inputCls} /></td>)}</tr>)}</tbody></table></div>
+      <button disabled={!!r || !ready} onClick={() => { const res = check(q, { rows: cells.map((row) => row.map(Number)) }); setR(res); report(res.ok); }} className={`${btn} mt-3 bg-green text-on-shape`}>ตรวจ</button>
       <Verdict r={r} />
     </div>
   );
@@ -111,8 +111,8 @@ function FinalQ({ q, report }: { q: ExamFinal; report: Report }) {
       <p className="mt-1">กำหนด 2-3-4 tree ตามรูป ทำ <b className="font-mono">{FN_LABEL[q.fn]} {q.k}</b> แล้วตอบ key ของทุก node แบบ preorder (node ละ key เรียงซ้ายไปขวา แล้วต่อด้วยลูกซ้ายไปขวา) คั่นด้วยเว้นวรรคหรือจุลภาค</p>
       <Trees trees={trees} />
       <div className="mt-3 flex flex-wrap items-end gap-2">
-        <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">คำตอบ<input value={text} onChange={(e) => setText(e.target.value)} disabled={!!r} autoComplete="off" className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" /></label>
-        <button disabled={!!r || !valid} onClick={() => { const res = check(q, { array: nums }); setR(res); report(res.ok); }} className={`${btn} bg-accent text-on-accent`}>ตรวจ</button>
+        <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">คำตอบ<input value={text} onChange={(e) => setText(e.target.value)} disabled={!!r} autoComplete="off" className="field mt-1 block min-h-11 w-full px-3 font-mono text-base" /></label>
+        <button disabled={!!r || !valid} onClick={() => { const res = check(q, { array: nums }); setR(res); report(res.ok); }} className={`${btn} bg-green text-on-shape`}>ตรวจ</button>
       </div>
       <Verdict r={r} />
     </div>
@@ -128,7 +128,7 @@ function NhQ({ q, report }: { q: ExamNh; report: Report }) {
       <p className="mt-1">{q.prompt}</p>
       <div className="mt-3 flex flex-wrap items-end gap-2">
         <label className="text-sm font-semibold">คำตอบ<input value={text} onChange={(e) => setText(e.target.value)} disabled={!!r} inputMode="numeric" className={`${inputCls} mt-1 block`} /></label>
-        <button disabled={!!r || text.trim() === "" || !Number.isInteger(+text)} onClick={() => { const res = check(q, { value: +text }); setR(res); report(res.ok); }} className={`${btn} bg-accent text-on-accent`}>ตรวจ</button>
+        <button disabled={!!r || text.trim() === "" || !Number.isInteger(+text)} onClick={() => { const res = check(q, { value: +text }); setR(res); report(res.ok); }} className={`${btn} bg-green text-on-shape`}>ตรวจ</button>
       </div>
       <Verdict r={r} />
     </div>

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { bellmanFord, bfs, components, dfs, dijkstra, graphOf, isDag, prim, reachesAll, scc, topoSort, transpose, type Graph, type GStep } from "@/lib/algorithms/graph";
 import { graphCode, type GraphCodeName } from "@/lib/algorithms/graphCode";
 import { presets, type Algo, type GraphPreset } from "@/lib/algorithms/graphPresets";
-import { CodePlayer, type Chip } from "./CodePlayer";
+import { CodePlayer, Field, PlayerForm, type Chip } from "./CodePlayer";
 import { Chips, circleLayout, GraphTable, GraphViz, type Col } from "./GraphViz";
 
 export const ALGO_LABEL: Record<Algo, string> = { bfs: "BFS", dfs: "DFS", cc: "connected components", topo: "topological sort", scc: "strongly connected components", prim: "Prim", dijkstra: "Dijkstra", bf: "Bellman-Ford" };
@@ -57,14 +57,27 @@ function build(algo: Algo, r: Run): GStep[] {
 const chips: Record<string, Chip> = { done: { label: "เสร็จ", icon: "✓", tone: "ok" }, other: { label: "ทำงาน", icon: "•" } };
 const cols: Record<Algo, Col[]> = { bfs: ["color", "d", "pred"], dfs: ["color", "df", "pred"], cc: ["color", "df", "comp"], topo: ["color", "df", "pred"], scc: ["color", "df", "comp"], prim: ["key", "pred"], dijkstra: ["d", "pred"], bf: ["d", "pred"] };
 
+/** edge ของตัวอย่างตามลำดับ adjacency list (กราฟไม่มีทิศเขียนเส้นละครั้ง) */
+export function edgesText(p: GraphPreset): string {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const u of p.g.V) for (const [v, w] of p.g.adj[u]) {
+    const key = p.g.directed ? `${u}>${v}` : [u, v].sort().join("-");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(p.weighted ? `${u} ${v} ${w}` : `${u} ${v}`);
+  }
+  return out.join(", ");
+}
+
 export function GraphPlayer({ id, algo, defaultPreset = 0 }: { id: string; algo: Algo; defaultPreset?: number }) {
   const list = presets[algo];
   const [run, setRun] = useState<Run>({ ...list[defaultPreset], name: list[defaultPreset].label });
-  const [text, setText] = useState("");
-  const [src, setSrc] = useState("");
-  const [dir, setDir] = useState(true);
+  const [text, setText] = useState(edgesText(list[defaultPreset]));
+  const [src, setSrc] = useState(list[defaultPreset].order?.[0] ?? "");
+  const [dir, setDir] = useState(list[defaultPreset].g.directed);
+  const [preset, setPreset] = useState(defaultPreset);
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
   const [k, setK] = useState(0);
   const steps = useMemo(() => build(algo, run), [algo, run]);
   const last = steps.length - 1;
@@ -88,44 +101,37 @@ export function GraphPlayer({ id, algo, defaultPreset = 0 }: { id: string; algo:
   if (!counters.length) counters.push(["step", `${i + 1}/${steps.length}`]);
   const chip = i === last ? chips.done : chips.other;
 
-  function start(r: Run) {
-    setRun(r); setK(0); setError(null); setOpen(false);
+  function start(r: Run, from: number) {
+    setRun(r); setK(0); setError(null); setPreset(from);
     document.getElementById(id)?.scrollIntoView({ block: "start" });
   }
+  function pick(j: number) {
+    const p = list[j];
+    setText(edgesText(p)); setSrc(p.order?.[0] ?? ""); setDir(p.g.directed);
+    start({ ...p, name: p.label }, j);
+  }
   function custom() {
+    const cur = list[preset];
+    // ไม่ได้แก้อะไร เล่นตัวอย่างเดิม (คงตำแหน่ง vertex ตามสไลด์)
+    if (cur && text === edgesText(cur) && src === (cur.order?.[0] ?? "") && dir === cur.g.directed) return pick(preset);
     const d = DIRECTED[algo] === "ask" ? dir : (DIRECTED[algo] as boolean);
     const a = parseGraph(text, d, NEEDS_W.includes(algo), algo === "bf");
-    if (!a.ok) { setError(a.error); setOpen(true); return; }
+    if (!a.ok) { setError(a.error); return; }
     const s = src.trim();
-    if (s && !a.g.V.includes(s)) { setError(`ไม่มี vertex ${s} ในกราฟ`); setOpen(true); return; }
-    if (algo === "topo" && !isDag(a.g)) { setError("กราฟนี้มี cycle topological sort ทำได้เฉพาะ dag ลองดู SCC แทนเพื่อหา cycle"); setOpen(true); return; }
-    if (algo === "prim" && !reachesAll(a.g, s || a.g.V[0])) { setError("Prim ต้องใช้กับกราฟที่ connected กราฟนี้มี vertex ที่ไปไม่ถึงจากจุดเริ่ม"); setOpen(true); return; }
+    if (s && !a.g.V.includes(s)) { setError(`ไม่มี vertex ${s} ในกราฟ`); return; }
+    if (algo === "topo" && !isDag(a.g)) { setError("กราฟนี้มี cycle topological sort ทำได้เฉพาะ dag ลองดู SCC แทนเพื่อหา cycle"); return; }
+    if (algo === "prim" && !reachesAll(a.g, s || a.g.V[0])) { setError("Prim ต้องใช้กับกราฟที่ connected กราฟนี้มี vertex ที่ไปไม่ถึงจากจุดเริ่ม"); return; }
     const order = s ? [s, ...a.g.V.filter((v) => v !== s)] : a.g.V;
-    start({ name: `กราฟของคุณ (${ALGO_LABEL[algo]})`, label: "", g: a.g, pos: circleLayout(a.g.V), order, weighted: NEEDS_W.includes(algo) });
+    start({ name: `กราฟของคุณ (${ALGO_LABEL[algo]})`, label: "", g: a.g, pos: circleLayout(a.g.V), order, weighted: NEEDS_W.includes(algo) }, -1);
   }
   const weighted = NEEDS_W.includes(algo);
   const input = (
-    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 card">
-      <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">ใส่กราฟเอง หรือเลือกตัวอย่าง</summary>
-      <form onSubmit={(e) => { e.preventDefault(); custom(); }} className="border-t border-faint p-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="min-w-0 flex-1 basis-64 text-sm font-semibold">รายการ edge คั่นด้วย comma ({weighted ? "จุดเริ่ม จุดปลาย น้ำหนัก" : "จุดเริ่ม จุดปลาย"}) ไม่เกิน {MAX_V} vertex
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder={weighted ? "เช่น A B 4, A C 2, B C 1" : "เช่น A B, A C, B D"} autoComplete="off" aria-invalid={!!error} className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          <label className="w-28 text-sm font-semibold">เริ่มที่
-            <input value={src} onChange={(e) => setSrc(e.target.value)} placeholder="ตัวแรก" autoComplete="off" className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          {DIRECTED[algo] === "ask" && <label className="flex min-h-11 items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={dir} onChange={(e) => setDir(e.target.checked)} className="size-5" />มีทิศทาง</label>}
-          <button className="min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-5 font-semibold text-on-accent hover:brightness-105">เริ่ม</button>
-        </div>
-        <p className="mt-2 text-sm text-ink-soft">ลำดับ edge ที่พิมพ์คือลำดับใน adjacency list ซึ่งมีผลกับ BFS และ DFS</p>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-ink-soft">ตัวอย่าง</span>
-          {list.map((p) => <button key={p.label} type="button" onClick={() => start({ ...p, name: p.label })} className="min-h-11 rounded-xl border-[1.5px] border-line px-3 font-medium hover:bg-accent-soft">{p.label}</button>)}
-        </div>
-        {error && <p role="alert" className="mt-3 rounded-xl border-[1.5px] border-bad p-3 text-bad"><span aria-hidden>✗ </span>{error}</p>}
-      </form>
-    </details>
+    <PlayerForm id={id} onSubmit={custom} presets={list} preset={preset} onPick={pick}
+      hint={<>edge คั่นด้วยจุลภาค แต่ละเส้นเป็น {weighted ? "จุดเริ่ม จุดปลาย น้ำหนัก" : "จุดเริ่ม จุดปลาย"} ไม่เกิน {MAX_V} vertex · ลำดับ edge ที่พิมพ์คือลำดับใน adjacency list ซึ่งมีผลกับ BFS และ DFS</>} error={error}>
+      <Field label="edge" value={text} onChange={(e) => setText(e.target.value)} placeholder={weighted ? "เช่น A B 4, A C 2" : "เช่น A B, A C, B D"} aria-invalid={!!error} className="w-80" />
+      <Field label="เริ่ม" value={src} onChange={(e) => setSrc(e.target.value)} placeholder="ตัวแรก" className="w-20" />
+      {DIRECTED[algo] === "ask" && <label className="flex min-h-11 items-center gap-2 font-display font-semibold"><input type="checkbox" checked={dir} onChange={(e) => setDir(e.target.checked)} className="size-5 accent-[var(--green-text)]" />มีทิศทาง</label>}
+    </PlayerForm>
   );
 
   const vars = Object.entries(step.vars).map(([n, v]) => `${n} = ${v}`).join(", ");

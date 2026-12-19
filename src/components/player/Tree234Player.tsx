@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { build, code234, finalTree, insertBU, insertTD, removeBU, removeTD, search, type S234, type Spec, type T } from "@/lib/algorithms/tree234";
 import type { Step } from "@/lib/algorithms/step";
-import { CodePlayer, type Chip } from "./CodePlayer";
+import { CodePlayer, Field, PlayerForm, type Chip } from "./CodePlayer";
+import { levelsText, parseLevels } from "@/lib/algorithms/levels";
 import { TreeViz234 } from "./TreeViz234";
 
 export type Op234 = "insertBU" | "insertTD" | "removeBU" | "removeTD" | "search";
@@ -65,16 +66,30 @@ function kindOf(s: Step<S234>, last: boolean): Kind {
   return last ? "stop" : "other";
 }
 
+const MAX_LEVELS = 24; // ตัวอย่าง TopDownDeletion มี 20 key
+const treeText = (t: Spec | null) => (t ? levelsText(t) : "");
+/** ต้นไม้ที่พิมพ์เองทีละชั้น: ทุก node มี 1-3 key เป็นจำนวนเต็มในช่วง และรวมไม่เกิน MAX_START ตัว */
+function checkSpec(spec: Spec): string | null {
+  const all: number[][] = [];
+  const walk = (n: Spec) => { all.push(n[0]); (n.slice(1) as Spec[]).forEach(walk); };
+  walk(spec);
+  const keys = all.flat();
+  if (keys.some((x) => !Number.isInteger(x) || x < MIN_KEY || x > MAX_KEY)) return `key ต้องเป็นจำนวนเต็ม ${MIN_KEY} ถึง ${MAX_KEY}`;
+  if (all.some((n) => n.length > 3)) return "node ของ 2-3-4 tree มี key ได้ไม่เกิน 3 ตัว";
+  if (keys.length > MAX_LEVELS) return `เขียนทีละชั้นได้ไม่เกิน ${MAX_LEVELS} key`;
+  return null;
+}
+
 export function Tree234Player({ id, defaultPreset = 0, fns }: { id: string; defaultPreset?: number; fns?: Op234[] }) {
   const list = fns ? presets.filter((p) => fns.includes(p.op)) : presets;
   const first = list[defaultPreset] ?? list[0];
-  const [text, setText] = useState("");
+  const [text, setText] = useState(treeText(first.tree));
+  const [preset, setPreset] = useState(list.indexOf(first));
   const [run, setRun] = useState<{ root: T | null; op: Op234; k: number; label: string }>({ root: build(first.tree), op: first.op, k: first.k, label: first.label });
   const [op, setOp] = useState<Op234>(first.op);
   const [kText, setKText] = useState(String(first.k));
   const [error, setError] = useState<string | null>(null);
   const [k, setK] = useState(0);
-  const [open, setOpen] = useState(false);
 
   const steps = useMemo(() => RUN[run.op](run.root, run.k), [run]);
   const last = steps.length - 1;
@@ -86,51 +101,43 @@ export function Tree234Player({ id, defaultPreset = 0, fns }: { id: string; defa
 
   function go(root: T | null, o: Op234, kv: string, label: string) {
     const n = Number(kv);
-    if (kv.trim() === "" || !Number.isInteger(n) || n < MIN_KEY || n > MAX_KEY) { setError(`ค่า key ต้องเป็นจำนวนเต็ม ${MIN_KEY} ถึง ${MAX_KEY}`); setOpen(true); return; }
-    setError(null); setOpen(false);
+    if (kv.trim() === "" || !Number.isInteger(n) || n < MIN_KEY || n > MAX_KEY) { setError(`ค่า key ต้องเป็นจำนวนเต็ม ${MIN_KEY} ถึง ${MAX_KEY}`); return false; }
+    setError(null);
     setRun({ root, op: o, k: n, label }); setK(0);
     document.getElementById(id)?.scrollIntoView({ block: "start" });
+    return true;
   }
   function custom() {
-    const p = parseKeys(text);
-    if (!p.ok) { setError(p.error); setOpen(true); return; }
+    const cur = list[preset];
+    if (cur && text === treeText(cur.tree) && op === cur.op && kText === String(cur.k)) return pick(preset);
     let t: T | null = null;
-    for (const key of p.keys) t = finalTree(insertBU(t, key));
-    go(t, op, kText, "ต้นไม้ของคุณ");
+    if (text.includes("|")) {
+      const p = parseLevels(text, Number);
+      const bad = !p.ok ? p.error : checkSpec(p.spec);
+      if (bad || !p.ok) { setError(bad); return; }
+      t = build(p.spec);
+    } else {
+      const p = parseKeys(text);
+      if (!p.ok) { setError(p.error); return; }
+      for (const key of p.keys) t = finalTree(insertBU(t, key));
+    }
+    if (go(t, op, kText, "ต้นไม้ของคุณ")) setPreset(-1);
   }
-  function pick(p: Preset) {
-    setOp(p.op); setKText(String(p.k)); setText("");
-    go(build(p.tree), p.op, String(p.k), p.label);
+  function pick(i: number) {
+    const p = list[i];
+    setOp(p.op); setKText(String(p.k)); setText(treeText(p.tree));
+    if (go(build(p.tree), p.op, String(p.k), p.label)) setPreset(i);
   }
 
   const input = (
-    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 card">
-      <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">ใส่ต้นไม้เอง หรือเลือกตัวอย่าง</summary>
-      <form onSubmit={(e) => { e.preventDefault(); custom(); }} className="border-t border-faint p-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">
-            key ที่ insert ตามลำดับเพื่อสร้างต้นไม้เริ่มต้น (ไม่เกิน {MAX_START} ตัว ค่า {MIN_KEY} ถึง {MAX_KEY})
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="เช่น 10, 20, 30, 40, 50" autoComplete="off" spellCheck={false} aria-invalid={!!error} className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          <label className="text-sm font-semibold">
-            ทำอะไร
-            <select value={op} onChange={(e) => setOp(e.target.value as Op234)} className="mt-1 block min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 text-base">
-              {(fns ?? (Object.keys(OP_LABEL) as Op234[])).map((o) => <option key={o} value={o}>{OP_LABEL[o]}</option>)}
-            </select>
-          </label>
-          <label className="w-24 text-sm font-semibold">
-            key
-            <input value={kText} onChange={(e) => setKText(e.target.value)} inputMode="numeric" autoComplete="off" className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          <button className="min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-5 font-semibold text-on-accent hover:brightness-105">เริ่ม</button>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-ink-soft">ตัวอย่าง</span>
-          {list.map((p) => <button key={p.label} type="button" onClick={() => pick(p)} className="min-h-11 rounded-xl border-[1.5px] border-line px-3 font-medium hover:bg-accent-soft">{p.label}</button>)}
-        </div>
-        {error && <p role="alert" className="mt-3 rounded-xl border-[1.5px] border-bad p-3 text-bad"><span aria-hidden>✗ </span>{error}</p>}
-      </form>
-    </details>
+    <PlayerForm id={id} onSubmit={custom} presets={list} preset={preset} onPick={pick}
+      hint={<>ต้นไม้: key ที่ insert ตามลำดับ (ไม่เกิน {MAX_START} ตัว ค่า {MIN_KEY} ถึง {MAX_KEY}) หรือเขียนทีละชั้น ชั้นคั่นด้วย | node คั่นด้วยจุลภาค เช่น 15 24 | 12, 18, 32 35</>} error={error}>
+      <Field label="ต้นไม้" value={text} onChange={(e) => setText(e.target.value)} placeholder="เช่น 10, 20, 30, 40" aria-invalid={!!error} className="w-72" />
+      <select aria-label="ทำอะไร" value={op} onChange={(e) => setOp(e.target.value as Op234)} className="field text-base">
+        {(fns ?? (Object.keys(OP_LABEL) as Op234[])).map((o) => <option key={o} value={o}>{OP_LABEL[o]}</option>)}
+      </select>
+      <Field label="key" value={kText} onChange={(e) => setKText(e.target.value)} inputMode="numeric" className="w-20" />
+    </PlayerForm>
   );
 
   return (

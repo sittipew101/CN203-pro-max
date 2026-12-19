@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ProgressLine } from "@/components/ProgressLine";
 
 // เปลือกของตัวเล่นทุกบท: โค้ด, คำอธิบาย, ปุ่ม, คีย์บอร์ด, ตัวนับ ส่วนภาพของแต่ละโครงสร้างส่งมาเป็น children
 
@@ -23,7 +24,7 @@ interface Props {
   children: React.ReactNode;
   /** ใต้ภาพ เช่นค่าตัวแปร */
   vars?: React.ReactNode;
-  /** ฟอร์มใส่ข้อมูลเอง อยู่ใต้ตัวเล่น */
+  /** ฟอร์มใส่ข้อมูลเอง อยู่บนสุดในกล่องตัวเล่น */
   input?: React.ReactNode;
   /** ภาพอยู่บน โค้ดอยู่ล่างเต็มความกว้าง ใช้เมื่อ listing มีบรรทัดยาวหรือภาพกว้าง (B-tree, 2-3-4) */
   stacked?: boolean;
@@ -40,11 +41,18 @@ function nearestToViewportCenter(me: HTMLElement | null) {
   return all.reduce((best, el) => (dist(el) < dist(best) ? el : best), all[0]) === me;
 }
 
-const chipCls = { accent: "border-on-accent bg-accent text-on-accent", ok: "border-ok text-ok", plain: "border-line" };
+const MIN_CODE = 3 * 28 + 32; // อย่างน้อย 3 บรรทัด ภาพสูงแค่ไหนก็ยังเห็นบรรทัดปัจจุบันกับบรรทัดรอบ ๆ
+// บรรทัดยาวตัดขึ้นบรรทัดใหม่โดยเยื้องเข้าไปลึกกว่าบรรทัดแรก 2 ตัวอักษร เลขบรรทัดอยู่บรรทัดแรกเสมอ
+const hang = (text: string) => { const lead = text.length - text.trimStart().length + 2; return { paddingLeft: `${lead}ch`, textIndent: `-${lead}ch` }; };
+
+const chipCls = { accent: "border-transparent bg-green text-on-shape", ok: "border-ok text-ok", plain: "border-hair" };
 
 export function CodePlayer({ id, label, code, codeName, line, explain, total, k, setK, chip, counters, children, vars, input, stacked }: Props) {
   const root = useRef<HTMLElement>(null);
   const pre = useRef<HTMLPreElement>(null);
+  const inputBox = useRef<HTMLDivElement>(null);
+  const vizBox = useRef<HTMLDivElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
   const inView = useRef(false); // คีย์บอร์ดทำงานเฉพาะตอนตัวเล่นนี้อยู่ในจอ ไม่แย่ง Home/ลูกศรของส่วนอื่นในหน้า
   // แถบปุ่มติดขอบจอเฉพาะตอนตัวเล่นอยู่ในจอพอสมควร ไม่งั้นแถบของตัวเล่นที่ยังไม่ถึงจะบังเนื้อหา
   const [pinned, setPinned] = useState(false);
@@ -79,66 +87,124 @@ export function CodePlayer({ id, label, code, codeName, line, explain, total, k,
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev, reset]);
 
-  // กล่องโค้ดเลื่อนตามบรรทัดปัจจุบันเอง ปรับแค่ scrollTop ของกล่อง หน้าเว็บจึงไม่ขยับ
-  useEffect(() => {
+  // กล่องเลื่อนให้บรรทัดปัจจุบันอยู่กลางกล่อง ปรับแค่ scrollTop ของกล่อง หน้าเว็บจึงไม่ขยับ
+  const follow = useCallback((smooth: boolean) => {
     const box = pre.current;
     const cur = box?.querySelector<HTMLElement>("[aria-current]");
     if (!box || !cur || box.scrollHeight <= box.clientHeight) return;
     const top = cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2;
-    box.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [line, codeName]);
+    box.scrollTo({ top, behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+  }, []);
+
+  // ความสูงกล่องโค้ด = ที่ว่างที่เหลือในจอ เมื่อขอบบนกล่องอยู่บนสุดของจอ ต้องเห็นภาพ บรรทัดปัจจุบัน คำอธิบาย และปุ่มพร้อมกัน
+  // ตั้งที่ DOM ตรง ๆ ใน ResizeObserver ซึ่งทำงานก่อนวาดจอ กล่องจึงไม่สูงเกินจอแม้แค่เฟรมเดียว
+  useEffect(() => {
+    const fit = () => {
+      const side = !stacked && window.matchMedia("(min-width: 1024px)").matches;
+      const h = (r: React.RefObject<HTMLElement | null>) => r.current?.offsetHeight ?? 0;
+      const max = Math.max(MIN_CODE, window.innerHeight - h(inputBox) - h(foot) - (side ? 0 : h(vizBox)) - 2);
+      if (pre.current && pre.current.style.maxHeight !== `${max}px`) { pre.current.style.maxHeight = `${max}px`; follow(false); }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    for (const r of [inputBox, vizBox, foot]) if (r.current) ro.observe(r.current);
+    window.addEventListener("resize", fit);
+    return () => { ro.disconnect(); window.removeEventListener("resize", fit); };
+  }, [stacked, follow]);
+
+  useEffect(() => follow(true), [line, codeName, follow]);
 
   const done = k >= last;
   const lineText = line === 0 ? `${codeName} (หัวฟังก์ชัน)` : `บรรทัด ${line}: ${code[line]?.trim()}`;
 
   return (
-    <section ref={root} data-code-player id={id} aria-label={label} className="mt-6 flex scroll-mt-2 flex-col">
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 ${stacked ? "" : "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-5"}`}>
-        <div className={stacked ? "order-2" : "order-2 lg:order-1"}>
-          <pre ref={pre} lang="en" aria-label={`pseudocode ${codeName}`} className="relative max-h-[28rem] overflow-auto card py-2 font-mono text-[13px] leading-7 sm:text-sm">
-            {code.map((text, n) => (
-              <div key={n} aria-current={n === line ? "step" : undefined} className={`flex border-l-4 pr-4 ${n === line ? "border-accent bg-accent-soft font-bold" : "border-transparent"} ${text.trimStart().startsWith("//") ? "text-ink-soft" : ""}`}>
-                <span aria-hidden className="w-9 shrink-0 select-none pr-3 text-right text-ink-soft">{n === 0 ? "" : n}</span>
-                <code className="whitespace-pre">{text}</code>
-              </div>
-            ))}
-          </pre>
-        </div>
+    <section ref={root} data-code-player id={id} aria-label={label} className="card mt-6 scroll-mt-2 [overflow:clip]">
+      {input && <div ref={inputBox} className="border-b border-hair px-5 py-4">{input}</div>}
 
-        <div className={stacked ? "order-1 min-w-0" : "order-1 min-w-0 lg:order-2"}>
-          <div className="card p-3 sm:p-4">
-            <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-0.5 text-sm font-bold ${chipCls[chip.tone ?? "plain"]}`}>
-                <span aria-hidden>{chip.icon}</span>{chip.label}
-              </span>
-              <dl className="flex flex-wrap gap-x-3 text-sm">
-                {counters.map(([name, v]) => (
-                  <div key={name} className="flex items-baseline gap-1"><dt className="text-ink-soft">{name}</dt><dd className="font-mono font-bold">{v}</dd></div>
-                ))}
-              </dl>
+      <div className={`grid grid-cols-[minmax(0,1fr)] ${stacked ? "" : "lg:grid-cols-[fit-content(62%)_minmax(0,1fr)]"}`}>
+        <pre ref={pre} lang="en" aria-label={`pseudocode ${codeName}`} className={`relative max-h-[32rem] overflow-y-auto overflow-x-hidden py-4 font-mono text-sm leading-7 ${stacked ? "order-2 border-t border-hair" : "order-2 border-t border-hair lg:order-1 lg:border-t-0"}`}>
+          {code.map((text, n) => (
+            <div key={n} aria-current={n === line ? "step" : undefined} className={`flex items-start pr-5 ${n === line ? "bg-green-soft font-semibold" : ""} ${text.trimStart().startsWith("//") ? "text-ink-soft" : ""}`}>
+              <span aria-hidden className="w-11 shrink-0 select-none pr-3 text-right text-ink-soft">{n === 0 ? "" : n}</span>
+              <code className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]" style={hang(text)}>{text}</code>
             </div>
-            {children}
-          </div>
-          {vars && <div lang="en" className="mt-2 font-mono text-sm text-ink-soft">{vars}</div>}
+          ))}
+        </pre>
+
+        <div ref={vizBox} data-player-viz className={`min-w-0 p-5 ${stacked ? "order-1" : "order-1 lg:order-2 lg:border-l lg:border-hair"}`}>
+          <span className={`mb-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-sm font-semibold ${chipCls[chip.tone ?? "plain"]}`}>
+            <span aria-hidden>{chip.icon}</span>{chip.label}
+          </span>
+          {children}
+          {vars && <div lang="en" className="mt-3 font-mono text-sm text-ink-soft">{vars}</div>}
         </div>
       </div>
 
-      <div className={`${pinned ? "sticky bottom-0 z-20" : ""} order-2 -mx-[var(--gutter)] mt-4 border-t-[length:var(--card-border)] border-line bg-paper px-[var(--gutter)] pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2`}>
-        <div className="col-wide flex flex-col gap-2 lg:flex-row lg:items-center">
-          <div aria-live="polite" aria-atomic className="h-[4.75rem] min-w-0 flex-1 overflow-y-auto rounded-xl bg-card px-3 py-1.5 text-sm leading-snug lg:h-14 lg:text-base">
-            <p lang="en" className="truncate font-mono text-xs text-accent-text lg:hidden">{lineText}</p>
-            <p>{explain}</p>
+      <div ref={foot} data-player-foot className={`${pinned ? "sticky bottom-0 z-20" : ""} border-t border-hair bg-card px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4`}>
+        <ProgressLine value={Math.min(k, last)} max={last} label="step ที่ดูอยู่" />
+        <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="min-w-0 flex-1">
+            <div aria-live="polite" aria-atomic className="h-[4.5rem] overflow-y-auto leading-snug">
+              <p lang="en" className="truncate font-mono text-xs text-green-text lg:hidden">{lineText}</p>
+              <p>{explain}</p>
+            </div>
+            <p className="mt-1 text-sm text-ink-soft">
+              step {Math.min(k, last) + 1} จาก {total}
+              {counters.map(([name, v]) => <span key={name}> · {name} <b className="font-mono font-semibold text-ink">{v}</b></span>)}
+              <span className="hidden xl:inline"> · ใช้ลูกศรซ้าย/ขวาได้</span>
+            </p>
           </div>
-          <div className="flex items-center gap-2 lg:w-[26rem]">
-            <button onClick={prev} disabled={k === 0} className="min-h-12 flex-1 rounded-xl border-[1.5px] border-line bg-card font-semibold disabled:opacity-40"><span aria-hidden>← </span>ถอยหลัง</button>
-            <button onClick={next} disabled={done} className="min-h-12 flex-[1.6] rounded-xl border-[1.5px] border-on-accent bg-accent font-bold text-on-accent hover:brightness-105 disabled:opacity-40">เดินหน้า<span aria-hidden> →</span></button>
-            <button onClick={reset} disabled={k === 0} className="min-h-12 flex-1 rounded-xl border-[1.5px] border-line bg-card font-semibold disabled:opacity-40">เริ่มใหม่</button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button onClick={reset} disabled={k === 0} className="btn flex-1 lg:flex-none">เริ่มใหม่</button>
+            <button onClick={prev} disabled={k === 0} className="btn flex-1 lg:flex-none">ถอยหลัง</button>
+            <button onClick={next} disabled={done} className="btn-primary flex-[1.4] lg:flex-none">เดินหน้า</button>
           </div>
         </div>
-        <p className="mt-1 text-center text-xs text-ink-soft">step {Math.min(k, last) + 1} จาก {total}<span className="hidden sm:inline"> · ลูกศรซ้าย/ขวา, Home หรือ r เพื่อเริ่มใหม่</span></p>
       </div>
-
-      {input && <div className="order-3 mt-4">{input}</div>}
     </section>
+  );
+}
+
+/**
+ * แถบใส่ค่าบนสุดของตัวเล่น (ภาพ 04): ช่องกรอก ปุ่มใช้ค่านี้ และ dropdown ตัวอย่างอยู่แถวเดียวกัน
+ * ข้อจำกัด (hint) ขึ้นตอนโฟกัสช่องกรอกหรือตอนใส่ผิด preset = -1 คือกำลังเล่นค่าที่ผู้ใช้ใส่เอง
+ */
+export function PlayerForm({ id, onSubmit, presets, preset, onPick, hint, error, children }: {
+  id: string; onSubmit: () => void; presets: { label: string }[]; preset: number; onPick: (i: number) => void;
+  hint: React.ReactNode; error: React.ReactNode | null; children: React.ReactNode;
+}) {
+  return (
+    <form id={`${id}-input`} onSubmit={(e) => { e.preventDefault(); onSubmit(); }} className="group scroll-mt-4">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {children}
+        <button className="btn">ใช้ค่านี้</button>
+        <PresetSelect items={presets} value={preset} onPick={onPick} />
+      </div>
+      <p className={`mt-2 text-sm text-ink-soft ${error ? "" : "hidden group-has-[input:focus]:block"}`}>{hint}</p>
+      {error && <div role="alert" className="mt-2 rounded-xl border border-bad p-3 text-bad"><span aria-hidden>✗ </span>{error}</div>}
+    </form>
+  );
+}
+
+/** ช่องกรอกแบบ label อยู่ซ้าย */
+export function Field({ label, className = "", ...rest }: { label: React.ReactNode } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className="flex items-center gap-2 font-display font-semibold">
+      {label}
+      <input autoComplete="off" spellCheck={false} {...rest} className={`field font-mono text-base font-normal ${className}`} />
+    </label>
+  );
+}
+
+/** ตัวอย่างของตัวเล่น เลือกแล้วเริ่มเล่นทันที value = -1 แสดงว่าใช้ค่าของฉันอยู่ */
+export function PresetSelect({ items, value, onPick }: { items: { label: string }[]; value: number; onPick: (i: number) => void }) {
+  return (
+    <label className="ml-auto flex min-w-0 max-w-80 flex-1 basis-44 items-center justify-end gap-2 text-sm text-ink-soft">
+      ตัวอย่าง
+      <select value={value} onChange={(e) => onPick(Number(e.target.value))} className="field min-w-0 flex-1 font-semibold text-ink">
+        {value === -1 && <option value={-1}>ค่าของฉัน</option>}
+        {items.map((p, i) => <option key={p.label} value={i}>{p.label}</option>)}
+      </select>
+    </label>
   );
 }

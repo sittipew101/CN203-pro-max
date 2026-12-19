@@ -13,6 +13,9 @@ describe("design tokens", () => {
   it("ไม่ใส่ความกว้างหน้าเอง (max-w-3xl/5xl/6xl, px-5) ให้ใช้ shell, col-read, col-wide", () => {
     for (const [f, t] of src) expect(t.match(/\bmax-w-(3xl|4xl|5xl|6xl|7xl)\b/g) ?? [], f).toEqual([]);
   });
+  it("ไม่มี token ของธีมพีชเดิม (accent, line, faint, title-outline)", () => {
+    for (const [f, t] of src) expect(t.match(/\b(?:bg|text|border|fill|stroke|outline|divide|decoration|ring)(?:-[trblxy])?-(?:accent|on-accent|accent-soft|accent-text|line|faint)\b|title-outline|var\(--(?:accent|line|faint)\)/g) ?? [], f).toEqual([]);
+  });
   it("การ์ดใช้ utility card ไม่เขียน rounded-2xl border bg-card ซ้ำ", () => {
     for (const [f, t] of src) expect(t.includes("rounded-2xl border-[1.5px] border-line bg-card"), f).toBe(false);
   });

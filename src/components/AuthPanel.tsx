@@ -6,7 +6,7 @@ import { getSupabase, supabaseEnabled } from "@/lib/supabase";
 import { syncProgress } from "@/lib/sync";
 import { progressActions, useProgress } from "@/components/lesson/useProgress";
 
-const btn = "min-h-11 rounded-xl border-[1.5px] border-line px-4 font-semibold enabled:hover:bg-accent-soft disabled:opacity-60";
+const btn = "btn-primary";
 
 export function useSession() {
   const db = getSupabase();
@@ -65,7 +65,7 @@ export function AuthPanel() {
       </div>
       {share !== null && (
         <label className="flex min-h-11 items-center gap-2">
-          <input type="checkbox" className="size-5 accent-[var(--accent)]" checked={share} onChange={async (e) => {
+          <input type="checkbox" className="size-5 accent-[var(--green-text)]" checked={share} onChange={async (e) => {
             const v = e.target.checked;
             const r = await db.from("profiles").update({ share_progress: v }).eq("id", session.user.id);
             if (r.error) setMsg("เปลี่ยนไม่สำเร็จ ลองใหม่อีกครั้ง"); else { setShare(v); setMsg(v ? "เพื่อนเห็นจำนวนหัวข้อที่คุณเรียนจบ" : "ซ่อนจากเพื่อนแล้ว"); }

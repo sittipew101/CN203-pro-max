@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildMaxHeap, finalState, maxHeapify } from "@/lib/algorithms/heap";
-import { findHeapViolation, isCompareStep, parseHeapArgs, parseHeapInput, runHeap, stepKind } from "@/lib/algorithms/heapPlayer";
+import { findHeapViolation, heapPink, isCompareStep, parseHeapArgs, parseHeapInput, runHeap, stepKind } from "@/lib/algorithms/heapPlayer";
 
 describe("step ที่ไม่มีลูก (บรรทัด 5 และ 9)", () => {
   it("ไม่มีลูกทั้งสองข้าง: บอกว่าไม่ได้เทียบ ไม่ไฮไลต์คู่เทียบ ตัวนับไม่เพิ่ม", () => {
@@ -152,5 +152,18 @@ describe("stepKind", () => {
   });
   it("maxHeapify ที่ถูกเรียกซ้อนใน buildMaxHeap ไม่ใช่ 'enter' แต่เป็น 'call'", () => {
     expect(kinds("buildMaxHeap", [1, 2, 7, 14, 8, 16]).filter((x) => x === "maxHeapify:0:call").length).toBeGreaterThan(0);
+  });
+});
+
+describe("สีตอนเทียบ (ภาพ 04)", () => {
+  it("insert: ช่อง p เป็นตัวปัจจุบัน พ่อที่เอามาเทียบเป็นชมพู", () => {
+    const s = runHeap("insert", [9, 7, 6, 2, 5], 10).find((x) => x.line === 2 && x.focus.length === 2)!;
+    expect(heapPink("insert", s.focus as number[], s.vars)).toEqual([s.focus.find((f) => f !== s.vars.p)]);
+  });
+  it("maxHeapify: largest ที่ไม่ใช่ i เป็นชมพู i ไม่ใช่", () => {
+    const s = runHeap("maxHeapify", [1, 7, 6, 2, 5], 0).find((x) => x.line === 13)!;
+    expect(heapPink("maxHeapify", s.focus as number[], s.vars)).toEqual([s.vars.largest]);
+    const l6 = runHeap("maxHeapify", [1, 7, 6, 2, 5], 0).find((x) => x.line === 6)!;
+    expect(heapPink("maxHeapify", l6.focus as number[], l6.vars)).toEqual([l6.vars.largest]);
   });
 });

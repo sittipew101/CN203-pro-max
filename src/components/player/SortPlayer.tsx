@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { bucketSort, countingSort, mergeSort, quickSort, radixSort, type Item, type SortStep } from "@/lib/algorithms/sorting";
 import { sortingCode } from "@/lib/algorithms/sortingCode";
-import { CodePlayer, type Chip } from "./CodePlayer";
+import { CodePlayer, Field, PlayerForm, type Chip } from "./CodePlayer";
 import { SortViz } from "./SortViz";
 
 export type Algo = "merge" | "quick" | "counting" | "radix" | "bucket";
@@ -67,9 +67,10 @@ const chips: Record<string, Chip> = {
 export function SortPlayer({ id, algo, defaultPreset = 0 }: { id: string; algo: Algo; defaultPreset?: number }) {
   const list = presets[algo];
   const [run, setRun] = useState<Preset & { name: string }>({ ...list[defaultPreset], name: list[defaultPreset].label });
-  const [text, setText] = useState("");
+  const [text, setText] = useState(list[defaultPreset].keys.join(" "));
+  const [preset, setPreset] = useState(defaultPreset);
+  const lim = algo === "counting" ? 20 : algo === "bucket" ? 9 : algo === "radix" ? 9999 : 999;
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
   const [k, setK] = useState(0);
   const steps = useMemo(() => build(algo, run), [algo, run]);
   const last = steps.length - 1;
@@ -93,35 +94,24 @@ export function SortPlayer({ id, algo, defaultPreset = 0 }: { id: string; algo: 
   } else hi.A = f.filter((x) => typeof x === "number");
   if (step.code === "merge") hi.temp = [(step.state.rows[1]?.cells ?? []).filter((c) => c !== null).length - 1].filter((x) => x >= 0 && step.line !== 3);
 
-  function start(p: Preset & { name: string }) {
-    setRun(p); setK(0); setError(null); setOpen(false);
+  function start(p: Preset & { name: string }, from: number) {
+    setRun(p); setK(0); setError(null); setPreset(from);
     document.getElementById(id)?.scrollIntoView({ block: "start" });
   }
   function custom() {
-    const lim = algo === "counting" ? 20 : algo === "bucket" ? 9 : algo === "radix" ? 9999 : 999;
+    const cur = list[preset];
+    if (cur && text === cur.keys.join(" ")) return start({ ...cur, name: cur.label }, preset);
     const a = parseKeys(text, lim);
-    if (!a.ok) { setError(a.error); setOpen(true); return; }
+    if (!a.ok) { setError(a.error); return; }
     const mx = Math.max(...a.keys);
     const p: Preset & { name: string } = { name: `ตัวเลขของคุณ (${ALGO_LABEL[algo]})`, keys: a.keys, k: algo === "bucket" ? 10 : mx, d: String(mx).length, base: 10, label: "" };
-    start(p);
+    start(p, -1);
   }
   const input = (
-    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 card">
-      <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">ใส่ตัวเลขเอง หรือเลือกตัวอย่าง</summary>
-      <form onSubmit={(e) => { e.preventDefault(); custom(); }} className="border-t border-faint p-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">ตัวเลข (ไม่เกิน {MAX_LEN} ตัว)
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="เช่น 5 2 9 1 5 6" autoComplete="off" aria-invalid={!!error} className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          <button className="min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-5 font-semibold text-on-accent hover:brightness-105">เริ่ม</button>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-ink-soft">ตัวอย่าง</span>
-          {list.map((p) => <button key={p.label} type="button" onClick={() => start({ ...p, name: p.label })} className="min-h-11 rounded-xl border-[1.5px] border-line px-3 font-medium hover:bg-accent-soft">{p.label}</button>)}
-        </div>
-        {error && <p role="alert" className="mt-3 rounded-xl border-[1.5px] border-bad p-3 text-bad"><span aria-hidden>✗ </span>{error}</p>}
-      </form>
-    </details>
+    <PlayerForm id={id} onSubmit={custom} presets={list} preset={preset} onPick={(j) => { setText(list[j].keys.join(" ")); start({ ...list[j], name: list[j].label }, j); }}
+      hint={<>จำนวนเต็มไม่ติดลบ ไม่เกิน {MAX_LEN} ตัว ค่าไม่เกิน {lim} คั่นด้วยเว้นวรรคหรือจุลภาค</>} error={error}>
+      <Field label="A" value={text} onChange={(e) => setText(e.target.value)} placeholder="เช่น 5 2 9 1 5 6" aria-invalid={!!error} className="w-80" />
+    </PlayerForm>
   );
 
   const vars = Object.entries(step.vars).filter(([n]) => n !== "cmp").map(([n, v]) => `${n} = ${v}`).join(", ");

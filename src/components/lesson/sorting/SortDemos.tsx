@@ -5,8 +5,8 @@ import { M } from "@/components/Math";
 import { rng, shuffle } from "@/lib/quiz/rng";
 import { decisionBound, mergeBounds, mergeSort, quickBest, quickSort, quickWorst } from "@/lib/algorithms/sorting";
 
-const pill = (on: boolean) => `min-h-11 rounded-xl border-[1.5px] px-3 font-medium ${on ? "border-on-accent bg-accent text-on-accent" : "border-line hover:bg-accent-soft"}`;
-const num = "min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base";
+const pill = (on: boolean) => `min-h-11 rounded-xl border px-3 font-medium ${on ? "border-on-shape bg-green text-on-shape" : "border-hair hover:bg-green-soft"}`;
+const num = "min-h-11 rounded-xl border border-hair bg-paper px-3 font-mono text-base";
 
 /** ลองเรียงด้วย mergesort กับ quicksort แล้วนับการเทียบ เทียบ input หลายแบบ */
 export function CompareCount() {
@@ -25,10 +25,10 @@ export function CompareCount() {
         <label className="ml-2 text-sm font-semibold">n <input type="number" min={2} max={40} value={n} onChange={(e) => setN(Math.max(2, Math.min(40, Number(e.target.value) || 2)))} className={`${num} w-20`} /></label>
       </div>
       <p lang="en" className="mt-3 break-words font-mono text-sm">input = {keys.join(" ")}</p>
-      <table className="mt-3 min-w-[20rem] border-collapse text-left"><thead><tr className="border-b-[1.5px] border-line"><th className="pr-4">วิธี</th><th className="pr-4">เทียบกี่ครั้ง</th><th>ช่วงที่เป็นไปได้ที่ n = {n}</th></tr></thead>
+      <table className="mt-3 min-w-[20rem] border-collapse text-left"><thead><tr className="border-b border-hair"><th className="pr-4">วิธี</th><th className="pr-4">เทียบกี่ครั้ง</th><th>ช่วงที่เป็นไปได้ที่ n = {n}</th></tr></thead>
         <tbody>
-          <tr className="border-b border-faint"><td className="py-1 pr-4" lang="en">mergesort</td><td className="pr-4 font-mono font-bold">{m}</td><td className="font-mono">{mergeBounds(n)[0]} ถึง {mergeBounds(n)[1]}</td></tr>
-          <tr className="border-b border-faint"><td className="py-1 pr-4" lang="en">quicksort (pivot ตัวท้าย)</td><td className="pr-4 font-mono font-bold">{q}</td><td className="font-mono">{quickBest(n)} ถึง {quickWorst(n)}</td></tr>
+          <tr className="border-b border-hair"><td className="py-1 pr-4" lang="en">mergesort</td><td className="pr-4 font-mono font-bold">{m}</td><td className="font-mono">{mergeBounds(n)[0]} ถึง {mergeBounds(n)[1]}</td></tr>
+          <tr className="border-b border-hair"><td className="py-1 pr-4" lang="en">quicksort (pivot ตัวท้าย)</td><td className="pr-4 font-mono font-bold">{q}</td><td className="font-mono">{quickBest(n)} ถึง {quickWorst(n)}</td></tr>
         </tbody></table>
       <p className="mt-2 text-sm text-ink-soft">ลองสลับเป็น &quot;เรียงอยู่แล้ว&quot; แล้วดู quicksort: pivot เป็นตัวมากสุดทุกรอบ ฝั่งซ้ายได้ n − 1 ตัว ฝั่งขวาว่าง ได้ n(n − 1)/2 ครั้ง ส่วน mergesort แทบไม่ขึ้นกับหน้าตา input</p>
     </div>
@@ -77,8 +77,8 @@ export function BoundTable() {
   const fact = (n: number): number => (n <= 1 ? 1 : n * fact(n - 1));
   return (
     <div className="card overflow-x-auto p-4">
-      <table className="min-w-[28rem] border-collapse text-left"><thead><tr className="border-b-[1.5px] border-line"><th className="pr-4">n</th><th className="pr-4"><M tex="n!" /> (leaf)</th><th className="pr-4"><M tex="\lceil \log_2 n! \rceil" /> (ขอบล่าง)</th><th>mergesort เทียบมากสุด</th></tr></thead>
-        <tbody>{rows.map((n) => <tr key={n} className="border-b border-faint font-mono"><td className="py-1 pr-4">{n}</td><td className="pr-4">{fact(n).toLocaleString("en-US")}</td><td className="pr-4">{decisionBound(n)}</td><td>{mergeBounds(n)[1]}</td></tr>)}</tbody></table>
+      <table className="min-w-[28rem] border-collapse text-left"><thead><tr className="border-b border-hair"><th className="pr-4">n</th><th className="pr-4"><M tex="n!" /> (leaf)</th><th className="pr-4"><M tex="\lceil \log_2 n! \rceil" /> (ขอบล่าง)</th><th>mergesort เทียบมากสุด</th></tr></thead>
+        <tbody>{rows.map((n) => <tr key={n} className="border-b border-hair font-mono"><td className="py-1 pr-4">{n}</td><td className="pr-4">{fact(n).toLocaleString("en-US")}</td><td className="pr-4">{decisionBound(n)}</td><td>{mergeBounds(n)[1]}</td></tr>)}</tbody></table>
       <p className="mt-2 text-sm text-ink-soft">mergesort ไม่เคยต่ำกว่าขอบล่าง และตรงกับขอบล่างพอดีที่ n = 1 ถึง 4 (n = 5 ได้ 8 เทียบกับขอบล่าง 7) แปลว่ามันใกล้ขอบล่างมาก</p>
     </div>
   );
@@ -102,8 +102,8 @@ export function SummaryTable() {
       <div className="flex flex-wrap gap-2">
         {([["all", "ทั้งหมด"], ["stable", "เฉพาะ stable"], ["inplace", "เฉพาะ in-place"], ["fast", "worst case O(n log n)"]] as const).map(([k, l]) => <button key={k} aria-pressed={f === k} onClick={() => setF(k)} className={pill(f === k)}>{l}</button>)}
       </div>
-      <div className="mt-3 overflow-x-auto"><table className="min-w-[34rem] border-collapse text-left"><thead><tr className="border-b-[1.5px] border-line"><th className="pr-4">วิธี</th><th className="pr-4">worst</th><th className="pr-4">average</th><th className="pr-4">best</th><th className="pr-4">stable</th><th className="pr-4">I/E</th><th>in-place</th></tr></thead>
-        <tbody>{shown.map((r) => <tr key={r.name} className="border-b border-faint"><td className="py-1 pr-4" lang="en">{r.name}</td>{[r.worst, r.avg, r.best].map((c, i) => <td key={i} className="pr-4 font-mono">O({c.replace("²", "²")})</td>)}<td className="pr-4">{tick(r.stable)}</td><td className="pr-4 font-mono">{r.ext}</td><td>{tick(r.inplace)}</td></tr>)}</tbody></table></div>
+      <div className="mt-3 overflow-x-auto"><table className="min-w-[34rem] border-collapse text-left"><thead><tr className="border-b border-hair"><th className="pr-4">วิธี</th><th className="pr-4">worst</th><th className="pr-4">average</th><th className="pr-4">best</th><th className="pr-4">stable</th><th className="pr-4">I/E</th><th>in-place</th></tr></thead>
+        <tbody>{shown.map((r) => <tr key={r.name} className="border-b border-hair"><td className="py-1 pr-4" lang="en">{r.name}</td>{[r.worst, r.avg, r.best].map((c, i) => <td key={i} className="pr-4 font-mono">O({c.replace("²", "²")})</td>)}<td className="pr-4">{tick(r.stable)}</td><td className="pr-4 font-mono">{r.ext}</td><td>{tick(r.inplace)}</td></tr>)}</tbody></table></div>
       <p className="mt-2 text-sm text-ink-soft">I = internal (เรียงในหน่วยความจำ) E = external (เรียงข้อมูลที่เก็บบนดิสก์ mergesort เป็นตัวที่เหมาะ) คัดจากตารางในสไลด์หน้า 59 ทั้งหมด</p>
     </div>
   );
