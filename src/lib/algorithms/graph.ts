@@ -161,9 +161,9 @@ function mainLoop(c: Ctx, order: string[], m: Main, depth: number, beforeCall?: 
 }
 function ctxFor(g: Graph, getVars?: (c: Ctx) => Vars) {
   const st = fresh(g);
-  let c!: Ctx;
+  const c = {} as Ctx;
   const r = recorder(st, () => (getVars ? getVars(c) : { time: c.time }));
-  c = { g, st, push: r.push, time: 0 };
+  Object.assign(c, { g, st, push: r.push, time: 0 });
   return { c, steps: r.steps };
 }
 

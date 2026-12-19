@@ -316,3 +316,46 @@ describe("ความสม่ำเสมอของ state", () => {
     }
   });
 });
+
+import { presets } from "@/lib/algorithms/graphPresets";
+import { parseGraph, ALGO_LABEL } from "@/components/player/GraphPlayer";
+
+describe("preset ของตัวเล่น", () => {
+  const build = (algo: keyof typeof presets, p: (typeof presets)[typeof algo][number]) => {
+    const o = p.order;
+    switch (algo) {
+      case "bfs": return bfs(p.g, o);
+      case "dfs": return dfs(p.g, o);
+      case "cc": return components(p.g, o);
+      case "topo": return topoSort(p.g, o);
+      case "scc": return scc(p.g, o);
+      case "prim": return prim(p.g, (o ?? p.g.V)[0]);
+      case "dijkstra": return dijkstra(p.g, (o ?? p.g.V)[0]);
+      case "bf": return bellmanFord(p.g, (o ?? p.g.V)[0], p.edges);
+    }
+  };
+  it("ทุก preset มีตำแหน่งครบทุก vertex และรันถึง step สุดท้ายโดย state รูปเดียวกันตลอด", () => {
+    for (const algo of Object.keys(presets) as (keyof typeof presets)[]) {
+      expect(ALGO_LABEL[algo]).toBeTruthy();
+      for (const p of presets[algo]) {
+        for (const v of p.g.V) expect(p.pos[v], `${algo} ${p.label} ${v}`).toBeTruthy();
+        const s = build(algo, p);
+        expect(s.length).toBeGreaterThan(5);
+        for (const x of s) {
+          expect(Object.keys(x.state).sort()).toEqual(Object.keys(s[0].state).sort());
+          expect(Object.keys(x.state.info).length).toBe(p.g.V.length);
+        }
+      }
+    }
+  });
+  it("parseGraph: รับ edge ถูกรูปแบบ และปฏิเสธข้อมูลผิดพร้อมเหตุผล", () => {
+    const ok = parseGraph("A B 4, B C -2", true, true, true);
+    expect(ok.ok && ok.g.V).toEqual(["A", "B", "C"]);
+    expect(parseGraph("A B -1", false, true, false).ok).toBe(false);
+    expect(parseGraph("A A 1", false, true, false).ok).toBe(false);
+    expect(parseGraph("A B", false, true, false).ok).toBe(false);
+    expect(parseGraph("A B 1, B A 2", true, true, false).ok).toBe(true);
+    expect(parseGraph("A B 1, B A 2", false, true, false).ok).toBe(false);
+    expect(parseGraph(Array.from({ length: 10 }, (_, i) => `v${i} w${i}`).join(","), false, false, false).ok).toBe(false);
+  });
+});

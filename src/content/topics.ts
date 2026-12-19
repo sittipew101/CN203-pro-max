@@ -100,7 +100,7 @@ export const topics: Topic[] = [
   {
     id: "graph", order: 7, title: "Graphs", titleTh: "กราฟ",
     blurb: "เดินสำรวจ หาต้นไม้ที่ถูกสุด และหาทางที่สั้นสุด",
-    part: "unconfirmed", ready: false,
+    part: "unconfirmed", ready: true,
     slides: ["CN203-Lec05-Graphs.pdf"], homework: [],
     sections: s("graph", [
       ["5.1", "Definitions"], ["5.2", "Graph terminology"], ["5.3", "Representations of graphs"],
