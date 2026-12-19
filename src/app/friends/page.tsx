@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { AccountTabs } from "@/components/account/AccountTabs";
+import { RequireLogin } from "@/components/account/RequireLogin";
 import { FriendsList } from "@/components/FriendsList";
-import { PageTitle } from "@/components/PageTitle";
 
 export const metadata: Metadata = { title: "เพื่อน" };
 
 export default function FriendsPage() {
   return (
-    <>
-      <PageTitle th="เพื่อน"><p>ดูว่าเพื่อนเรียนจบกี่หัวข้อแล้ว เห็นแค่จำนวน ไม่เห็นผลควิซ คนที่ซ่อนความคืบหน้าจะไม่อยู่ในรายการ</p></PageTitle>
-      <div className="mt-8"><FriendsList /></div>
-    </>
+    <RequireLogin>
+      <AccountTabs current="friends" />
+      <h1 className="mt-10 text-6xl">เพื่อน</h1>
+      <p className="mt-3 text-lg text-ink-soft">เห็นแค่ว่าเรียนจบกี่หัวข้อ ไม่เห็นผลควิซ คนที่ซ่อนความคืบหน้าจะไม่อยู่ในรายการ</p>
+      <FriendsList />
+    </RequireLogin>
   );
 }

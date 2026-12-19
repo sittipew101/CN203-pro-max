@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { AccountTabs } from "@/components/account/AccountTabs";
+import { RequireLogin } from "@/components/account/RequireLogin";
 import { AdminTable } from "@/components/AdminTable";
-import { PageTitle } from "@/components/PageTitle";
 
-export const metadata: Metadata = { title: "Admin" };
+export const metadata: Metadata = { title: "ผู้ดูแล" };
 
 export default function AdminPage() {
   return (
-    <>
-      <PageTitle th="Admin"><p>ความคืบหน้าและความแม่นของทุกคน เฉพาะผู้ดูแลเว็บ</p></PageTitle>
-      <div className="mt-8"><AdminTable /></div>
-    </>
+    <RequireLogin>
+      <AccountTabs current="admin" />
+      <AdminTable />
+    </RequireLogin>
   );
 }

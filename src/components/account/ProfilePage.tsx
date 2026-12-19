@@ -9,20 +9,13 @@ import { useProgress } from "@/components/lesson/useProgress";
 import { cleanName, NAME_MAX, nameLength } from "@/lib/account";
 import { quizHref } from "@/lib/chapter";
 import { accuracyPercent, learnedPercent } from "@/lib/progress";
+import { skillName } from "@/lib/quiz/skillLabels";
 import { getReduceMotion, getThemeMode, setReduceMotion, setThemeMode, type ThemeMode } from "@/lib/theme";
-import { SKILL_LABEL as avlSkills } from "@/lib/quiz/avlQuiz";
-import { SKILL_LABEL as btreeSkills } from "@/lib/quiz/btreeQuiz";
-import { SKILL_LABEL as graphSkills } from "@/lib/quiz/graphQuiz";
-import { SKILL_LABEL as hashSkills } from "@/lib/quiz/hashQuiz";
-import { SKILL_LABEL as heapSkills } from "@/lib/quiz/heapQuiz";
-import { SKILL_LABEL as sortSkills } from "@/lib/quiz/sortQuiz";
-import { SKILL_LABEL as t234Skills } from "@/lib/quiz/t234Quiz";
 import { Avatar } from "./Avatar";
 import { DeleteAccount } from "./DeleteAccount";
 import { Switch } from "./Switch";
 import { accountActions, useAccount } from "./useAccount";
 
-const skillLabel: Record<string, string> = { ...heapSkills, ...sortSkills, ...avlSkills, ...t234Skills, ...btreeSkills, ...hashSkills, ...graphSkills };
 const PANELS = [["progress", "ความคืบหน้า"], ["account", "ชื่อและอีเมล"], ["settings", "ตั้งค่า"]] as const;
 type Panel = (typeof PANELS)[number][0];
 const MAX_BYTES = 256 * 1024;
@@ -118,7 +111,7 @@ function ProgressPanel() {
         <div className="mt-8 flex items-center justify-between gap-6 rounded-3xl bg-pink-soft px-6 py-6">
           <div>
             <h3 className="text-2xl">จุดที่ควรซ่อม</h3>
-            <p className="mt-1">{weak.map((s) => skillLabel[s] ?? s).join(" และ ")}</p>
+            <p className="mt-1">{weak.map((s) => skillName(s)).join(" และ ")}</p>
           </div>
           {weakTopic && <Link href={quizHref(weakTopic.id)} className="btn shrink-0 border-transparent bg-pink-text font-display font-semibold text-on-green-text hover:brightness-110">ไปทำควิซบท {weakTopic.titleTh}</Link>}
         </div>

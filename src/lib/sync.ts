@@ -34,8 +34,9 @@ export async function syncProgress(db: SupabaseClient, progress: Progress): Prom
   return { pushedSections: diff.sections.length, pushedAnswers: diff.attempts.length };
 }
 
-export interface AdminProfile { id: string; display_name: string; role: string }
-export interface StudentRow { id: string; name: string; isAdmin: boolean; done: number; percent: number; answered: number; accuracy: number | null; weakest: string | null }
+/** display_name เป็น null เมื่อยังไม่ได้ตั้งชื่อ (migration 0003) */
+export interface AdminProfile { id: string; display_name: string | null; role: string }
+export interface StudentRow { id: string; name: string | null; isAdmin: boolean; done: number; percent: number; answered: number; accuracy: number | null; weakest: string | null }
 
 /** ตารางสรุปให้ admin: คนที่เรียนน้อยอยู่บน */
 export function summarizeStudents(profiles: AdminProfile[], sections: { user_id: string; section_id: string }[], attempts: { user_id: string; skill: string; is_correct: boolean }[], totalSections: number): StudentRow[] {
@@ -52,5 +53,5 @@ export function summarizeStudents(profiles: AdminProfile[], sections: { user_id:
       accuracy: mine.length ? Math.round((mine.filter((x) => x.is_correct).length / mine.length) * 100) : null,
       weakest: worst?.[0] ?? null,
     };
-  }).sort((a, b) => a.percent - b.percent || a.name.localeCompare(b.name, "th"));
+  }).sort((a, b) => a.percent - b.percent || (a.name === null ? 1 : 0) - (b.name === null ? 1 : 0) || (a.name ?? "").localeCompare(b.name ?? "", "th"));
 }
