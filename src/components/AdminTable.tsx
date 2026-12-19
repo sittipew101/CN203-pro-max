@@ -35,10 +35,10 @@ export function AdminTable() {
   return (
     <div className="card overflow-x-auto" tabIndex={0} role="region" aria-label="ความคืบหน้าของทุกคน">
       <table className="w-full min-w-[40rem] tabular-nums">
-        <thead><tr className="border-b-[1.5px] border-line text-left"><th scope="col" className="px-4 py-3">ชื่อ</th><th scope="col" className="px-2 py-3">เรียนจบ</th><th scope="col" className="px-2 py-3">ตอบแล้ว</th><th scope="col" className="px-2 py-3">แม่น</th><th scope="col" className="px-4 py-3">พลาดบ่อยสุด</th></tr></thead>
+        <thead><tr className="border-b border-hair text-left"><th scope="col" className="px-4 py-3">ชื่อ</th><th scope="col" className="px-2 py-3">เรียนจบ</th><th scope="col" className="px-2 py-3">ตอบแล้ว</th><th scope="col" className="px-2 py-3">แม่น</th><th scope="col" className="px-4 py-3">พลาดบ่อยสุด</th></tr></thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.id} className="border-b border-faint">
+            <tr key={r.id} className="border-b border-hair">
               <td className="px-4 py-2">{r.name}{r.isAdmin && <span className="ml-2 text-xs text-ink-soft">admin</span>}</td>
               <td className="px-2 py-2">{r.done}/{total} ({r.percent}%)</td>
               <td className="px-2 py-2">{r.answered}</td>

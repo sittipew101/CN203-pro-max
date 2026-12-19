@@ -75,9 +75,9 @@ export function BTreeViz({ root, hi = [], bad = [], mark, pick, picked = [], lab
           const total = Math.max(p.n.keys.length, 1) * KW;
           return (
             <g key={p.n.id} onClick={pick ? () => pick(p.n.id) : undefined} onKeyDown={pick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p.n.id); } } : undefined} role={pick ? "button" : undefined} tabIndex={pick ? 0 : undefined} aria-pressed={pick ? sel : undefined} aria-label={pick ? `node ${p.n.keys.join(" ")}` : undefined} className={pick ? "cursor-pointer outline-none focus-visible:[&>rect]:stroke-[4]" : undefined}>
-              <rect x={p.x - p.w / 2} y={p.y - NH / 2} width={p.w} height={NH} rx={4} className={`${on || sel ? "fill-accent" : "fill-card"} ${isBad ? "stroke-bad" : "stroke-ink"}`} strokeWidth={isBad || sel ? 3 : 1.5} strokeDasharray={p.n.keys.length === 0 ? "4 3" : undefined} />
+              <rect x={p.x - p.w / 2} y={p.y - NH / 2} width={p.w} height={NH} rx={4} className={`${on || sel ? "fill-green" : "fill-card"} ${isBad ? "stroke-bad" : "stroke-ink"}`} strokeWidth={isBad || sel ? 3 : 1.5} strokeDasharray={p.n.keys.length === 0 ? "4 3" : undefined} />
               {p.n.keys.map((k, i) => (
-                <text key={i} x={p.x - total / 2 + KW * (i + 0.5)} y={p.y} textAnchor="middle" dominantBaseline="central" className={`font-mono text-[13px] ${k === mark ? "font-black" : "font-bold"} ${on || sel ? "fill-on-accent" : k === mark ? "fill-accent-text" : "fill-ink"}`} textDecoration={k === mark ? "underline" : undefined}>{k}</text>
+                <text key={i} x={p.x - total / 2 + KW * (i + 0.5)} y={p.y} textAnchor="middle" dominantBaseline="central" className={`font-mono text-[13px] ${k === mark ? "font-black" : "font-bold"} ${on || sel ? "fill-on-shape" : k === mark ? "fill-green-text" : "fill-ink"}`} textDecoration={k === mark ? "underline" : undefined}>{k}</text>
               ))}
             </g>
           );

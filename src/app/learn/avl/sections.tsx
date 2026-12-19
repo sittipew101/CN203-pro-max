@@ -19,7 +19,7 @@ const bodies: React.ReactNode[] = [
       <li>ทุก node ของ AVL ต้องมี BF เป็น −1, 0 หรือ +1</li>
     </ul>
     <p>ระวังทิศ: BF บวกแปลว่าขวาสูงกว่า สไลด์ใช้ขวาลบซ้าย ตำราบางเล่มใช้ซ้ายลบขวา สไลด์และเฉลย Hw03 ใช้ขวาลบซ้ายเหมือนกัน</p>
-    <Wide><div className="col-read"><BfCalc /></div></Wide>
+    <Wide><div><BfCalc /></div></Wide>
     <InlineCheck id="3a-1-bf" skill={SK} q="node หนึ่งมี subtree ซ้ายเป็นต้นไม้ว่าง และ subtree ขวาเป็น node เดียว BF เท่าไร" options={[
       { text: "+1", ok: true, why: "ต้นไม้ว่างสูง −1 node เดียวสูง 0 BF = 0 − (−1) = +1 ยังเป็น AVL" },
       { text: "0", ok: false, why: "ซ้ายว่างสูง −1 ไม่ใช่ 0 จึงได้ 0 − (−1) = +1" },
@@ -98,7 +98,7 @@ const bodies: React.ReactNode[] = [
     <p>จากนั้นไล่ขึ้นจากตำแหน่งที่ลบ หา z ตัวแรกที่ไม่สมดุล y = ลูกของ z ที่สูงกว่า x = ลูกของ y ที่สูงกว่า แล้วหมุน ต่างจาก insert ตรงที่ <b>หมุนแล้วยังต้องตรวจต่อจนถึง root</b> เพราะความสูงของ subtree อาจลดลงจนตัวข้างบนพัง (หน้า 31) ตัวอย่าง 7 (หน้า 32-34) หมุนสองรอบ</p>
     <Wide><AvlPlayer id="avl-remove-player" fn="remove" /></Wide>
     <p><b>กรณี y มี BF 0</b> (ลูกของ y สูงเท่ากัน): สไลด์ตัวอย่าง 6 (หน้า 28-30) แสดงทั้ง case 4 และ case 2 ได้ต้นไม้ AVL ทั้งคู่ ตัวเล่นมีให้เลือกทั้งสองแบบ แต่ถ้า x เป็นต้นไม้ย่อยที่มีลูก หมุนคู่ไม่ช่วย ตัวเล่นจะบอกและถอยไปหมุนเดี่ยว ถ้าไม่แน่ใจ <b>หมุนเดี่ยว (x เอียงทางเดียวกับ y)</b> ใช้ได้เสมอ</p>
-    <p className="rounded-xl border-[1.5px] border-line bg-card p-3 text-base">ที่มาของกฎนี้: สไลด์ไม่ได้บอกว่าเมื่อลูกของ y สูงเท่ากันต้องเลือก x ตัวไหน (ตอน insert ไม่เกิดกรณีนี้) เราจึงเลือกหมุนเดี่ยวเป็นค่าตั้งต้นเพราะถูกเสมอ ถ้าอาจารย์ในห้องสอนต่างจากนี้ ให้ยึดอาจารย์</p>
+    <p className="rounded-xl border border-hair bg-card p-3 text-base">ที่มาของกฎนี้: สไลด์ไม่ได้บอกว่าเมื่อลูกของ y สูงเท่ากันต้องเลือก x ตัวไหน (ตอน insert ไม่เกิดกรณีนี้) เราจึงเลือกหมุนเดี่ยวเป็นค่าตั้งต้นเพราะถูกเสมอ ถ้าอาจารย์ในห้องสอนต่างจากนี้ ให้ยึดอาจารย์</p>
     <InlineCheck id="3a-5-succ" skill={SK} q="ลบ key ที่มีสองลูก ใช้ตัวไหนมาแทนตามสไลด์" options={[
       { text: "inorder successor (ซ้ายสุดของ subtree ขวา)", ok: true, why: "สไลด์หน้า 25 และ 27 ใช้ successor เช่นลบ 44 ได้ 48, ลบ 78 ได้ 88" },
       { text: "inorder predecessor (ขวาสุดของ subtree ซ้าย)", ok: false, why: "ในทางทฤษฎีใช้ได้เหมือนกัน แต่สไลด์และเฉลย Hw03 ใช้ successor ซึ่งให้ต้นไม้คนละรูป ข้อสอบจึงต้องใช้ successor" },
@@ -109,8 +109,8 @@ const bodies: React.ReactNode[] = [
   <>
     <p>ทุกอย่างอาศัยความสูงเป็น <M tex="O(\log n)" /> (หัวข้อ 3a.3) ทุกการดำเนินการใช้เวลา <b>กรณีแย่สุด</b> ดังนี้ (สไลด์หน้า 35-37)</p>
     <div className="overflow-x-auto"><table className="w-full min-w-[32rem] border-collapse text-base">
-      <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-2 pr-3">การดำเนินการ</th><th className="pr-3">ขั้นตอน</th><th>เวลา</th></tr></thead>
-      <tbody className="[&_td]:border-b [&_td]:border-faint [&_td]:py-2 [&_td]:pr-3 [&_td]:align-top">
+      <thead><tr className="border-b border-hair text-left"><th className="py-2 pr-3">การดำเนินการ</th><th className="pr-3">ขั้นตอน</th><th>เวลา</th></tr></thead>
+      <tbody className="[&_td]:border-b [&_td]:border-hair [&_td]:py-2 [&_td]:pr-3 [&_td]:align-top">
         <tr><td lang="en">search</td><td>เหมือน BST</td><td><M tex="O(\log n)" /></td></tr>
         <tr><td lang="en">insert</td><td>หาที่ <M tex="O(\log n)" />, สร้าง leaf <M tex="O(1)" />, ตรวจ BF ตามทางขึ้น <M tex="O(\log n)" />, หมุน <M tex="O(1)" /></td><td><M tex="O(\log n)" /></td></tr>
         <tr><td lang="en">remove</td><td>ลบแบบ BST <M tex="O(\log n)" />, ตรวจ BF ขึ้นถึง root พร้อมหมุนได้ <M tex="O(\log n)" /> ครั้ง ครั้งละ <M tex="O(1)" /></td><td><M tex="O(\log n)" /></td></tr>
@@ -118,7 +118,7 @@ const bodies: React.ReactNode[] = [
     </table></div>
     <p>ข้อสอบกลางภาค 1/2555 ให้ใช้ AVL เรียง n ตัวเลขใน <M tex="O(n \log n)" /> เฉลย Hw03 ข้อ 4: insert n ตัว ตัวละ <M tex="O(\log n)" /> รวม <M tex="O(n \log n)" /> แล้วเดิน inorder พิมพ์ทีละ node ใช้ <M tex="O(n)" /> รวมเป็น <M tex="O(n \log n)" /></p>
     <p>ลอง insert 1, 2, 3, … เรียงลำดับ BST ธรรมดาจะเป็นโซ่สูง n−1 ส่วน AVL หมุนตัวเองจนยังเตี้ย</p>
-    <Wide><div className="col-read"><SortedInsertDemo /></div></Wide>
+    <Wide><div><SortedInsertDemo /></div></Wide>
     <InlineCheck id="3a-6-remove" skill={SK} q="remove จาก AVL ใช้การหมุนได้กี่ครั้งในกรณีแย่สุด" options={[
       { text: "O(log n) ครั้ง ครั้งละ O(1)", ok: true, why: "หมุนแล้วความสูงอาจลด ตัวข้างบนอาจพังต่อ จึงหมุนได้ทุกชั้นถึง root รวม O(log n)" },
       { text: "ไม่เกิน 1 ครั้ง", ok: false, why: "นั่นคือ insert เท่านั้น remove ตัวอย่าง 7 ของสไลด์ต้องหมุนสองรอบ" },

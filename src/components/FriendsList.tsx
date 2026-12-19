@@ -1,5 +1,6 @@
 "use client";
 
+import { ProgressLine } from "@/components/ProgressLine";
 import { useEffect, useState } from "react";
 import { topics } from "@/content/topics";
 import { useSession } from "@/components/AuthPanel";
@@ -23,11 +24,11 @@ export function FriendsList() {
   if (err) return <p className="card p-5" role="alert">โหลดไม่ได้ ลองรีเฟรชหน้า</p>;
   if (!rows) return <p className="text-ink-soft" role="status">กำลังโหลด</p>;
   return (
-    <ul className="card divide-y divide-faint">
+    <ul className="divide-y divide-hair border-y border-hair">
       {rows.map((r) => (
         <li key={r.user_id} className="flex items-center gap-4 px-4 py-3">
-          <span className="min-w-0 flex-1 truncate font-medium">{r.display_name}</span>
-          <progress className="h-2 w-40 accent-[var(--accent)]" value={Number(r.completed_sections)} max={total} aria-label={`${r.display_name} เรียนจบ`} />
+          <span className="w-40 min-w-0 truncate font-medium">{r.display_name}</span>
+          <ProgressLine value={Number(r.completed_sections)} max={total} label={`${r.display_name} เรียนจบ`} className="flex-1" />
           <span className="w-20 text-right tabular-nums">{Number(r.completed_sections)}/{total}</span>
         </li>
       ))}

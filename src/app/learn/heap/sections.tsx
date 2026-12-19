@@ -31,7 +31,7 @@ const bodies: React.ReactNode[] = [
         </ul>
         <p>บทนี้เรียนผ่าน max-heap ตามสไลด์ min-heap ใช้แนวคิดเดียวกัน แก้ทิศของการเปรียบเทียบนิดเดียว</p>
         <p>heap เป็นต้นไม้ที่เรียงหลวม ๆ (<i lang="en">weakly ordered</i>) ตามเส้นทางจาก root ลงไปถึง leaf ค่าเรียงจากมากไปน้อย แต่ heap ไม่ได้บอกว่าลูกซ้ายกับลูกขวาตัวไหนใหญ่กว่า ต่างจาก BST ที่ซ้ายเล็กขวาใหญ่เสมอ</p>
-        <Wide><div className="col-read grid gap-4 sm:grid-cols-2">
+        <Wide><div className="grid gap-4 sm:grid-cols-2">
           <figure className="card p-4"><HeapViz a={[82, 63, 70, 43, 27, 55]} /><figcaption className="mt-2 text-sm text-ink-soft">max-heap (สไลด์หน้า 4) 82 ใหญ่สุดอยู่ root</figcaption></figure>
           <figure className="card p-4"><HeapViz a={[1, 3, 6, 5, 7, 9]} /><figcaption className="mt-2 text-sm text-ink-soft">min-heap (สไลด์หน้า 4) 1 เล็กสุดอยู่ root</figcaption></figure>
         </div></Wide>
@@ -121,8 +121,8 @@ const bodies: React.ReactNode[] = [
   <>
         <p>PQ มีการดำเนินการพื้นฐาน 5 อย่าง</p>
         <div className="overflow-x-auto"><table className="w-full border-collapse text-base" lang="en">
-          <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-2 pr-4">operation</th><th>ทำอะไร</th></tr></thead>
-          <tbody className="[&_td]:border-b [&_td]:border-faint [&_td]:py-2 [&_td]:pr-4 [&_td:first-child]:font-mono">
+          <thead><tr className="border-b border-hair text-left"><th className="py-2 pr-4">operation</th><th>ทำอะไร</th></tr></thead>
+          <tbody className="[&_td]:border-b [&_td]:border-hair [&_td]:py-2 [&_td]:pr-4 [&_td:first-child]:font-mono">
             <tr><td>insert(i)</td><td lang="th">ใส่ PQ item ใหม่</td></tr>
             <tr><td>removeMax()</td><td lang="th">เอา item ที่ priority มากสุดออก ถ้า PQ ว่างจะ error</td></tr>
             <tr><td>max()</td><td lang="th">คืน item ที่ priority มากสุดโดยไม่เอาออก ถ้า PQ ว่างจะ error</td></tr>
@@ -162,8 +162,8 @@ const bodies: React.ReactNode[] = [
   // 10
   <>
         <div className="overflow-x-auto"><table className="w-full border-collapse text-base" lang="en">
-          <thead><tr className="border-b-[1.5px] border-line text-left"><th className="py-2 pr-4">operation</th><th className="pr-4">sorted array</th><th>heap</th></tr></thead>
-          <tbody className="[&_td]:border-b [&_td]:border-faint [&_td]:py-2 [&_td]:pr-4 [&_td:first-child]:font-mono">
+          <thead><tr className="border-b border-hair text-left"><th className="py-2 pr-4">operation</th><th className="pr-4">sorted array</th><th>heap</th></tr></thead>
+          <tbody className="[&_td]:border-b [&_td]:border-hair [&_td]:py-2 [&_td]:pr-4 [&_td:first-child]:font-mono">
             <tr><td>insert</td><td><M tex="O(n)" /> (กรณีแย่สุด)</td><td><M tex="O(\log n)" /></td></tr>
             <tr><td>removeMax</td><td><M tex="O(1)" /></td><td><M tex="O(\log n)" /></td></tr>
             <tr><td>max</td><td><M tex="O(1)" /></td><td><M tex="O(1)" /></td></tr>

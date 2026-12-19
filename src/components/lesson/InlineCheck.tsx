@@ -14,7 +14,7 @@ export function InlineCheck({ id, q, options, skill = "heap-concepts" }: { id: s
       <p className="font-semibold">ลองตอบดู: {q}</p>
       <div className="mt-3 flex flex-col gap-2">
         {options.map((o, k) => (
-          <button key={k} disabled={picked !== null} onClick={() => { setPicked(k); progressActions.record(`inline:${id}`, skill, o.ok); }} className={`min-h-11 rounded-xl border-[1.5px] px-3 text-left ${picked === k ? (o.ok ? "border-ok" : "border-bad") : "border-line"} enabled:hover:bg-accent-soft`}>
+          <button key={k} disabled={picked !== null} onClick={() => { setPicked(k); progressActions.record(`inline:${id}`, skill, o.ok); }} className={`min-h-11 rounded-xl border px-3 text-left ${picked === k ? (o.ok ? "border-ok" : "border-bad") : "border-hair"} enabled:hover:bg-green-soft`}>
             {picked === k && <span aria-hidden>{o.ok ? "✓ " : "✗ "}</span>}{o.text}
           </button>
         ))}

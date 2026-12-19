@@ -63,9 +63,9 @@ function OrderQ({ q, report }: { q: OrderLines; report: Report }) {
       <p>เรียงบรรทัดของ <b lang="en" className="font-mono">{q.fn}</b> ให้ถูก (ไม่รวมบรรทัดหัวฟังก์ชัน คัดจาก pseudocode ในสไลด์) กดตามลำดับ กดซ้ำฝั่งขวาเพื่อเอาออก ย่อหน้าไม่ต้องจัด</p>
       <div className="mt-3 grid gap-4 lg:grid-cols-2">
         <ul lang="en" className="space-y-1">{q.shuffled.map((t, k) => !order.includes(k) && <li key={k}><button disabled={!!r} onClick={() => setOrder([...order, k])} className={`${btn} w-full break-words text-left font-mono text-sm`}>{t.trim()}</button></li>)}</ul>
-        <ol lang="en" className="min-h-24 space-y-1 rounded-xl border-[1.5px] border-dashed border-line p-2">{order.map((k, x) => <li key={k} className="flex items-center gap-2"><span className="w-5 text-right font-mono text-xs text-ink-soft">{x + 1}</span><button disabled={!!r} onClick={() => setOrder(order.filter((y) => y !== k))} className={`${btn} min-w-0 flex-1 break-words text-left font-mono text-sm`}>{q.shuffled[k].trim()}</button></li>)}</ol>
+        <ol lang="en" className="min-h-24 space-y-1 rounded-xl border border-dashed border-hair p-2">{order.map((k, x) => <li key={k} className="flex items-center gap-2"><span className="w-5 text-right font-mono text-xs text-ink-soft">{x + 1}</span><button disabled={!!r} onClick={() => setOrder(order.filter((y) => y !== k))} className={`${btn} min-w-0 flex-1 break-words text-left font-mono text-sm`}>{q.shuffled[k].trim()}</button></li>)}</ol>
       </div>
-      <button disabled={!!r || !full} onClick={() => { const res = check(q, { lines: order.map((k) => q.shuffled[k]) }); setR(res); report(res.ok); }} className={`${btn} mt-3 bg-accent text-on-accent`}>ตรวจ</button>
+      <button disabled={!!r || !full} onClick={() => { const res = check(q, { lines: order.map((k) => q.shuffled[k]) }); setR(res); report(res.ok); }} className={`${btn} mt-3 bg-green text-on-shape`}>ตรวจ</button>
       <Verdict r={r} />
     </div>
   );

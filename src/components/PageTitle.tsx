@@ -1,9 +1,8 @@
-export function PageTitle({ th, en, children }: { th: string; en: string; children?: React.ReactNode }) {
+export function PageTitle({ th, children }: { th: string; children?: React.ReactNode }) {
   return (
-    <header className="col-read">
-      <h1 className="title-outline text-5xl sm:text-6xl">{th}</h1>
-      <p lang="en" className="mt-1 font-display text-lg font-bold uppercase tracking-[0.3em] text-accent-text">{en}</p>
-      {children && <div className="mt-5 text-lg">{children}</div>}
+    <header>
+      <h1 className="font-display text-5xl font-bold">{th}</h1>
+      {children && <div className="col-read mt-3 text-ink-soft">{children}</div>}
     </header>
   );
 }

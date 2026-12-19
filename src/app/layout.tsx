@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource/kanit/700.css";
-import "@fontsource/kanit/800.css";
+import "@fontsource/prompt/600.css";
+import "@fontsource/prompt/700.css";
 import "@fontsource-variable/anuphan";
 import "@fontsource-variable/jetbrains-mono";
 import "katex/dist/katex.min.css";
@@ -20,9 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col overflow-x-clip antialiased">
+      <body className="relative isolate flex min-h-dvh flex-col overflow-x-clip antialiased">
         <SiteHeader />
-        <main className="shell flex-1 pb-24 pt-8">{children}</main>
+        <main className="shell flex-1 pb-24 pt-10">{children}</main>
       </body>
     </html>
   );

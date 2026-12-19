@@ -17,7 +17,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="สลับโหมดมืดและโหมดสว่าง"
-      className="grid size-11 cursor-pointer place-items-center rounded-xl border-[1.5px] border-line bg-card hover:bg-accent-soft"
+      className="grid size-11 cursor-pointer place-items-center rounded-full border border-hair bg-card hover:border-ink-soft"
     >
       <svg viewBox="0 0 24 24" className="size-5 dark:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { examTopics, filterItems, flattenItems, totalPoints, yearsOf, type ExamTopic, type ItemSort } from "@/lib/exams";
 
-const chip = (on: boolean) => `min-h-11 rounded-xl border-[1.5px] border-line px-3 text-sm font-medium hover:bg-accent-soft ${on ? "bg-accent-soft font-bold" : ""}`;
+const chip = (on: boolean) => `min-h-11 rounded-xl border border-hair px-3 text-sm font-medium hover:bg-green-soft ${on ? "bg-green-soft font-bold" : ""}`;
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
 
 export function ExamItems() {
@@ -35,9 +35,9 @@ export function ExamItems() {
           {years.map((y) => <button key={y} type="button" aria-pressed={ys.includes(y)} onClick={() => setYs(toggle(ys, y))} className={chip(ys.includes(y))}>{y}</button>)}
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={onlyInSlides} onChange={(e) => { setOnly(e.target.checked); if (e.target.checked) setTopics(topics.filter((t) => examTopics.find((x) => x.id === t)?.inSlides)); }} className="size-5 accent-[var(--accent)]" />เฉพาะเรื่องที่พบในสไลด์</label>
+          <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={onlyInSlides} onChange={(e) => { setOnly(e.target.checked); if (e.target.checked) setTopics(topics.filter((t) => examTopics.find((x) => x.id === t)?.inSlides)); }} className="size-5 accent-[var(--green-text)]" />เฉพาะเรื่องที่พบในสไลด์</label>
           <label className="flex items-center gap-2 text-sm">เรียงตาม
-            <select value={sort} onChange={(e) => setSort(e.target.value as ItemSort)} className="min-h-11 rounded-xl border-[1.5px] border-line bg-card px-3">
+            <select value={sort} onChange={(e) => setSort(e.target.value as ItemSort)} className="min-h-11 rounded-xl border border-hair bg-card px-3">
               <option value="year-desc">ปีใหม่ก่อน</option><option value="year-asc">ปีเก่าก่อน</option><option value="points-desc">คะแนนมากก่อน</option>
             </select>
           </label>
@@ -48,10 +48,10 @@ export function ExamItems() {
       <p className="mt-6 text-sm text-ink-soft" role="status">{shown.length} ข้อ รวม {totalPoints(shown)} คะแนน</p>
       <div className="mt-2 overflow-x-auto card" tabIndex={0} role="region" aria-label="รายข้อสอบ">
         <table className="w-full min-w-[40rem] tabular-nums">
-          <thead><tr className="border-b-[1.5px] border-line text-left"><th scope="col" className="px-4 py-3">ชุด</th><th scope="col" className="px-2 py-3">ข้อ</th><th scope="col" className="px-2 py-3">เรื่อง</th><th scope="col" className="px-2 py-3">โจทย์</th><th scope="col" className="px-4 py-3 text-right">คะแนน</th></tr></thead>
+          <thead><tr className="border-b border-hair text-left"><th scope="col" className="px-4 py-3">ชุด</th><th scope="col" className="px-2 py-3">ข้อ</th><th scope="col" className="px-2 py-3">เรื่อง</th><th scope="col" className="px-2 py-3">โจทย์</th><th scope="col" className="px-4 py-3 text-right">คะแนน</th></tr></thead>
           <tbody>
             {shown.map((i) => (
-              <tr key={i.examId + i.no} className="border-b border-faint align-top">
+              <tr key={i.examId + i.no} className="border-b border-hair align-top">
                 <td className="whitespace-nowrap px-4 py-2">{i.kind === "midterm" ? "มิดเทอม" : "ไฟนอล"} {i.term ? `${i.term}/` : ""}{i.academicYear}{i.partial && <span className="block text-xs text-ink-soft">ชุดไม่ครบ</span>}</td>
                 <td className="whitespace-nowrap px-2 py-2 font-mono">{i.no}</td>
                 <td className="whitespace-nowrap px-2 py-2">{examTopics.find((t) => t.id === i.topic)?.label}{!i.inSlides && <span className="block text-xs text-ink-soft">ไม่พบในสไลด์</span>}</td>

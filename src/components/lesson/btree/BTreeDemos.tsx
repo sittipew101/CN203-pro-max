@@ -6,9 +6,9 @@ import { BTreeViz } from "@/components/player/BTreeViz";
 import { bBuild, bDelete, bFinal, bHeight, bInsert, bNodes, bSearch, bWhyInvalid, bCountKeys, type BN, type BSpec } from "@/lib/algorithms/btree";
 import { maxHeight, maxKeys, maxNodes, minKeys } from "@/lib/algorithms/btreeMath";
 
-const pill = (on: boolean) => `min-h-11 rounded-xl border-[1.5px] px-3 font-mono font-medium ${on ? "border-on-accent bg-accent text-on-accent" : "border-line hover:bg-accent-soft"}`;
+const pill = (on: boolean) => `min-h-11 rounded-xl border px-3 font-mono font-medium ${on ? "border-on-shape bg-green text-on-shape" : "border-hair hover:bg-green-soft"}`;
 const leaf = (s: string): BSpec => [s.split(" ")];
-const num = "min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base";
+const num = "min-h-11 rounded-xl border border-hair bg-paper px-3 font-mono text-base";
 
 // สไลด์หน้า 5
 export const SLIDE5: BSpec = [["M"], [["D", "H"], leaf("B C"), leaf("F G"), leaf("J K L")], [["Q", "U", "X"], leaf("N P"), leaf("R S"), leaf("V W"), leaf("Y Z")]];
@@ -25,14 +25,14 @@ export function NodeFields() {
       <p className="mt-1 text-center text-sm text-ink-soft">กด node เพื่อดู field ของมัน</p>
       <div lang="en" className="mx-auto mt-3 grid max-w-xl gap-1 font-mono text-sm">
         <div className="flex flex-wrap gap-1">
-          <span className="rounded border-[1.5px] border-line bg-accent-soft px-2 py-1">n[x] = {x.keys.length}</span>
-          <span className="rounded border-[1.5px] border-line bg-accent-soft px-2 py-1">leaf[x] = {String(!x.kids.length)}</span>
+          <span className="rounded border border-hair bg-green-soft px-2 py-1">n[x] = {x.keys.length}</span>
+          <span className="rounded border border-hair bg-green-soft px-2 py-1">leaf[x] = {String(!x.kids.length)}</span>
         </div>
         <div className="flex flex-wrap gap-1">
-          {x.keys.map((k, i) => <span key={i} className="rounded border-[1.5px] border-line px-2 py-1">key_{i + 1}[x] = {k}</span>)}
+          {x.keys.map((k, i) => <span key={i} className="rounded border border-hair px-2 py-1">key_{i + 1}[x] = {k}</span>)}
         </div>
         <div className="flex flex-wrap gap-1">
-          {x.kids.length ? x.kids.map((c, i) => <span key={i} className="rounded border-[1.5px] border-line px-2 py-1">c_{i + 1}[x] → ({c.keys.join(" ")})</span>) : <span className="text-ink-soft">ใบไม่มีลูก: c_i[x] เป็น null ทุกตัว</span>}
+          {x.kids.length ? x.kids.map((c, i) => <span key={i} className="rounded border border-hair px-2 py-1">c_{i + 1}[x] → ({c.keys.join(" ")})</span>) : <span className="text-ink-soft">ใบไม่มีลูก: c_i[x] เป็น null ทุกตัว</span>}
         </div>
       </div>
     </div>
@@ -67,9 +67,9 @@ export function ValidCheck() {
           <select value={t} onChange={(e) => { setT(Number(e.target.value)); setShown(false); }} className={`ml-2 ${num}`}>{[2, 3, 4].map((v) => <option key={v}>{v}</option>)}</select>
         </label>
         <span className="text-sm text-ink-soft">แต่ละ node (ยกเว้น root) มี {t - 1} ถึง {2 * t - 1} key</span>
-        <button onClick={() => setShown(true)} className="min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-4 font-semibold text-on-accent">ตัดสิน</button>
+        <button onClick={() => setShown(true)} className="btn-primary min-h-11 px-4 font-semibold">ตัดสิน</button>
       </div>
-      {shown && <p role="status" className={`mt-2 rounded-xl border-[1.5px] p-3 ${why ? "border-bad text-bad" : "border-ok text-ok"}`}>{why ? `ไม่ใช่ B-tree ที่ t = ${t}: ${why}` : `เป็น B-tree ที่ t = ${t}`}</p>}
+      {shown && <p role="status" className={`mt-2 rounded-xl border p-3 ${why ? "border-bad text-bad" : "border-ok text-ok"}`}>{why ? `ไม่ใช่ B-tree ที่ t = ${t}: ${why}` : `เป็น B-tree ที่ t = ${t}`}</p>}
     </div>
   );
 }
@@ -129,10 +129,10 @@ export function OpCostTable({ op }: { op: "search" | "delete" }) {
     <div className="card overflow-x-auto p-4">
       <p className="text-sm">ต้นไม้หน้า 5 สูง h = {h} (t = {t}) แต่ละแถวคือการ {op} key นั้นหนึ่งครั้งจากต้นไม้ตั้งต้นเดิม</p>
       <table lang="en" className="mt-2 w-full min-w-[28rem] text-left font-mono text-sm">
-        <thead><tr className="border-b-[1.5px] border-line"><th className="py-1 pr-3">key</th><th className="pr-3">disk-read</th>{op === "delete" && <><th className="pr-3">disk-write</th><th>transfer / fusion</th></>}{op === "search" && <th>ผล</th>}</tr></thead>
+        <thead><tr className="border-b border-hair"><th className="py-1 pr-3">key</th><th className="pr-3">disk-read</th>{op === "delete" && <><th className="pr-3">disk-write</th><th>transfer / fusion</th></>}{op === "search" && <th>ผล</th>}</tr></thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.k} className="border-b border-faint"><td className="py-1 pr-3 font-bold">{r.k}</td><td className="pr-3">{r.read}</td>{op === "delete" && <><td className="pr-3">{r.write}</td><td>{r.acts.join(", ") || "-"}</td></>}{op === "search" && <td>{r.found ? "เจอ" : "ไม่เจอ"}</td>}</tr>
+            <tr key={r.k} className="border-b border-hair"><td className="py-1 pr-3 font-bold">{r.k}</td><td className="pr-3">{r.read}</td>{op === "delete" && <><td className="pr-3">{r.write}</td><td>{r.acts.join(", ") || "-"}</td></>}{op === "search" && <td>{r.found ? "เจอ" : "ไม่เจอ"}</td>}</tr>
           ))}
         </tbody>
       </table>
@@ -168,8 +168,8 @@ export function SplitCost() {
   return (
     <div className="card overflow-x-auto p-4">
       <table lang="en" className="w-full min-w-[26rem] text-left font-mono text-sm">
-        <thead><tr className="border-b-[1.5px] border-line"><th className="py-1 pr-3">t</th><th className="pr-3">key ที่คัดลอก (t-1)</th><th className="pr-3">ลูกที่คัดลอก (t)</th><th>disk-write</th></tr></thead>
-        <tbody>{[2, 3, 4, 10, 100, 500].map((t) => <tr key={t} className="border-b border-faint"><td className="py-1 pr-3 font-bold">{t}</td><td className="pr-3">{t - 1}</td><td className="pr-3">{t}</td><td>3 (y, z, x)</td></tr>)}</tbody>
+        <thead><tr className="border-b border-hair"><th className="py-1 pr-3">t</th><th className="pr-3">key ที่คัดลอก (t-1)</th><th className="pr-3">ลูกที่คัดลอก (t)</th><th>disk-write</th></tr></thead>
+        <tbody>{[2, 3, 4, 10, 100, 500].map((t) => <tr key={t} className="border-b border-hair"><td className="py-1 pr-3 font-bold">{t}</td><td className="pr-3">{t - 1}</td><td className="pr-3">{t}</td><td>3 (y, z, x)</td></tr>)}</tbody>
       </table>
       <p className="mt-2 text-sm text-ink-soft">จำนวนรอบของ loop โตตาม t จึง CPU <M tex="O(t)" /> แต่ disk-write เป็น 3 ครั้งเสมอ <M tex="O(1)" /></p>
     </div>
@@ -221,8 +221,8 @@ export function DiskCompare() {
   return (
     <div className="card overflow-x-auto p-4">
       <table lang="en" className="w-full min-w-[30rem] text-left font-mono text-sm">
-        <thead><tr className="border-b-[1.5px] border-line"><th className="py-1 pr-3">n key</th><th className="pr-3">binary tree สมดุลเต็ม</th><th className="pr-3">B-tree t=2</th><th className="pr-3">t=50</th><th>t=500</th></tr></thead>
-        <tbody>{ns.map((n) => <tr key={n} className="border-b border-faint"><td className="py-1 pr-3 font-bold">{n.toLocaleString("en-US")}</td><td className="pr-3">{bst(n)}</td><td className="pr-3">≤ {maxHeight(n, 2)}</td><td className="pr-3">≤ {maxHeight(n, 50)}</td><td>≤ {maxHeight(n, 500)}</td></tr>)}</tbody>
+        <thead><tr className="border-b border-hair"><th className="py-1 pr-3">n key</th><th className="pr-3">binary tree สมดุลเต็ม</th><th className="pr-3">B-tree t=2</th><th className="pr-3">t=50</th><th>t=500</th></tr></thead>
+        <tbody>{ns.map((n) => <tr key={n} className="border-b border-hair"><td className="py-1 pr-3 font-bold">{n.toLocaleString("en-US")}</td><td className="pr-3">{bst(n)}</td><td className="pr-3">≤ {maxHeight(n, 2)}</td><td className="pr-3">≤ {maxHeight(n, 50)}</td><td>≤ {maxHeight(n, 500)}</td></tr>)}</tbody>
       </table>
       <p className="mt-2 text-sm text-ink-soft">ตัวเลขคือความสูง h ซึ่งเป็นสัดส่วนกับจำนวนครั้งที่ต้องอ่านดิสก์ (หน้า 9) ช่อง binary tree ใช้ <M tex="\lfloor \log_2 n \rfloor" /> ของต้นไม้ที่สมดุลที่สุด ส่วน B-tree ใช้ขอบบน h_max จากสูตรหน้า 11</p>
     </div>

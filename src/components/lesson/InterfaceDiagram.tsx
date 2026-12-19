@@ -1,7 +1,7 @@
 // แผนผัง interface ของ PQ ตามสไลด์หน้า 34 (ออกแบบ) และหน้า 45 (implement ได้สองแบบ)
 
 const Box = ({ top, name }: { top?: string; name: string }) => (
-  <div lang="en" className="rounded-xl border-[1.5px] border-line bg-card px-4 py-2 text-center font-mono text-sm">
+  <div lang="en" className="rounded-xl border border-hair bg-card px-4 py-2 text-center font-mono text-sm">
     {top && <div className="text-xs text-ink-soft">{top}</div>}
     <div className="font-bold">{name}</div>
   </div>
@@ -13,7 +13,7 @@ const Up = ({ label }: { label: string }) => (
 export function InterfaceDiagram() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <figure className="rounded-2xl border-[1.5px] border-line p-4">
+      <figure className="rounded-2xl border border-hair p-4">
         <figcaption className="mb-3 text-sm font-semibold">หน้า 34: ผู้ออกแบบ ADT กำหนด</figcaption>
         <div className="mx-auto flex max-w-56 flex-col">
           <Box top="<<interface>>" name="PQItem" />
@@ -23,7 +23,7 @@ export function InterfaceDiagram() {
           <Box name="class PQ" />
         </div>
       </figure>
-      <figure className="rounded-2xl border-[1.5px] border-line p-4">
+      <figure className="rounded-2xl border border-hair p-4">
         <figcaption className="mb-3 text-sm font-semibold">หน้า 45: PQ implement ได้สองแบบ</figcaption>
         <div className="mx-auto flex max-w-72 flex-col">
           <div className="mx-auto w-48"><Box top="<<interface>>" name="PQItem" /></div>

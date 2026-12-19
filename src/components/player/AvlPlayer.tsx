@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { avlCode, build, insert, remove, shape, tree, type AvlFn, type AvlState, type N, type Spec, type Tie } from "@/lib/algorithms/avl";
+import { avlCode, build, insert, levelOrder, remove, shape, tree, type AvlFn, type AvlState, type N, type Spec, type Tie } from "@/lib/algorithms/avl";
 import type { Step } from "@/lib/algorithms/step";
-import { CodePlayer, type Chip } from "./CodePlayer";
+import { CodePlayer, Field, PlayerForm, type Chip } from "./CodePlayer";
 import { AvlViz } from "./AvlViz";
 
 export const MAX_START = 14;
@@ -59,14 +59,14 @@ function kindOf(s: Step<AvlState>, last: boolean): Kind {
 export function AvlPlayer({ id, defaultPreset = 0, fn }: { id: string; defaultPreset?: number; fn?: "insert" | "remove" }) {
   const list = fn ? presets.filter((p) => p.op === fn) : presets;
   const first = list[defaultPreset] ?? list[0];
-  const [text, setText] = useState("");
+  const [text, setText] = useState(treeText(first.tree));
+  const [preset, setPreset] = useState(list.indexOf(first));
   const [run, setRun] = useState<{ root: N | null; op: "insert" | "remove"; k: number; tie: Tie; label: string }>({ root: tree(first.tree), op: first.op, k: first.k, tie: first.tie ?? "single", label: first.label });
   const [op, setOp] = useState<"insert" | "remove">(first.op);
   const [kText, setKText] = useState(String(first.k));
   const [tie, setTie] = useState<Tie>(first.tie ?? "single");
   const [error, setError] = useState<string | null>(null);
   const [k, setK] = useState(0);
-  const [open, setOpen] = useState(false);
 
   const steps = useMemo(() => (run.op === "insert" ? insert(run.root, run.k) : remove(run.root, run.k, run.tie)), [run]);
   const last = steps.length - 1;
@@ -75,19 +75,24 @@ export function AvlPlayer({ id, defaultPreset = 0, fn }: { id: string; defaultPr
 
   function go(root: N | null, o: "insert" | "remove", kv: string, t: Tie, label: string) {
     const n = Number(kv);
-    if (kv.trim() === "" || !Number.isInteger(n) || n < MIN_KEY || n > MAX_KEY) { setError(`ค่าของ ${o} ต้องเป็นจำนวนเต็ม ${MIN_KEY} ถึง ${MAX_KEY}`); setOpen(true); return; }
-    setError(null); setOpen(false);
+    if (kv.trim() === "" || !Number.isInteger(n) || n < MIN_KEY || n > MAX_KEY) { setError(`ค่าของ ${o} ต้องเป็นจำนวนเต็ม ${MIN_KEY} ถึง ${MAX_KEY}`); return false; }
+    setError(null);
     setRun({ root, op: o, k: n, tie: t, label }); setK(0);
     document.getElementById(id)?.scrollIntoView({ block: "start" });
+    return true;
   }
   function custom() {
+    const cur = list[preset];
+    // ไม่ได้แก้อะไรเลย เล่นตัวอย่างเดิมต่อ
+    if (cur && text === treeText(cur.tree) && op === cur.op && kText === String(cur.k) && tie === (cur.tie ?? "single")) return pick(preset);
     const p = parseKeys(text);
-    if (!p.ok) { setError(p.error); setOpen(true); return; }
-    go(build(p.keys), op, kText, tie, "ต้นไม้ของคุณ");
+    if (!p.ok) { setError(p.error); return; }
+    if (go(build(p.keys), op, kText, tie, "ต้นไม้ของคุณ")) setPreset(-1);
   }
-  function pick(p: Preset) {
-    setOp(p.op); setKText(String(p.k)); setTie(p.tie ?? "single"); setText(inorderText(p.tree));
-    go(tree(p.tree), p.op, String(p.k), p.tie ?? "single", p.label);
+  function pick(i: number) {
+    const p = list[i];
+    setOp(p.op); setKText(String(p.k)); setTie(p.tie ?? "single"); setText(treeText(p.tree));
+    if (go(tree(p.tree), p.op, String(p.k), p.tie ?? "single", p.label)) setPreset(i);
   }
 
   const tags: Record<number, string> = {};
@@ -98,38 +103,15 @@ export function AvlPlayer({ id, defaultPreset = 0, fn }: { id: string; defaultPr
   const counters: [string, string | number][] = [["หมุนแล้ว", step.vars.rotations ?? 0], ["case", step.vars.case ?? "–"]];
   const shown = ["k", "w", "v", "h", "BF", "z", "y", "x", "successor"].filter((n) => n in step.vars);
 
+  const sel = "field font-mono text-base";
   const input = (
-    <details id={`${id}-input`} open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="scroll-mt-4 card">
-      <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">ใส่ต้นไม้เอง หรือเลือกตัวอย่าง</summary>
-      <form onSubmit={(e) => { e.preventDefault(); custom(); }} className="border-t border-faint p-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">
-            key ที่ insert ตามลำดับเพื่อสร้างต้นไม้เริ่มต้น (ไม่เกิน {MAX_START} ตัว ค่า {MIN_KEY} ถึง {MAX_KEY})
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="เช่น 10, 20, 30" autoComplete="off" spellCheck={false} aria-invalid={!!error} className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          <label className="text-sm font-semibold">
-            ทำอะไร
-            <select value={op} onChange={(e) => setOp(e.target.value as "insert" | "remove")} className="mt-1 block min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base"><option value="insert">insert</option><option value="remove">remove</option></select>
-          </label>
-          <label className="w-24 text-sm font-semibold">
-            key
-            <input value={kText} onChange={(e) => setKText(e.target.value)} inputMode="numeric" autoComplete="off" className="mt-1 block min-h-11 w-full rounded-xl border-[1.5px] border-line bg-paper px-3 font-mono text-base" />
-          </label>
-          {op === "remove" && (
-            <label className="text-sm font-semibold">
-              ถ้า y มี BF 0
-              <select value={tie} onChange={(e) => setTie(e.target.value as Tie)} className="mt-1 block min-h-11 rounded-xl border-[1.5px] border-line bg-paper px-3 text-base"><option value="single">หมุนเดี่ยว</option><option value="double">หมุนคู่ (ถ้าใช้ได้)</option></select>
-            </label>
-          )}
-          <button className="min-h-11 rounded-xl border-[1.5px] border-on-accent bg-accent px-5 font-semibold text-on-accent hover:brightness-105">เริ่ม</button>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-ink-soft">ตัวอย่าง</span>
-          {list.map((p) => <button key={p.label} type="button" onClick={() => pick(p)} className="min-h-11 rounded-xl border-[1.5px] border-line px-3 font-medium hover:bg-accent-soft">{p.label}</button>)}
-        </div>
-        {error && <p role="alert" className="mt-3 rounded-xl border-[1.5px] border-bad p-3 text-bad"><span aria-hidden>✗ </span>{error}</p>}
-      </form>
-    </details>
+    <PlayerForm id={id} onSubmit={custom} presets={list} preset={preset} onPick={pick}
+      hint={<>ต้นไม้เริ่มต้น: key ที่ insert ตามลำดับ ไม่เกิน {MAX_START} ตัว ค่า {MIN_KEY} ถึง {MAX_KEY} คั่นด้วยจุลภาค</>} error={error}>
+      <Field label="ต้นไม้" value={text} onChange={(e) => setText(e.target.value)} placeholder="เช่น 10, 20, 30" aria-invalid={!!error} className="w-48" />
+      <select aria-label="ทำอะไร" value={op} onChange={(e) => setOp(e.target.value as "insert" | "remove")} className={sel}><option value="insert">insert</option><option value="remove">remove</option></select>
+      <Field label="key" value={kText} onChange={(e) => setKText(e.target.value)} inputMode="numeric" className="w-20" />
+      {op === "remove" && <select aria-label="ถ้า y มี BF 0" value={tie} onChange={(e) => setTie(e.target.value as Tie)} className="field text-base"><option value="single">BF 0: หมุนเดี่ยว</option><option value="double">BF 0: หมุนคู่</option></select>}
+    </PlayerForm>
   );
 
   return (
@@ -140,5 +122,5 @@ export function AvlPlayer({ id, defaultPreset = 0, fn }: { id: string; defaultPr
   );
 }
 
-const inorderText = (s: Spec | null) => { const keys: number[] = []; const pre = (n: Spec | null | undefined) => { if (n) { keys.push(n[0]); pre(n[1]); pre(n[2]); } }; pre(s); return keys.join(", "); };
+const treeText = (s: Spec | null) => levelOrder(s).join(", ");
 export { shape };

@@ -4,12 +4,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ProgressLine } from "@/components/ProgressLine";
 import { skillPrefix, topics } from "@/content/topics";
 import { useSession } from "@/components/AuthPanel";
 import { useProgress } from "@/components/lesson/useProgress";
 import { accuracyPercent, learnedPercent } from "@/lib/progress";
 
-const btn = "min-h-11 rounded-xl border-[1.5px] border-line px-4 font-semibold enabled:hover:bg-accent-soft disabled:opacity-60";
+const btn = "min-h-11 rounded-xl border border-hair px-4 font-semibold enabled:hover:bg-green-soft disabled:opacity-60";
 const MAX_BYTES = 256 * 1024;
 
 export function ProfileView() {
@@ -61,15 +62,15 @@ export function ProfileView() {
           <div className="flex flex-wrap items-start gap-6">
             <div className="flex flex-col items-center gap-2">
               {avatar
-                ? <img src={avatar} alt={`รูปของ ${shownName}`} className="size-24 rounded-full border-[1.5px] border-line object-cover" />
-                : <span aria-hidden className="grid size-24 place-items-center rounded-full border-[1.5px] border-line bg-accent-soft font-display text-4xl font-bold">{shownName.slice(0, 1)}</span>}
+                ? <img src={avatar} alt={`รูปของ ${shownName}`} className="size-24 rounded-full border border-hair object-cover" />
+                : <span aria-hidden className="grid size-24 place-items-center rounded-full border border-hair bg-green-soft font-display text-4xl font-bold">{shownName.slice(0, 1)}</span>}
               <label className={`${btn} inline-flex cursor-pointer items-center text-sm`}>เปลี่ยนรูป<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} /></label>
             </div>
             <div className="min-w-0 flex-1 space-y-4">
               <div>
                 <label htmlFor="dn" className="text-sm text-ink-soft">ชื่อที่แสดง</label>
                 <div className="mt-1 flex flex-wrap gap-2">
-                  <input id="dn" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} className="min-h-11 min-w-0 flex-1 rounded-xl border-[1.5px] border-line bg-card px-3" />
+                  <input id="dn" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} className="field min-h-11 min-w-0 flex-1 px-3" />
                   <button type="button" className={btn} disabled={name.trim() === saved} onClick={saveName}>บันทึก</button>
                 </div>
               </div>
@@ -84,18 +85,18 @@ export function ProfileView() {
         <h2 id="dash-h" className="font-display text-3xl font-bold">ความคืบหน้า</h2>
         <dl className="mt-4 grid grid-cols-2 gap-3">
           {[["เรียนจบ", ready && overall !== null ? `${done.size}/${all.length} หัวข้อ (${overall}%)` : "-"], ["ความแม่นควิซ", ready && acc !== null ? `${acc}%` : "ยังไม่ได้ทำควิซ"]].map(([l, v]) => (
-            <div key={l} className="rounded-xl border-[1.5px] border-line bg-card px-4 py-3"><dt className="text-sm text-ink-soft">{l}</dt><dd className="font-mono text-xl font-bold">{v}</dd></div>
+            <div key={l} className="rounded-xl border border-hair bg-card px-4 py-3"><dt className="text-sm text-ink-soft">{l}</dt><dd className="font-mono text-xl font-bold">{v}</dd></div>
           ))}
         </dl>
-        <ul className="card mt-4 divide-y divide-faint">
+        <ul className="mt-4 divide-y divide-hair border-y border-hair">
           {topics.filter((t) => t.ready).map((t) => {
             const ids = t.sections.map((s) => s.id);
             const l = ready ? learnedPercent(done, ids) ?? 0 : 0;
             const a = ready ? accuracyPercent(progress.accuracy(skillPrefix[t.id])) : null;
             return (
               <li key={t.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
-                <Link href={`/learn/${t.id}`} className="w-36 font-medium underline decoration-accent decoration-2 underline-offset-4">{t.titleTh}</Link>
-                <progress className="h-2 min-w-32 flex-1 accent-[var(--accent)]" value={l} max={100} aria-label={`${t.titleTh} เรียนแล้ว`} />
+                <Link href={`/learn/${t.id}`} className="w-36 font-medium underline decoration-green decoration-2 underline-offset-4">{t.titleTh}</Link>
+                <ProgressLine value={l} max={100} label={`${t.titleTh} เรียนแล้ว`} className="min-w-32 flex-1" />
                 <span className="w-24 text-right text-sm tabular-nums">เรียน {l}%</span>
                 <span className="w-24 text-right text-sm tabular-nums text-ink-soft">{a === null ? "ยังไม่ทำควิซ" : `แม่น ${a}%`}</span>
               </li>
