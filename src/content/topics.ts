@@ -42,7 +42,7 @@ export const topics: Topic[] = [
   {
     id: "sorting", order: 2, title: "Sorting Algorithms II", titleTh: "การเรียงข้อมูล",
     blurb: "แบ่งแล้วรวม กับการเรียงที่ไม่ต้องเทียบกันทีละคู่",
-    part: "unconfirmed", ready: false,
+    part: "unconfirmed", ready: true,
     slides: ["CN203-Lec02A-Sorting2.pdf", "CN203-Lec02B-Sorting2.pdf"], homework: ["hw09", "hw10"],
     sections: s("sorting", [
       ["2a.1.1", "Mergesort"], ["2a.1.2", "Quicksort"], ["2a.2", "Summary of sorting algorithms"],
