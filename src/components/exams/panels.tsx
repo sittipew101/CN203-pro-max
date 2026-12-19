@@ -180,7 +180,7 @@ function Download({ kind }: { kind: Kind }) {
             <span>{d.desc}</span>
             <span className="text-pink-text">{d.handwriting ? "มีลายมือปน" : ""}</span>
             <span className="text-ink-soft tabular-nums">{d.pages} หน้า</span>
-            <DownloadButton label={d.label} />
+            <DownloadButton label={d.label} path={`exams/${d.id}.pdf`} name={`CN203 ${d.label.replace("/", "-")}.pdf`} />
           </li>
         ))}
       </ul>

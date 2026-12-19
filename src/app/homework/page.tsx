@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
 import { homework } from "@/content/homework";
+import { DownloadButton } from "@/components/exams/DownloadButton";
 
 export const metadata: Metadata = { title: "การบ้าน" };
 
@@ -8,7 +9,7 @@ export default function HomeworkPage() {
   return (
     <>
       <PageTitle th="การบ้านเก่า">
-        <p>ดาวน์โหลดโจทย์ไปลองทำเอง ไม่มีเฉลยให้ ตอนนี้ยังไม่เปิดให้ดาวน์โหลด รออาจารย์อนุญาตก่อน</p>
+        <p>ดาวน์โหลดโจทย์ไปลองทำเอง ไม่มีเฉลยให้</p>
       </PageTitle>
       <ul className="mt-10 divide-y divide-hair border-y border-hair">
         {homework.map((h, i) => (
@@ -17,7 +18,7 @@ export default function HomeworkPage() {
             <h2 className="text-xl font-semibold">{h.topic}</h2>
             <span className="col-start-2 text-ink-soft md:col-start-auto md:text-ink">{h.count} ข้อ</span>
             <span className="col-start-2 text-base text-ink-soft md:col-start-auto">มาจาก{h.from}</span>
-            <button type="button" disabled aria-label={`ดาวน์โหลด ${h.title} (รออนุญาต)`} className="btn-pending row-start-1 text-sm md:row-start-auto col-start-3 md:col-start-auto">รออนุญาต</button>
+            <DownloadButton label={h.title} path={`homework/${h.id}.pdf`} name={`CN203 ${h.title}.pdf`} />
           </li>
         ))}
       </ul>

@@ -32,7 +32,7 @@ beforeAll(async () => {
     grant usage on schema storage to anon, authenticated;
     grant select, insert, update, delete on storage.objects to authenticated;
   `);
-  for (const f of ["0001_init.sql", "0002_avatars.sql", "0003_names_delete.sql"]) await db.exec(readFileSync(`supabase/migrations/${f}`, "utf8"));
+  for (const f of ["0001_init.sql", "0002_avatars.sql", "0003_names_delete.sql", "0004_backfill_profiles.sql", "0005_files.sql"]) await db.exec(readFileSync(`supabase/migrations/${f}`, "utf8"));
   await db.exec(`
     insert into auth.users values ('${A}', '{"full_name":"A"}'), ('${B}', '{}'), ('${ADMIN}', '{"full_name":"Admin"}');
     update public.profiles set role = 'admin' where id = '${ADMIN}';
@@ -139,5 +139,27 @@ describe("ชื่อและการลบบัญชี (0003)", () => {
     await db.exec(`insert into storage.objects values ('avatars', '${A}/avatar'), ('avatars', '${B}/avatar')`);
     await as(A, "delete from storage.objects");
     expect((await db.query<{ name: string }>("select name from storage.objects")).rows).toEqual([{ name: `${B}/avatar` }]);
+  });
+});
+
+describe("ไฟล์ข้อสอบและโจทย์ (0005) และ profile ที่ขาด (0004)", () => {
+  it("คนที่ล็อกอินอ่านไฟล์ใน bucket files ได้ คนไม่ล็อกอินอ่านไม่ได้", async () => {
+    await db.exec(`insert into storage.objects values ('files', 'exams/mid-2565-2.pdf')`);
+    expect(await as(B, "select name from storage.objects where bucket_id = 'files'")).toEqual([{ name: "exams/mid-2565-2.pdf" }]);
+    await expect(as(null, "select name from storage.objects where bucket_id = 'files'")).rejects.toThrow(/permission denied/);
+  });
+  it("bucket files เป็น private รับแค่ PDF", async () => {
+    expect((await db.query("select public, allowed_mime_types from storage.buckets where id = 'files'")).rows).toEqual([{ public: false, allowed_mime_types: ["application/pdf"] }]);
+  });
+  it("อัปโหลดไฟล์เข้า bucket files จากเว็บไม่ได้", async () => {
+    await expect(as(B, `insert into storage.objects values ('files', 'exams/x.pdf')`)).rejects.toThrow(/row-level security/);
+  });
+  it("0004 สร้าง profile ให้คนที่สมัครก่อนมีตาราง และรันซ้ำได้", async () => {
+    const E = "00000000-0000-0000-0000-00000000000e";
+    await db.exec(`alter table auth.users disable trigger on_auth_user_created; insert into auth.users values ('${E}', '{}'); alter table auth.users enable trigger on_auth_user_created;`);
+    const backfill = readFileSync("supabase/migrations/0004_backfill_profiles.sql", "utf8");
+    await db.exec(backfill);
+    await db.exec(backfill);
+    expect((await db.query(`select count(*)::int as n from public.profiles where id = '${E}'`)).rows).toEqual([{ n: 1 }]);
   });
 });

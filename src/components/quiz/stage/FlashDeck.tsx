@@ -42,7 +42,7 @@ function FlipCard({ card, onAnswer }: { card: Card; onAnswer: (remembered: boole
           type="button"
           onClick={() => setFlipped((f) => !f)}
           aria-label={flipped ? `คำตอบ: ${card.a} (คลิกเพื่อพลิกกลับ)` : `คำถาม: ${card.q} (คลิกเพื่อพลิกดูคำตอบ)`}
-          className="relative block h-[300px] w-full cursor-pointer rounded-[20px] transition-transform duration-[600ms] ease-[cubic-bezier(.3,.9,.3,1)] [transform-style:preserve-3d] focus-visible:outline-offset-4"
+          className="relative block h-[300px] w-full cursor-pointer rounded-[20px] flip-3d [transform-style:preserve-3d] focus-visible:outline-offset-4"
           style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
         >
           <span aria-hidden className={`${face} font-display text-[26px] font-semibold leading-snug`}>{card.q}</span>

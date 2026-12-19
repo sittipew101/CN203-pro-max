@@ -130,14 +130,6 @@
   &:hover:not(:disabled) { filter: brightness(1.1); }
   &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
-/* สถานะรออนุญาต (ภาพ 08.5) */
-@utility btn-pending {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding-inline: 1.25rem; border-radius: 9999px;
-  border: 1px dashed var(--ink-soft); color: var(--ink-soft);
-  font-family: var(--font-display); font-weight: 600; cursor: not-allowed;
-}
-
 @layer base {
   /* ปิด scroll anchoring: ตัวเล่นเปลี่ยนความสูงทุก step ถ้าเปิดไว้ browser จะเลื่อนหน้าตาม ทำให้หน้ากระตุก */
   html { scroll-behavior: smooth; overflow-anchor: none; }
@@ -167,3 +159,5 @@
 /* สวิตช์ลดการเคลื่อนไหวในหน้าตั้งค่า ใช้กฎเดียวกับ prefers-reduced-motion */
 html.reduce-motion { scroll-behavior: auto; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; }
+/* การ์ดพลิก 3D เสมอ แม้เปิดลดการเคลื่อนไหว (เจ้าของโปรเจกต์ตัดสิน 20 ธ.ค. 2569) specificity สูงกว่ากฎด้านบนจึงชนะ !important */
+.flip-3d, .reduce-motion .flip-3d { transition: transform .6s cubic-bezier(.3, .9, .3, 1) !important; }

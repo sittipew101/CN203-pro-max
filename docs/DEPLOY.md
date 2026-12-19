@@ -35,6 +35,10 @@
 
 แล้วรัน `supabase/migrations/0003_names_delete.sql` ต่อ (ชื่อในเว็บให้ผู้ใช้ตั้งเอง 1-20 ตัวอักษร ไม่ใช้ชื่อ Google, ฟังก์ชันลบบัญชีตัวเอง, สิทธิ์ลบรูปของตัวเอง) ถ้ามีคนเคยเข้าแล้ว ทุกคนจะถูกถามชื่อใหม่หนึ่งครั้ง การลบแถวใน `auth.users` ผ่านฟังก์ชันนี้ยังไม่เคยทดสอบกับ Supabase จริง
 
+ถ้ามีคนล็อกอินก่อนรัน 0001 ให้รัน `supabase/migrations/0004_backfill_profiles.sql` ด้วย (สร้างแถว profiles ที่ขาด ไม่งั้นหน้าล็อกอินขึ้น "ย้ายความคืบหน้าขึ้นบัญชีไม่สำเร็จ") รันซ้ำได้
+
+ไฟล์ข้อสอบและโจทย์การบ้าน: รัน `supabase/migrations/0005_files.sql` (สร้าง bucket `files` แบบ private) แล้วเปิด Storage → `files` ลากโฟลเดอร์ `exams` และ `homework` จาก `docs/source/upload/` ไปวางทั้งโฟลเดอร์ ชื่อไฟล์ต้องตรงตาม id เช่น `exams/mid-2565-2.pdf`, `homework/hw01.pdf`
+
 ## 4. เปิด Google login
 1. ไป console.cloud.google.com สร้างโปรเจกต์ใหม่ แล้วไป APIs & Services > OAuth consent screen ตั้งเป็น External ใส่ชื่อแอปกับอีเมลของคุณ
 2. ไป Credentials > Create credentials > OAuth client ID ชนิด Web application
